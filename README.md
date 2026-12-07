@@ -400,3 +400,10 @@ attribute, and keeps purchase authority on the detail page. Build with
 `node src/catalog/build-gallery.mjs`, regenerate staging and use the standard
 export. Run `tools/test-catalog-gallery.cjs` with jsdom alongside existing
 catalog action/navigation tests. Prior immutable releases stay unchanged.
+
+Catalog 2.7.1 makes each catalog instance's mobile card layout explicit:
+`gallery-mobile-layout=stacked|split`, preserving stacked as the default. Split
+keeps image and content in equal columns, respecting `gallery-position`. All
+photographs are standard product detail links; arrows, thumbnails and swipe
+only switch photographs. There is no catalog enlargement dialog. These choices
+are saved per instance on a page, alongside layout, media mode and color settings.
