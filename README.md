@@ -391,3 +391,12 @@ Optional phone inputs are empty without an example placeholder, including
 before the country picker loads and after changing country. Saved real numbers
 still prefill normally. The canonical rule for all public front contact forms
 is `common/.cursor/rules/front-form-contact-controls.mdc`.
+
+Catalog 2.7.0 adds the third gallery-card layout, left/right media, a lower
+thumbnail rail, native swipe and an accessible enlarged viewer. Existing grid
+and compact list defaults are retained. The matching engine pins the new media
+output, selects the cover by the first checked color using an explicit variant
+attribute, and keeps purchase authority on the detail page. Build with
+`node src/catalog/build-gallery.mjs`, regenerate staging and use the standard
+export. Run `tools/test-catalog-gallery.cjs` with jsdom alongside existing
+catalog action/navigation tests. Prior immutable releases stay unchanged.
