@@ -1,3 +1,5 @@
+Commerce 1.4.5 adds the shared account password visibility/optional local strength controls, forwards the `password-strength` component setting, and pins SDK29. Build with `node src/commerce/build-registration.mjs`; previous releases and all other commerce payload bytes are preserved.
+
 Catalog 2.6.1 displays grid selections as a native horizontal scroll rail below
 600px: one complete card and a preview of the next, with scroll snapping and no
 automatic motion. Desktop/tablet grids and ordinary catalogue results retain

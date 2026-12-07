@@ -714,6 +714,12 @@
       "version": "2.6.1",
       "manifest": "product-catalog/2.6.1/manifest.json",
       "sha256": "a8679d50ef623684f7c44f285b694c606629a6e1fc597ca01b81ba999bf584dd"
+    },
+    {
+      "packageKey": "webfront-commerce",
+      "version": "1.4.5",
+      "manifest": "webfront-commerce/1.4.5/manifest.json",
+      "sha256": "6ae3582f52bc4a3724bf8f65ed831e4ad1e9be41b4b3d2d1a8e8add0c36d4ec3"
     }
   ]
 }
