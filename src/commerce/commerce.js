@@ -284,7 +284,13 @@
       var slot = card.querySelector("[data-wf-shop-actions]");
       if (!slot) { slot = node("div", "wf-shop-actions"); slot.setAttribute("data-wf-shop-actions", ""); (card.querySelector(".wf-detail__summary") || card).appendChild(slot); }
       if (item.active === false) { slot.replaceChildren(node("p", "wf-shop-help", "Proizvod više nije dostupan.")); slot.dataset.wfUnavailable = "true"; return; }
-      var root = host.querySelector("[data-commerce-enabled=true]"), hasVariants = Number(item["variant-count"]) > 0 || Array.isArray(item.variants) && item.variants.length > 0;
+      var root = host.querySelector("[data-commerce-enabled=true]");
+      if(root.classList.contains("wf-detail") && Array.isArray(item["variant-options"]) && item["variant-options"].length && global.ElastycDetailVariants){
+        global.ElastycDetailVariants.mount(host,item,{ready:!!state,generation:authGeneration,paths:state&&state.paths||{},actionFor:actionFor,url:linkTo,read:function(){return request("variants",{productId:item.id},false).then(function(result){if(!Array.isArray(result.variants))throw new Error("Varijante trenutno nisu dostupne.");return result.variants;});},add:function(data){return mutate("add",data);}});
+        var favorite=state&&state.favoritesEnabled&&state.favorites.some(function(f){return f.productId===id;});var favoriteSignature=JSON.stringify([!!state,state&&state.favoritesEnabled,!!favorite]);
+        if(slot.dataset.detailFavorite!==favoriteSignature){slot.dataset.detailFavorite=favoriteSignature;slot.replaceChildren();if(state&&state.favoritesEnabled){var heart=button("",function(){return mutate("favorite",{productId:id,selected:!favorite});},"wf-shop-heart");heart.appendChild(icon("heart"));heart.setAttribute("aria-label",favorite?"Ukloni iz favorita":"Sačuvaj u favorite");heart.setAttribute("aria-pressed",favorite?"true":"false");slot.appendChild(heart);}}return;
+      }
+      var hasVariants = Number(item["variant-count"]) > 0 || Array.isArray(item.variants) && item.variants.length > 0;
       var namedVariants = Array.isArray(item.variants) ? item.variants.filter(function (v) { return hasVariantName(v.label); }) : [];
       if (root.classList.contains("wf-detail") && root.dataset.variantDisplay === "Lista" && hasVariants) { root.dataset.hasVariants = "true"; renderVariantList(host, card, item, slot); return; }
       var detailOnly = root.classList.contains("wf-catalog") && (root.dataset.listCartEnabled !== "true" || hasVariants || item["commerce-known"] === false)
@@ -669,6 +675,7 @@
       if ((state.paymentOptions || []).some(function (item) { return item.kind === "card"; })) paymentPanel.appendChild(node("p", "wf-shop-help", realPurchase ? "Kartica: AllSecure — stvarno plaćanje. Podatke kartice unosite na stranici banke." : "Kartica: Bankart TEST. Podatke kartice unosite na stranici banke."));
     }
     field(paymentPanel, "Napomena (opciono)", "note", "textarea", false);
+    if(inquiry){var displayNote=(new URLSearchParams(global.location.search).get("note")||"").slice(0,300);if(displayNote)form.elements.namedItem("note").value=displayNote;}
     if (inquiry && inquiryDrafts.has(root)) {
       var pendingDraft = inquiryDrafts.get(root);
       Object.keys(pendingDraft).forEach(function (name) { var input = form.elements.namedItem(name); if (input) input.value = pendingDraft[name]; });

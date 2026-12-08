@@ -1,0 +1,69 @@
+{
+  "formatVersion": 1,
+  "packageKey": "product-catalog",
+  "version": "2.8.0",
+  "label": "Katalog proizvoda",
+  "description": "Fotografije dekora i varijante sa cenom i dostupnošću po šifri.",
+  "distribution": "optional",
+  "minimumContractVersion": 1,
+  "dependencies": [
+    {
+      "packageKey": "starter-site",
+      "minimumVersion": "1.0.0"
+    },
+    {
+      "packageKey": "webfront-commerce",
+      "minimumVersion": "1.4.6"
+    }
+  ],
+  "items": [
+    {
+      "itemType": "component",
+      "itemKey": "product-list",
+      "path": "components/product-list.json",
+      "sha256": "c062368da09b6ece9d489d781a70a49464d6fe7ef6646be8f1be75112b0dbe52"
+    },
+    {
+      "itemType": "component",
+      "itemKey": "product-detail",
+      "path": "components/product-detail.json",
+      "sha256": "9916ad8d932d60dfd63dfa5a1c0bd8a03e6d3668084f0fe07e92894587de3a27"
+    },
+    {
+      "itemType": "provider",
+      "itemKey": "catalog-products",
+      "path": "providers/catalog-products.json",
+      "sha256": "515cc0a04f40ddd64596a0707bf9f6eb51c9e40424f1bb06a9bf8dc2c93ce82a"
+    },
+    {
+      "itemType": "provider",
+      "itemKey": "catalog-product",
+      "path": "providers/catalog-product.json",
+      "sha256": "281ab03a67c337604480364dea07168c64b498893d56796c45721550d19a9d49"
+    },
+    {
+      "itemType": "page-template",
+      "itemKey": "product-catalog",
+      "path": "page-templates/product-catalog.json",
+      "sha256": "5d71b2fa4060af63f88d81352b05563718a5aff615d2c00304ca7bab913fd4d2"
+    },
+    {
+      "itemType": "page-template",
+      "itemKey": "product-detail",
+      "path": "page-templates/product-detail.json",
+      "sha256": "cdb62d885d069a03e2583f5108b7868db81df98ddf77b2f537c47415d508ec49"
+    },
+    {
+      "itemType": "provider",
+      "itemKey": "catalog-offers",
+      "path": "providers/catalog-offers.json",
+      "sha256": "7a876fc032b57fb8d120b701492c8b86119efe7f1380b42e9b548edef5467512"
+    },
+    {
+      "itemType": "component",
+      "itemKey": "product-selection",
+      "path": "components/product-selection.json",
+      "sha256": "7c035ebc50f5ce2ca3016c50ca994c32fb5a053c8543cef21f2ae89afc3e8d59"
+    }
+  ]
+}
