@@ -1,17 +1,24 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),{JSDOM}=require('jsdom');
-const def=require('../packages/product-catalog/2.8.0/components/product-detail.json');let checks=0;
+const def=require('../packages/product-catalog/2.8.1/components/product-detail.json');let checks=0;
 function check(value,message){assert(value,message);checks++;}
 const tick=()=>new Promise(r=>setImmediate(r));
-async function scenario(mode){
- let markup=def.htmlContent;for(const [key,schema]of Object.entries(def.settingsSchema.properties))markup=markup.split('{{setting:'+key+'}}').join(String(key==='variant-display'?mode:key==='commerce-enabled'?true:schema.default??''));
+async function scenario(mode,settings={}){
+ let markup=def.htmlContent;for(const [key,schema]of Object.entries(def.settingsSchema.properties))markup=markup.split('{{setting:'+key+'}}').join(String(key==='variant-display'?mode:key==='commerce-enabled'?true:settings[key]??schema.default??''));
  const dom=new JSDOM('<div class="wf-instance" data-wf-component="product-detail">'+markup+'</div>',{url:'https://catalog.example/proizvod?id=P',runScripts:'outside-only',pretendToBeVisual:true}),w=dom.window,d=w.document,host=d.querySelector('.wf-instance'),root=d.querySelector('.wf-detail'),panel=root.querySelector('[data-wf-product]');panel.dataset.wfItemId='P';panel.hidden=false;
  w.HTMLElement.prototype.scrollTo=function(o){this.scrollLeft=o.left||0;};let scrolls=0;w.HTMLElement.prototype.scrollIntoView=function(){scrolls++;};
  const options=[{id:'sku:RED','variant-id':'sku:RED',sku:'RED',label:'Crveni','image-url':'/docs/thumb/red.jpg','original-url':'/docs/red.jpg',description:'Crvena'},{id:'sku:BLUE','variant-id':'sku:BLUE',sku:'BLUE',label:'Plavi','image-url':'/docs/thumb/blue.jpg','original-url':'/docs/blue.jpg',description:'Plava'},{id:'row:3','variant-id':'',sku:'',label:'Zeleni dekor','image-url':'/docs/thumb/green.jpg','original-url':'/docs/green.jpg',description:'Zelena'}];
  const item={id:'P',name:'Kolekcija',variants:options.slice(0,2).map(o=>({id:o.id,label:o.label})),'variant-options':options,gallery:[{id:'cover',url:'/images/thumb/room.jpg','original-url':'/images/room.jpg',alt:'Prostorija'}]};
- w.eval(fs.readFileSync('src/catalog/gallery.js','utf8'));w.eval(fs.readFileSync('src/catalog/detail-variants.js','utf8'));
+ w.eval(fs.readFileSync('src/catalog/gallery.js','utf8'));w.eval(fs.readFileSync('src/catalog/detail-variants.js','utf8'));w.eval(def.scripts.find(s=>s.name==='detail-presentation.js').content);
  const prepared=w.ElastycCatalogGallery.detailItem(item),gallery=root.querySelector('[data-wf-gallery]');gallery.appendChild(w.ElastycCatalogGallery.create(prepared,null));w.ElastycCatalogGallery.mount(host,[prepared]);
  let reads=0,added=[],resolveRead;const api={ready:true,generation:0,paths:{request:'/upit'},actionFor:(i,q)=>i['stock-known']&&i.stock>=Number(q)?'buy':i['stock-known']?'inquiry':'unknown',url:(p,v)=>p+'?'+new URLSearchParams(v),read:()=>{reads++;return new Promise(r=>{resolveRead=r;});},add:data=>{added.push(data);return Promise.resolve();}};
- w.ElastycDetailVariants.mount(host,item,api);
+ w.ElastycDetailVariants.mount(host,item,api);w.ElastycDetailPresentation.mount(host,item);
+ const rail=gallery.querySelector('.wf-gallery__thumbs'),visible=Array.from(rail.querySelectorAll('button')).filter(b=>!b.hidden);
+ check(rail.hidden===(settings['gallery-thumbnails']==='Isključeno'),'Gallery rail has an independent off setting.');
+ check(visible.length===(settings['gallery-thumbnails']&&settings['gallery-thumbnails']!=='Dodatne fotografije'?4:1),'Additional photographs exclude duplicate decor thumbnails without removing slides.');
+ check(gallery.querySelectorAll('.wf-gallery__slide').length===4,'Every decor remains swipeable even when its thumbnail is excluded.');
+ check(root.querySelector('.wf-detail-option__quantity label')===null&&root.querySelector('.wf-detail-option__quantity span').textContent==='Količina','Quantity has a visible label.');
+ check(root.dataset.variantList===(settings['variant-list']||'Automatski'),'Independent list setting is compiled into this instance.');
+ check(root.querySelectorAll('.wf-detail-choice__picker:not(.wf-detail-choice__picker--legacy)').length===(settings['variant-picker']==='Isključeno'?0:1),'Independent picker can be switched off without changing purchase controls.');
  check(reads===1,'One bounded variants read per authentication generation.');
  check(root.querySelectorAll('.wf-detail-options .wf-detail-option').length===3,'Decor-only choices remain visible beside canonical SKUs.');
  check(root.querySelector('.wf-detail-choice__selected .wf-detail-option__stock').textContent==='Dostupnost na upit','A pending SKU never inherits the parent stock.');
@@ -36,4 +43,4 @@ async function scenario(mode){
  api.generation=1;w.ElastycDetailVariants.mount(host,item,api);check(reads===2&&rows[0].querySelector('.wf-detail-option__price').textContent==='Cena na upit','Authentication change clears previous buyer prices before the new read.');
  dom.window.close();
 }
-(async()=>{for(const mode of ['Oba','Lista','Sličice','Izbor'])await scenario(mode);console.log('Detail variants DOM: '+checks+' checks passed.');})().catch(e=>{console.error(e);process.exitCode=1;});
+(async()=>{for(const mode of ['Oba','Lista','Sličice','Izbor'])await scenario(mode);for(const picker of ['Sličice','Izbor','Isključeno'])for(const list of ['Prikaži','Sakrij'])for(const photos of ['Dodatne fotografije','Sve fotografije','Isključeno'])await scenario('Oba',{'variant-picker':picker,'variant-list':list,'gallery-thumbnails':photos});console.log('Detail variants DOM: '+checks+' checks passed.');})().catch(e=>{console.error(e);process.exitCode=1;});

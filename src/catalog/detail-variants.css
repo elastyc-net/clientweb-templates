@@ -15,7 +15,7 @@
 .wf-detail-choice__picker select{font:inherit;min-height:44px;width:100%;border:1px solid var(--wf-border);padding:8px;background:var(--wf-panel);color:var(--wf-text)}
 .wf-detail-choice__feedback{font-size:.85rem;color:var(--wf-muted);line-height:1.5}.wf-detail-choice__feedback:empty{display:none}
 .wf-detail-options{margin-top:28px;min-width:0}.wf-detail-options h2{font-size:1.25rem;margin:0 0 12px}
-.wf-detail-option{display:grid;grid-template-columns:76px minmax(0,1fr) auto;align-items:center;gap:12px;padding:16px 10px;border-bottom:1px solid var(--wf-border);color:var(--wf-text);overflow-wrap:anywhere;min-width:0}
+.wf-detail-option{--shop-accent:var(--wf-accent);--shop-border:var(--wf-border);--shop-surface:var(--wf-panel);--shop-text:var(--wf-text);--shop-muted:var(--wf-muted);display:grid;grid-template-columns:76px minmax(0,1fr) minmax(220px,280px);align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--wf-border);color:var(--wf-text);overflow-wrap:anywhere;min-width:0}
 .wf-detail-option[data-selected="true"]{box-shadow:inset 3px 0 var(--wf-accent);background:var(--wf-panel)}
 .wf-detail-option--selected{grid-template-columns:60px minmax(0,1fr);padding:14px 0}
 .wf-detail-option__select{display:block;padding:3px;border:1px solid var(--wf-border);border-radius:6px;width:76px;height:76px;min-height:44px;background:var(--wf-panel);cursor:pointer}
@@ -25,10 +25,18 @@
 .wf-detail-option__sku,.wf-detail-option__description{color:var(--wf-muted);font-size:.8rem;margin:4px 0}
 .wf-detail-option__price{display:block;font-size:1rem;margin-top:6px}.wf-detail-option__stock{font-size:.85rem;line-height:1.4;margin:6px 0 0;color:var(--wf-muted)}
 .wf-detail-option__stock[data-state="available"]{color:var(--wf-color-success,#197149)}.wf-detail-option__stock[data-state="empty"]{color:var(--wf-color-danger,#a63d3d)}
-.wf-detail-option__controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-width:0;max-width:280px}
+.wf-detail-option__controls{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;align-items:end;min-width:0;width:100%;max-width:280px}.wf-detail-option__quantity{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:.75rem;color:var(--wf-muted)}.wf-detail-option__quantity span{line-height:1.3}.wf-detail-option__controls .wf-shop-btn{width:100%;font-size:.85rem;padding:10px 12px}.wf-detail-option__controls .wf-detail-option__photo{grid-column:1/-1;justify-self:start;min-height:44px;padding:4px 0}
 .wf-detail-option__controls .wf-shop-qty{width:76px;min-height:44px}.wf-detail-option__controls .wf-shop-btn{min-height:44px;min-width:0}
 .wf-detail-option--selected .wf-detail-option__controls{grid-column:1/-1;max-width:none}
 .wf-detail-option__photo{font:inherit;font-size:.85rem;min-height:44px;background:transparent;border:0;color:var(--wf-text);text-decoration:underline;padding:8px 0;cursor:pointer}
 .wf-detail-option__notice{grid-column:1/-1;font-size:.85rem;margin:0}.wf-detail-option__notice:empty{display:none}
 .wf-detail-choice button:focus-visible,.wf-detail-option button:focus-visible{outline:2px solid var(--wf-accent);outline-offset:2px}
-@media(max-width:700px){.wf-detail-option{grid-template-columns:64px minmax(0,1fr);padding:14px 8px;gap:10px}.wf-detail-option__select{width:64px;height:64px}.wf-detail-option__controls{grid-column:1/-1;max-width:none;width:100%}.wf-detail-option__controls .wf-shop-btn{flex:1}.wf-detail-option__photo{flex-basis:100%;text-align:left}.wf-detail__summary{min-width:0}.wf-detail__gallery{scroll-margin-top:180px}}
+@media(max-width:700px){.wf-detail-option{grid-template-columns:64px minmax(0,1fr);padding:14px 8px;gap:10px}.wf-detail-option__select{width:64px;height:64px}.wf-detail-option__controls{grid-column:1/-1;max-width:none;width:100%}.wf-detail-option__photo{text-align:left}.wf-detail__summary{min-width:0}.wf-detail__gallery{scroll-margin-top:180px}}
+
+.wf-detail[data-has-variant-options="true"] .wf-detail__gallery>[data-wf-discount]{display:none!important}
+
+.wf-detail-option__quantity[hidden]+.wf-shop-btn{grid-column:1/-1}
+
+.wf-detail-choice__picker--legacy{display:none!important}
+.wf-detail[data-variant-list="Prikaži"] .wf-detail-options{display:block!important}
+.wf-detail[data-variant-list="Sakrij"] .wf-detail-options{display:none!important}
