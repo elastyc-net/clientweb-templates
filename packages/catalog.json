@@ -732,6 +732,12 @@
       "version": "2.7.1",
       "manifest": "product-catalog/2.7.1/manifest.json",
       "sha256": "f2a0ec1bff6ac2b4ab396f363b24c5839438fb617ef5aeea7584f5196cc3b603"
+    },
+    {
+      "packageKey": "product-catalog",
+      "version": "2.7.2",
+      "manifest": "product-catalog/2.7.2/manifest.json",
+      "sha256": "ddfa53eaa4db1bf4de5c8240cb00172578882510e12d65f93197d3cca0b8220f"
     }
   ]
 }

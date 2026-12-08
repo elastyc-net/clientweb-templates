@@ -407,3 +407,8 @@ keeps image and content in equal columns, respecting `gallery-position`. All
 photographs are standard product detail links; arrows, thumbnails and swipe
 only switch photographs. There is no catalog enlargement dialog. These choices
 are saved per instance on a page, alongside layout, media mode and color settings.
+
+Catalog 2.7.2 keeps gallery images and thumbnails contained without the generic
+card hover zoom. Each slide clips its own media, so adjacent images cannot bleed
+into the active slide. Neutral thin chevrons use a subtle 32px circle while the
+44px button target and keyboard focus indicator remain available.
