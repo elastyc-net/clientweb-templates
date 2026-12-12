@@ -1,4 +1,4 @@
-# Elastyc KB — svetla/tamna tema i snimci
+# Elastyc KB — tema, Web/Mobilni i pregled originala
 
 Dogovor12.12.2026: jedan sadržaj baze znanja sa dve teme prikaza. Izbor se
 primenjuje na čitaoca i njegova zaglavlja; svetla tema koristi postojeće boje
@@ -58,3 +58,55 @@ CMS Save, Candidate Build ili public Publish; ti ishodi se beleže zasebno.
 
 Aktuelni rezultati su u `delivery.json` i u common kanonskom KB manifestu
 `docs/plans/kb-nabavka-pilot.json` → `extendedReview.readerAppearance`.
+
+
+## Primenjeni prikaz slika i navigacije — 12.12.2026.
+
+Dogovoreni lokalni predlog sada je deo sačuvanog CMS `main-layout` (revizija 13)
+i novog privatnog Candidate-a, navedenog u `delivery.json`. Public Publish nije
+pokrenut. Obični Markdown sadržaj i poslovni podaci nisu menjani ovim taskom.
+
+- `knowledge-media.js` je zajednička site komponenta za sve KB čitaoce. Čita
+  `media-groups.json`, spaja samo izričito potvrđene susedne W/M slike istog
+  scenarija i čuva postojeće alt opise. Ne povezuje slike po sličnom nazivu.
+- Izbor Web/Mobilni važi za sve komponente u članku. `elastyc.kb.media.v1`
+  pamti ga u dozvoljenom browser storage-u; postojeći URL `kb_device` prenosi ga
+  kada Candidate sandbox odbije storage/history. U tom slučaju izbor može
+  ponovo otvoriti istu Candidate stranicu. KB linkovi, pretraga i jezički prelaz
+  čuvaju režim. Ovo nije serverska prijavljena korisnička postavka.
+- Jedan kompaktan pregled, bez hover efekta, okvira ili senke. Stalna SVG lupica
+  i klik na sliku otvaraju original preko celog browser ekrana. Dijalog nudi
+  uklapanje, 100%, +/− do 300%, pomeranje mišem/jednim prstom, pinch oko sredine
+  dva prsta i wheel/trackpad zum. Esc zatvara i vraća fokus.
+- Horizontalni swipe u članku bira Web/Mobilni za sve kadrove, vertikalno
+  skrolovanje ostaje browser-u. Dva prsta u članku ne biraju drugi kadar.
+- `knowledge-media.css` uklanja spoljašnji okvir i linije stabla, koristi 14 px
+  uvlačenja po nivou, lakši font članaka i aktivno stanje bez leve trake. Sačuvani
+  su native otvaranje grana i mobilna pretraga. Dodirne kontrole su najmanje 44 px.
+- NR-ENTRY-01 ima stvarne Light/Dark i W/M originale i postojeće WebP preglede.
+  NR-ALLOC-02 je odvojen nacrt 22/20/2, samo Dark: u svetloj temi dobija jasan
+  opis da svetli snimak nedostaje. Ne koristi se drugi poslovni trenutak kao par.
+- Nepovezane Markdown slike dobijaju isti pregled originala bez izmišljene
+  W/M ili tematske varijante. Bez JavaScript-a izvorni Markdown ostaje dostupan.
+
+`prepare.mjs` proverava manifest i spaja theme/media izvore u postojeća dva
+imenovana layout assets-a; ostali layout podaci i assets ostaju isti.
+Za nove kadrove agent dodaje proverene Media Library URL-ove, realne dimenzije
+originala i odgovarajući optimizovani preview u `media-groups.json`, čuva isti
+scenario/predmet i alt opis, pa koristi isti prepare → CMS Save Draft → Candidate
+tok. Izostalu temu ostaviti izostavljenom i evidentirati zadatak za snimanje.
+
+Provereno na stvarnim NR SR/EN stranicama: oba para, izbor teme i W/M, original,
+100/125%, Escape/fokus, reload, NR → NO → NR, prenos jezika, 1280×800 i 390×844,
+bez vodoravnog prelivanja ili zabeleženih console grešaka. Osam provera stvarnih
+gesture handlera prošlo je u Node VM sa minimalnim pointer/DOM stubovima.
+Fizički iOS/Android dodirni test nije obavljen; responsive test i VM nisu taj dokaz.
+
+**Granica optimizacije:** komponenta koristi odgovarajući optimizovani preview,
+a original otvara na klik. Međutim native PHP i dalje prvo emituje obične
+Markdown `<img src>` elemente, koje browser može početi da preuzima pre ove
+site skripte. Zato ova isporuka ne garantuje samo jedan inicijalni image request.
+Odvojeni originali se više ne preuzimaju samo zato što se promenila tema nakon
+što ih je komponenta zamenila. Potpuna kontrola početnih zahteva traži poseban
+pregled i odobrenu izmenu native media markup ugovora u vlasničkom renderer-u;
+ovde nisu menjani engine, transport, sandbox niti deploy mehanizam.

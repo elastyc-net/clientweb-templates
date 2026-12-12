@@ -1,0 +1,52 @@
+[
+  {
+    "id": "NR-ENTRY-01",
+    "web": {
+      "light": {
+        "original": "https://elastyc.net/webfront-assets/media/8c2f3b00c01306caf31e64761873aea5a826797112d6daf86a58af2d4cd05871.jpg",
+        "preview": "https://elastyc.net/webfront-assets/media/248c35cbaf537dc86afa9d0e4d288e2a8dc5d3e2c3cd287942ca24d55cb8b9ec.webp",
+        "width": 1280,
+        "height": 720
+      },
+      "dark": {
+        "original": "https://elastyc.net/webfront-assets/media/821261cd0a5cf5c1c3e2cb043b488b5362fcb5f16961266e727125f08f83791e.jpg",
+        "preview": "https://elastyc.net/webfront-assets/media/4628a5744c02f02f75481ae03ecad0356a99e79999e769c78795273bbb3a7a1b.webp",
+        "width": 1280,
+        "height": 720
+      }
+    },
+    "mobile": {
+      "light": {
+        "original": "https://elastyc.net/webfront-assets/media/5db4ba2f616a9406c9bd93a55fd4cd850274100c571aa7884169ce16936514b8.jpg",
+        "preview": "https://elastyc.net/webfront-assets/media/fddc2daeb478992c16dc3905994b954ffb6dd5f01592ddf9685115e89b31c5b3.webp",
+        "width": 390,
+        "height": 844
+      },
+      "dark": {
+        "original": "https://elastyc.net/webfront-assets/media/de240f129c528c8f64c7f2204ce87682872ac20da0dd916186c532317689e631.jpg",
+        "preview": "https://elastyc.net/webfront-assets/media/9ae9d97f5b5caea04595a1451a4d1f6265c311e80a20e12e710260d79b55340e.webp",
+        "width": 390,
+        "height": 844
+      }
+    }
+  },
+  {
+    "id": "NR-ALLOC-02",
+    "web": {
+      "dark": {
+        "original": "https://elastyc.net/webfront-assets/media/94ec45911f057950b5531bcef8f5a3006423a19c66ebe9420d7b34dc9cad762a.jpg",
+        "preview": "https://elastyc.net/webfront-assets/media/94ec45911f057950b5531bcef8f5a3006423a19c66ebe9420d7b34dc9cad762a.jpg",
+        "width": 1280,
+        "height": 720
+      }
+    },
+    "mobile": {
+      "dark": {
+        "original": "https://elastyc.net/webfront-assets/media/84fe7c04399893aeff9f295a0b4482242a26630b7615f08d67e857e15c1ba102.jpg",
+        "preview": "https://elastyc.net/webfront-assets/media/84fe7c04399893aeff9f295a0b4482242a26630b7615f08d67e857e15c1ba102.jpg",
+        "width": 390,
+        "height": 844
+      }
+    }
+  }
+]

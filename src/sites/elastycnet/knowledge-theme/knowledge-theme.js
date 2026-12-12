@@ -90,7 +90,8 @@
     root.setAttribute('data-elastyc-kb-theme', theme);
     if (choice) links.forEach(function (entry) { entry.url.searchParams.set('kb_theme', theme); entry.link.href = entry.url.toString(); });
     buttons.forEach(function (entry) { entry.button.setAttribute('aria-pressed', String(entry.theme === theme)); });
-    images.forEach(function (entry) { entry.img.src = entry.pair[theme]; });
+    images.forEach(function (entry) { if (entry.img.isConnected) entry.img.src = entry.pair[theme]; });
+    document.dispatchEvent(new CustomEvent('es-kb-theme-change', {detail:{theme:theme}}));
     logos.forEach(function (img) { img.src = img.src.replace(/elastyc-logo-(light|dark)\.svg$/, 'elastyc-logo-' + theme + '.svg'); });
   }
   if (system) {

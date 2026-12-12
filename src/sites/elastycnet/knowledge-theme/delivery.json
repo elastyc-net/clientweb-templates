@@ -3,7 +3,7 @@
   "siteKey": "elastycnet",
   "layoutKey": "main-layout",
   "beforeRevision": 7,
-  "savedRevision": 11,
+  "savedRevision": 13,
   "status": "private-candidate-verified",
   "preserved": "All pre-existing layout fields, styles and scripts; sources/manual history and sales copy preserved",
   "privateBackup": "W:/agent-gallery-deploy/elastyc-kb-theme-20261212-before.json",
@@ -75,12 +75,15 @@
   "runtimeFilesChanged": [],
   "sourceSha256": {
     "knowledge-theme.css": "0880d25072a207568eb2f90dd92c096b38f2095991bb797c44a8ab3d68bf183b",
-    "knowledge-theme.js": "bded46dc472a2c7c39b56115ef5d5249de85e646fd2342f81eb35a48fe684a3c",
+    "knowledge-theme.js": "66c4585d86646d94c06682a0195eaa1122c7335f611ae991eb361eb8ffc3c6af",
     "image-pairs.json": "92beb5d8ae67342426d811f969639a00506d216b97db32de757dd75a28bdf6e9",
-    "prepare.mjs": "2a3d2ab3ea09e4911a60b8c8449238266eb4ad4c37f5791a9bdeec7d6398ef1f"
+    "knowledge-media.css": "29d450ce97ccc8befb839d921de961785b81ff7ecddd8a93460ed120bed09013",
+    "knowledge-media.js": "e76f6f15affacf155c699851d3eac6e1a19542c55a07dcfd795ff89f5d48e810",
+    "media-groups.json": "f10f0df21f5aed35aeab79dfbd3060a09db104cb7d9f98dbcca9ca9f4c1496e7",
+    "prepare.mjs": "37614dba3ac523f0a35d4414db32b7d2962a9227153c999eb0588f50fd96d254"
   },
-  "candidateRelease": "r-20261212103947-ec48a0f7-02307e2520b2",
-  "candidateSnapshotHash": "04f9367ba4733b38264b225579ce6139e14daf0f80aeffd429c8ba673da6d6d4",
+  "candidateRelease": "r-20261212124333-38b361e9-1fb53d7e111f",
+  "candidateSnapshotHash": "72122c9fad23b5c0644ca8a94a7b28de902c6ba208e38ebb53839daaa7d9ce93",
   "verification": {
     "wideViewport": "1280x720",
     "mobileViewport": "390x844",
@@ -99,6 +102,64 @@
     "galleryPreference": "Original Dark restored through actual theme control and confirmed after full reload",
     "scopeLimit": "Theme review of NR SR/EN and NO SR; prior ten-SR/ten-EN content review remains its separate dated receipt. Other screenshot briefs not captured."
   },
-  "lightUrl": "https://elastyc.net/webfront-admin-preview.php?wf_path=%2Felastyc-ai%2Fbaza-znanja%2Fprodaja%2Fnarudzbina-kupca&release=r-20261212103947-ec48a0f7-02307e2520b2&kb_theme=light",
-  "darkUrl": "https://elastyc.net/webfront-admin-preview.php?wf_path=%2Felastyc-ai%2Fbaza-znanja%2Fprodaja%2Fnarudzbina-kupca&release=r-20261212103947-ec48a0f7-02307e2520b2&kb_theme=dark"
+  "lightUrl": "https://elastyc.net/webfront-admin-preview.php?wf_path=%2Felastyc-ai%2Fbaza-znanja%2Fprodaja%2Fnarudzbina-kupca&release=r-20261212124333-38b361e9-1fb53d7e111f&kb_theme=light&kb_device=mobile",
+  "darkUrl": "https://elastyc.net/webfront-admin-preview.php?wf_path=%2Felastyc-ai%2Fbaza-znanja%2Fprodaja%2Fnarudzbina-kupca&release=r-20261212124333-38b361e9-1fb53d7e111f&kb_theme=dark&kb_device=mobile",
+  "previousThemeCandidate": "r-20261212103947-ec48a0f7-02307e2520b2",
+  "readerMediaDelivery": {
+    "date": "2026-12-12",
+    "beforeRevision": 11,
+    "savedRevision": 13,
+    "status": "cms-saved-private-candidate-verified",
+    "backup": "W:/agent-gallery-deploy/kb-reader-20261212-before.json",
+    "readback": "W:/agent-gallery-deploy/kb-reader-20261212-readback.json",
+    "layoutMatchesReadback": true,
+    "assetHashes": {
+      "elastyc-header.css": "c85ff63d06606a57abaf507c279429a01b6bd3a9d83d846e0a736a2abad254bf",
+      "elastyc-typography.css": "081749502eacd07a19d26ac5f35ded5b93cd2e95eded456fd90adb6e47243e4c",
+      "elastyc-kb-appearance.css": "2279db0856fb7675940d07affe09f733b48a25127343cf8c0f7ccb875f1ce305",
+      "elastyc-kb-appearance.js": "19d998c974cbb0882e767ddc22f8f488699d441039d55296c8b13262c9d591a8"
+    },
+    "productionReleaseUnchanged": "r-20261210150748-c6336731-4ca2a8787dd2",
+    "publicPublish": false,
+    "runtimeFilesChanged": [],
+    "checks": {
+      "srAndEn": true,
+      "twoScenarioGroups": true,
+      "sharedDeviceSelection": true,
+      "themeSwitch": true,
+      "darkOnlyAllocationCaption": true,
+      "nrNoNrNavigation": true,
+      "reload": true,
+      "languageSwitchCarriesDevice": true,
+      "fullViewportViewer": true,
+      "naturalSizeAnd125Percent": true,
+      "escapeFocusReturn": true,
+      "desktopViewport": "1280x800",
+      "mobileViewport": "390x844",
+      "mobileViewerSize": "390x844",
+      "mobileToolbarWidth": 390,
+      "mediaTouchControlsHeight": 44,
+      "horizontalOverflow": false,
+      "consoleErrorsWarnings": []
+    },
+    "gestureHandlerChecks": {
+      "passed": 8,
+      "checks": [
+        "fit keeps complete image",
+        "pinch doubles scale preserving midpoint image coordinates",
+        "two to one finger transition continues pan",
+        "pointer cancel stops gesture",
+        "fit and maximum zoom bounds",
+        "swipe left selects global mobile",
+        "vertical movement does not select mode",
+        "two fingers do not trigger inline mode swipe"
+      ],
+      "scope": "Actual production source handlers in Node VM with pointer/DOM stubs; physical touch device not tested"
+    },
+    "limits": [
+      "Physical mobile gestures not tested",
+      "Native initial Markdown img src can start extra downloads before client component initialization; single initial theme/device request not guaranteed",
+      "NR-ALLOC-02 Light pair not captured"
+    ]
+  }
 }
