@@ -756,6 +756,12 @@
       "version": "2.8.1",
       "manifest": "product-catalog/2.8.1/manifest.json",
       "sha256": "6800386aab040f14a1b3aa613a48af22d50afeb3c9d5a6400a89053b4ef9b028"
+    },
+    {
+      "packageKey": "product-catalog",
+      "version": "2.8.3",
+      "manifest": "product-catalog/2.8.3/manifest.json",
+      "sha256": "7b859fee4b6e6a2d8a59f8739ad0f5a5a97721128312e71c1d609a82a53f1d4f"
     }
   ]
 }

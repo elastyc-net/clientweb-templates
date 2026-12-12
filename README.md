@@ -1,3 +1,5 @@
+Catalog 2.8.3 supplies the small gap between adjacent facet groups in the shared stylesheet, including groups inside the mobile filter drawer. Sites do not need their own spacing rule or setting. Build with `node src/catalog/build-filter-spacing.mjs`, regenerate staging and export with the standard tools. Earlier releases, providers and scripts remain byte-identical. New installations pin catalog 2.8.3 and its existing commerce 1.4.6 dependency; existing sites receive the change through a reviewed library upgrade and Candidate/Publish. Remove a site's temporary spacing override only after that upgrade is verified. The new staged bundle still requires distribution size validation before promotion.
+
 Commerce 1.4.5 adds the shared account password visibility/optional local strength controls, forwards the `password-strength` component setting, and pins SDK29. Build with `node src/commerce/build-registration.mjs`; previous releases and all other commerce payload bytes are preserved.
 
 Catalog 2.6.1 displays grid selections as a native horizontal scroll rail below

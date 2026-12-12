@@ -1,0 +1,2 @@
+/* Facet groups are nested inside the filter body, outside the outer grid gap. */
+.wf-catalog .wf-catalog__filter+.wf-catalog__filter{margin-top:8px}
