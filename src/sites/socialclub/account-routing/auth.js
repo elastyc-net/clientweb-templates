@@ -4,7 +4,8 @@
     var host = document.querySelector('[data-sc-auth]');
     if (!host) return;
     var query = new URLSearchParams(window.location.search);
-    var accountMode = query.get('nalog') === '1' || window.location.hash.length > 1;
+    var accountMode = query.get('nalog') === '1'
+      || /^#(?:forgot$|reset=|link=|confirm-link=)/.test(window.location.hash);
     function fail() {
       host.replaceChildren();
       var message = document.createElement('p'), link = document.createElement('a');
@@ -19,7 +20,8 @@
       if (!window.ElastycFrontAuth) { fail(); return; }
       var options = { host: host, title: false, mode: host.dataset.scAuth === 'register' ? 'register' : 'login' };
       // Use the existing Social member-space contract, including a signed-in direct entry.
-      // Explicit account/recovery mode keeps the shared account controls available.
+      // Account/password/link recovery keeps its controls. Registration confirmation
+      // still runs in the SDK, then its successful continuation opens the member area.
       if (!accountMode && window.parent === window) options.onSuccess = function () {
         var language = window.AKSocialI18n ? window.AKSocialI18n.language() : query.get('portal_locale');
         window.location.assign('/moj-klub?portal_locale=' + (language === 'en' ? 'en' : 'sr'));

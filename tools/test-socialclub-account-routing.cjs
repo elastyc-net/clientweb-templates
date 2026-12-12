@@ -49,7 +49,8 @@ function fixture(html, address = '/prijava', sandbox = false) {
   assert.equal(reads, 0, 'sandbox preview never reads a real profile'); preview.dom.window.close();
   for (const [address, sandbox, shouldContinue] of [
     ['/prijava?portal_locale=sr', false, true], ['/prijava?nalog=1', false, false],
-    ['/prijava#forgot', false, false], ['/prijava', true, false]
+    ['/prijava#forgot', false, false], ['/prijava#confirm-link=synthetic', false, false],
+    ['/prijava#registration=synthetic', false, true], ['/prijava', true, false]
   ]) {
     const a = fixture('<div data-sc-auth="login"></div>', address, sandbox); let options;
     a.window.ElastycFrontAuth = { version: 30, init(value) { options = value; } };

@@ -15,8 +15,10 @@ Files:
 - `language.js`: published language dictionary, with canonical root and existing
   member route included in locale-preserving links.
 - `auth.js`: replace the existing login/registration bootstrap. Normal successful
-  and already signed-in entry continue to `/moj-klub`; `?nalog=1` and recovery
-  fragments retain account controls. Sandboxed preview never redirects.
+  and already signed-in entry continue to `/moj-klub`; `?nalog=1`, password and
+  link recovery retain account controls. Registration confirmation runs through
+  the SDK and its successful continuation also opens the member area.
+  Sandboxed preview never redirects.
 - `home-links.mjs`: authoring-only change for existing Home, login and registration
   back/anchor links. It changes only `/pocetna` hrefs, preserving query/fragment.
   It does not install redirects or execute a CMS mutation.
