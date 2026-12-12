@@ -1,0 +1,95 @@
+{
+  "formatVersion": 1,
+  "packageKey": "webfront-commerce",
+  "version": "1.4.7",
+  "label": "Korpa, favoriti i poručivanje",
+  "description": "Brojači korpe i favorita su skriveni kada su prazni, sa čitljivijim pozitivnim brojem.",
+  "distribution": "optional",
+  "minimumContractVersion": 1,
+  "dependencies": [
+    {
+      "packageKey": "starter-site",
+      "minimumVersion": "1.0.0"
+    }
+  ],
+  "items": [
+    {
+      "itemType": "component",
+      "itemKey": "commerce-shell",
+      "path": "components/commerce-shell.json",
+      "sha256": "27949e327e450eb3b90bff8e778d3462a3f7c7c5f5b68744c29178f5a3dea329"
+    },
+    {
+      "itemType": "component",
+      "itemKey": "commerce-cart",
+      "path": "components/commerce-cart.json",
+      "sha256": "2028c004784f6019ef5452cb77ac5b98730b3c3cd35f8a7101246ae41d1ca093"
+    },
+    {
+      "itemType": "page-template",
+      "itemKey": "commerce-cart",
+      "path": "page-templates/commerce-cart.json",
+      "sha256": "e86f187a3c394ef8a042115e389fae9c32a392a30db4afacf47efb84f4fc0073"
+    },
+    {
+      "itemType": "component",
+      "itemKey": "commerce-checkout",
+      "path": "components/commerce-checkout.json",
+      "sha256": "0cff4c466357082c12e02165d06d9dc0125f45b037f5da11fa9793ef8e679e68"
+    },
+    {
+      "itemType": "page-template",
+      "itemKey": "commerce-checkout",
+      "path": "page-templates/commerce-checkout.json",
+      "sha256": "8915369c2bb015468a66fd1448e2de24aac98b49629ecc2723eb6b1a865623d4"
+    },
+    {
+      "itemType": "component",
+      "itemKey": "commerce-request",
+      "path": "components/commerce-request.json",
+      "sha256": "275c75bc4667181d906acbd6779a4c16872e075dfc78d16c2eb669dcecfb64eb"
+    },
+    {
+      "itemType": "page-template",
+      "itemKey": "commerce-request",
+      "path": "page-templates/commerce-request.json",
+      "sha256": "b2af73ab2d8a46d8ae3a9cfe5959396fb43b6366118ecb3e1c2fec3422012194"
+    },
+    {
+      "itemType": "component",
+      "itemKey": "commerce-favorites",
+      "path": "components/commerce-favorites.json",
+      "sha256": "6ec45f4e9a848688bb8cf310b7345591e0c84b671ff6499d842b2c80cd221be6"
+    },
+    {
+      "itemType": "page-template",
+      "itemKey": "commerce-favorites",
+      "path": "page-templates/commerce-favorites.json",
+      "sha256": "9315b2b24d80a2650daf6f1463ae05809dc941a4b6efe7935ca522955e40a649"
+    },
+    {
+      "itemType": "component",
+      "itemKey": "commerce-account",
+      "path": "components/commerce-account.json",
+      "sha256": "729c531df3fe302e4c46473879972f35b6cb037ce3742a8d7edeae6c280eb965"
+    },
+    {
+      "itemType": "page-template",
+      "itemKey": "commerce-account",
+      "path": "page-templates/commerce-account.json",
+      "sha256": "490d0c3f61e0e50abd2412d535ec4d1da226cc3ae5592ab642bbfa95149a17a6"
+    },
+    {
+      "itemType": "component",
+      "itemKey": "commerce-orders",
+      "path": "components/commerce-orders.json",
+      "sha256": "3f184f8bc307974714cf16c73dab380bf655ed6114368f2216da083e3aad3915"
+    },
+    {
+      "itemType": "page-template",
+      "itemKey": "commerce-orders",
+      "path": "page-templates/commerce-orders.json",
+      "sha256": "90997dc889858be39a41373765a0977c67052c951825ba0ae57ab878a95dc692"
+    }
+  ]
+}

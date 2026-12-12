@@ -43,10 +43,16 @@ async function fixture(options={}){
  const f=await fixture();let saved;
  try{
   check(f.calls.length===0,'A fresh guest opens the catalog with no commerce state or session request.');
+  check(f.w.document.querySelector('[data-wf-cart-count]').hidden&&f.w.document.querySelector('[data-wf-favorite-count]').hidden,'Fresh local guest counts have no empty badge.');
   f.host.querySelector('.wf-shop-heart').click();await tick();
   check(f.calls.length===0&&f.w.document.querySelector('[data-wf-favorite-count]').textContent==='1','A local favorite immediately changes its header badge without SQL/network.');
+  check(!f.w.document.querySelector('[data-wf-favorite-count]').hidden,'The first local favorite reveals its badge.');
+  f.host.querySelector('.wf-shop-heart').click();await tick();
+  check(f.w.document.querySelector('[data-wf-favorite-count]').hidden,'Removing the last local favorite hides its badge again.');
+  f.host.querySelector('.wf-shop-heart').click();await tick();
   f.host.querySelector('.wf-shop-btn').click();await tick();f.host.querySelector('.wf-shop-btn').click();await tick();
   check(f.calls.length===0&&f.w.document.querySelector('[data-wf-cart-count]').textContent==='1','Local additions update one cart-line badge without creating a server session.');
+  check(!f.w.document.querySelector('[data-wf-cart-count]').hidden,'A positive local cart count is visible.');
   const doc=JSON.parse(f.saved());check(doc.lines[0].quantity==='2.000'&&!JSON.stringify(doc).includes('unitPrice')&&!JSON.stringify(doc).includes('csrf'),'The saved selection contains quantity and IDs, never confirmed prices or CSRF.');
   for(let i=0;i<5;i++)f.w.dispatchEvent(new f.w.Event('focus'));await tick();check(f.calls.length===0,'Catalog focus does not refresh local guest counters.');saved=f.saved();
   f.logged();await f.w.ElastycCommerce.authChanged(false);await tick();

@@ -1,3 +1,14 @@
+Commerce 1.4.7 / catalog 2.8.2 hide empty cart/favorite badges from the first paint,
+guest updates, server refreshes and account changes. Positive counts use a larger,
+bold badge while retaining the site's existing neutral colors. Build with
+`node src/commerce/build-badges.mjs`, test with `node tools/test-commerce-badges.cjs`
+and the existing commerce guest/auth suites, then regenerate staging and export.
+Previous releases and provider/auth/transport contracts remain unchanged.
+
+Release preparation is blocked: the complete staging bundle is 34,909,351 bytes,
+above the existing 33,554,432-byte LibraryBundle limit. Do not publish this
+candidate library or raise transport limits as part of the badge change.
+
 Commerce 1.4.5 adds the shared account password visibility/optional local strength controls, forwards the `password-strength` component setting, and pins SDK29. Build with `node src/commerce/build-registration.mjs`; previous releases and all other commerce payload bytes are preserved.
 
 Catalog 2.6.1 displays grid selections as a native horizontal scroll rail below

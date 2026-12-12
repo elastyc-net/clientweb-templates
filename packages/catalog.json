@@ -756,6 +756,18 @@
       "version": "2.8.1",
       "manifest": "product-catalog/2.8.1/manifest.json",
       "sha256": "6800386aab040f14a1b3aa613a48af22d50afeb3c9d5a6400a89053b4ef9b028"
+    },
+    {
+      "packageKey": "webfront-commerce",
+      "version": "1.4.7",
+      "manifest": "webfront-commerce/1.4.7/manifest.json",
+      "sha256": "cf968a398b298116a1c47564e48a8c6c685a8c726d17fdf6cb95cff1cd5c0830"
+    },
+    {
+      "packageKey": "product-catalog",
+      "version": "2.8.2",
+      "manifest": "product-catalog/2.8.2/manifest.json",
+      "sha256": "ac7e7f0a1885dfda06a0e095f0be71521f7bf30ad183fe2ecab764583fce7336"
     }
   ]
 }
