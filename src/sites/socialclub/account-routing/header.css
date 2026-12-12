@@ -1,0 +1,16 @@
+#aks-header .aks-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: .03em;
+}
+#aks-header .aks-avatar[hidden] { display: none; }
+#aks-header summary { min-width: 44px; min-height: 44px; }

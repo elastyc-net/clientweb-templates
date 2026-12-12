@@ -1,0 +1,62 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+const { JSDOM } = require('jsdom');
+const base = path.join(__dirname, '../src/sites/socialclub/account-routing');
+const source = name => fs.readFileSync(path.join(base, name), 'utf8');
+const flush = async () => { for (let i = 0; i < 12; i++) await Promise.resolve(); };
+function fixture(html, address = '/prijava', sandbox = false) {
+  const dom = new JSDOM(html), document = dom.window.document, events = {}, navigations = [];
+  Object.defineProperty(document, 'readyState', { value: 'complete', configurable: true });
+  const url = new URL(address, 'https://socialclub.example.test');
+  const location = { href: url.href, origin: url.origin, pathname: url.pathname, search: url.search,
+    hash: url.hash, assign: value => navigations.push(value) };
+  const window = { location, document, addEventListener(type, fn) { (events[type] ||= []).push(fn); } };
+  window.parent = sandbox ? {} : window;
+  const context = { window, document, location, URL, URLSearchParams, MutationObserver: dom.window.MutationObserver };
+  return { dom, document, window, context, events, navigations };
+}
+(async () => {
+  const f = fixture(source('header.html') + source('footer.html')), pending = [];
+  f.window.ElastycFrontAuth = { session: () => new Promise(resolve => pending.push(resolve)), logout: async () => true };
+  vm.runInNewContext(source('header.js'), f.context);
+  pending.shift()({ displayName: 'Predrag Milovanović' }); await flush();
+  assert.equal(f.document.querySelector('.aks-avatar').textContent, 'PM');
+  assert.match(f.document.querySelector('summary').getAttribute('aria-label'), /Predrag Milovanović/);
+  assert.equal(f.document.querySelectorAll('.aks-brand svg').length, 2, 'brand logos remain');
+  assert.equal(f.document.querySelector('.aks-avatar svg'), null, 'account avatar no longer shows the brand');
+  f.events.focus[0](); f.events.focus[0]();
+  pending.pop()({ displayName: 'Ana Marija Žunić' }); await flush();
+  pending.shift()({ displayName: 'Stale Person' }); await flush();
+  assert.equal(f.document.querySelector('.aks-avatar').textContent, 'AŽ', 'latest server session wins');
+  f.events.focus[0](); pending.shift()({ displayName: '<img src=x onerror=alert(1)> Test' }); await flush();
+  assert.equal(f.document.querySelector('.aks-user img'), null, 'profile text cannot inject markup');
+  f.events.focus[0]();
+  f.document.querySelector('[data-aks-logout]').click(); await flush();
+  pending.shift()({ displayName: 'Late Person' }); await flush();
+  assert.equal(f.document.querySelector('.aks-avatar').textContent, '', 'logout removes all profile initials');
+  assert.equal(f.document.querySelector('.aks-user').textContent, '', 'late refresh cannot restore logged-out PII');
+  assert.equal(f.document.querySelector('.aks-hamburger').hidden, false);
+  assert.deepEqual(f.navigations, ['/?portal_locale=sr']);
+  assert.equal(f.document.querySelector('[data-aks-member] a').getAttribute('href'), '/moj-klub');
+  assert(f.document.querySelector('[data-aks-member] a[href="/prijava?nalog=1"]'));
+  for (const brand of f.document.querySelectorAll('.aks-brand')) assert.equal(brand.getAttribute('href'), '/');
+  f.dom.window.close();
+  const preview = fixture(source('header.html'), '/', true);
+  let reads = 0; preview.window.ElastycFrontAuth = { session() { reads++; } };
+  vm.runInNewContext(source('header.js'), preview.context);
+  assert.equal(reads, 0, 'sandbox preview never reads a real profile'); preview.dom.window.close();
+  for (const [address, sandbox, shouldContinue] of [
+    ['/prijava?portal_locale=sr', false, true], ['/prijava?nalog=1', false, false],
+    ['/prijava#forgot', false, false], ['/prijava', true, false]
+  ]) {
+    const a = fixture('<div data-sc-auth="login"></div>', address, sandbox); let options;
+    a.window.ElastycFrontAuth = { version: 30, init(value) { options = value; } };
+    vm.runInNewContext(source('auth.js'), a.context);
+    assert.equal(typeof options.onSuccess === 'function', shouldContinue);
+    if (shouldContinue) { options.onSuccess(); assert.deepEqual(a.navigations, ['/moj-klub?portal_locale=sr']); }
+    a.dom.window.close();
+  }
+  console.log('Social header/auth: profile initials, preserved brand, guests/logout, async races, safe text, root links, member/account/recovery and sandbox checks passed.');
+})().catch(error => { console.error(error); process.exitCode = 1; });
