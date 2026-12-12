@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-12",
+  "siteKey": "elastycnet",
+  "layoutKey": "main-layout",
+  "beforeRevision": 7,
+  "savedRevision": 11,
+  "status": "private-candidate-verified",
+  "preserved": "All pre-existing layout fields, styles and scripts; sources/manual history and sales copy preserved",
+  "privateBackup": "W:/agent-gallery-deploy/elastyc-kb-theme-20261212-before.json",
+  "nativeContent": {
+    "nodeId": "A1087",
+    "sr": "saved-and-read-back",
+    "en": "saved-and-read-back-against-current-source",
+    "sourceNote": "Svetla/tamna tema — stvarni W/M parovi12.12.2026"
+  },
+  "imagePairs": [
+    {
+      "id": "NR-ENTRY-01-W",
+      "light": "https://elastyc.net/webfront-assets/media/8c2f3b00c01306caf31e64761873aea5a826797112d6daf86a58af2d4cd05871.jpg",
+      "dark": "https://elastyc.net/webfront-assets/media/821261cd0a5cf5c1c3e2cb043b488b5362fcb5f16961266e727125f08f83791e.jpg"
+    },
+    {
+      "id": "NR-ENTRY-01-M",
+      "light": "https://elastyc.net/webfront-assets/media/5db4ba2f616a9406c9bd93a55fd4cd850274100c571aa7884169ce16936514b8.jpg",
+      "dark": "https://elastyc.net/webfront-assets/media/de240f129c528c8f64c7f2204ce87682872ac20da0dd916186c532317689e631.jpg"
+    }
+  ],
+  "media": [
+    {
+      "id": "NR-ENTRY-01-W",
+      "theme": "light",
+      "url": "https://elastyc.net/webfront-assets/media/8c2f3b00c01306caf31e64761873aea5a826797112d6daf86a58af2d4cd05871.jpg",
+      "sha256": "8c2f3b00c01306caf31e64761873aea5a826797112d6daf86a58af2d4cd05871",
+      "bytes": 65311,
+      "width": 1280,
+      "height": 720,
+      "mime": "image/jpeg",
+      "original": "Actual browser screenshot; no pixel editing"
+    },
+    {
+      "id": "NR-ENTRY-01-W",
+      "theme": "dark",
+      "url": "https://elastyc.net/webfront-assets/media/821261cd0a5cf5c1c3e2cb043b488b5362fcb5f16961266e727125f08f83791e.jpg",
+      "sha256": "821261cd0a5cf5c1c3e2cb043b488b5362fcb5f16961266e727125f08f83791e",
+      "bytes": 64816,
+      "width": 1280,
+      "height": 720,
+      "mime": "image/jpeg",
+      "original": "Actual browser screenshot; no pixel editing"
+    },
+    {
+      "id": "NR-ENTRY-01-M",
+      "theme": "light",
+      "url": "https://elastyc.net/webfront-assets/media/5db4ba2f616a9406c9bd93a55fd4cd850274100c571aa7884169ce16936514b8.jpg",
+      "sha256": "5db4ba2f616a9406c9bd93a55fd4cd850274100c571aa7884169ce16936514b8",
+      "bytes": 18850,
+      "width": 390,
+      "height": 844,
+      "mime": "image/jpeg",
+      "original": "Actual browser screenshot; no pixel editing"
+    },
+    {
+      "id": "NR-ENTRY-01-M",
+      "theme": "dark",
+      "url": "https://elastyc.net/webfront-assets/media/de240f129c528c8f64c7f2204ce87682872ac20da0dd916186c532317689e631.jpg",
+      "sha256": "de240f129c528c8f64c7f2204ce87682872ac20da0dd916186c532317689e631",
+      "bytes": 20287,
+      "width": 390,
+      "height": 844,
+      "mime": "image/jpeg",
+      "original": "Actual browser screenshot; no pixel editing"
+    }
+  ],
+  "publicPublish": false,
+  "runtimeFilesChanged": [],
+  "sourceSha256": {
+    "knowledge-theme.css": "0880d25072a207568eb2f90dd92c096b38f2095991bb797c44a8ab3d68bf183b",
+    "knowledge-theme.js": "bded46dc472a2c7c39b56115ef5d5249de85e646fd2342f81eb35a48fe684a3c",
+    "image-pairs.json": "92beb5d8ae67342426d811f969639a00506d216b97db32de757dd75a28bdf6e9",
+    "prepare.mjs": "2a3d2ab3ea09e4911a60b8c8449238266eb4ad4c37f5791a9bdeec7d6398ef1f"
+  },
+  "candidateRelease": "r-20261212103947-ec48a0f7-02307e2520b2",
+  "candidateSnapshotHash": "04f9367ba4733b38264b225579ce6139e14daf0f80aeffd429c8ba673da6d6d4",
+  "verification": {
+    "wideViewport": "1280x720",
+    "mobileViewport": "390x844",
+    "srViews": [
+      "Narudžbina kupca: Light/Dark + paired images",
+      "Nalog za otpremu: preserved selection through mobile search and back"
+    ],
+    "enViews": [
+      "Customer order: Light/Dark + paired images; SR UI notice retained"
+    ],
+    "images": "All four new originals loaded in the matching SR/EN theme; earlier two draft images retained",
+    "preference": "Private opaque Candidate reload and search navigation verified with kb_theme URL; no sandbox relaxation",
+    "breadcrumbs": "Dark muted text rgb181,198,210; light uses site muted token",
+    "horizontalOverflow": false,
+    "robots": "noindex,nofollow,noarchive",
+    "galleryPreference": "Original Dark restored through actual theme control and confirmed after full reload",
+    "scopeLimit": "Theme review of NR SR/EN and NO SR; prior ten-SR/ten-EN content review remains its separate dated receipt. Other screenshot briefs not captured."
+  },
+  "lightUrl": "https://elastyc.net/webfront-admin-preview.php?wf_path=%2Felastyc-ai%2Fbaza-znanja%2Fprodaja%2Fnarudzbina-kupca&release=r-20261212103947-ec48a0f7-02307e2520b2&kb_theme=light",
+  "darkUrl": "https://elastyc.net/webfront-admin-preview.php?wf_path=%2Felastyc-ai%2Fbaza-znanja%2Fprodaja%2Fnarudzbina-kupca&release=r-20261212103947-ec48a0f7-02307e2520b2&kb_theme=dark"
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "id": "NR-ENTRY-01-W",
+    "light": "https://elastyc.net/webfront-assets/media/8c2f3b00c01306caf31e64761873aea5a826797112d6daf86a58af2d4cd05871.jpg",
+    "dark": "https://elastyc.net/webfront-assets/media/821261cd0a5cf5c1c3e2cb043b488b5362fcb5f16961266e727125f08f83791e.jpg"
+  },
+  {
+    "id": "NR-ENTRY-01-M",
+    "light": "https://elastyc.net/webfront-assets/media/5db4ba2f616a9406c9bd93a55fd4cd850274100c571aa7884169ce16936514b8.jpg",
+    "dark": "https://elastyc.net/webfront-assets/media/de240f129c528c8f64c7f2204ce87682872ac20da0dd916186c532317689e631.jpg"
+  }
+]
