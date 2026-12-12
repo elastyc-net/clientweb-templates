@@ -110,3 +110,14 @@ Odvojeni originali se više ne preuzimaju samo zato što se promenila tema nakon
 što ih je komponenta zamenila. Potpuna kontrola početnih zahteva traži poseban
 pregled i odobrenu izmenu native media markup ugovora u vlasničkom renderer-u;
 ovde nisu menjani engine, transport, sandbox niti deploy mehanizam.
+
+
+### Čitljivost tamne teme — 12.12.2026.
+
+Revizija 14 pojačava razliku običnog i boldovanog teksta samo u tamnoj temi:
+članak koristi #ced8e2 / 400, semantički strong/b #fff / 800; meni ima mirnije
+obične stavke #b5c6d2 / 400, grupe #edf3f8 / 700, koren #fff / 750 i aktivni
+članak u postojećem akcentu / 700. Naslovi su beli. Svetla tema nema ove override-e
+(provereno: običan tekst 400, strong 700, oba #172033). Native grane, uvlačenje,
+media skripta i ostali layout assets nisu menjani. Provereno u stvarnom Candidate-u
+kroz computed stilove, screenshot, prelaz Light/Dark i praznu console evidenciju.

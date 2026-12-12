@@ -66,3 +66,12 @@ body:has(.wf-kb-reading) .wf-site-header :is(a,button):focus-visible {outline-co
 
 html .wf-kb-reading__breadcrumbs,
 html .wf-kb-reading__breadcrumbs a {color:var(--es-kb-muted)}
+
+/* Dark reading hierarchy: distinguish normal text from semantic emphasis. */
+html[data-elastyc-kb-theme="dark"] .wf-kb-reading__article {color:#ced8e2}
+html[data-elastyc-kb-theme="dark"] .wf-kb-reading__article :is(strong,b) {color:#fff;font-weight:800}
+html[data-elastyc-kb-theme="dark"] .wf-kb-reading__article :is(h1,h2,h3) {color:#fff}
+html[data-elastyc-kb-theme="dark"] .wf-kb-reading .wf-kb-reading__tree :is(li>a,li>span) {color:#b5c6d2;font-weight:400}
+html[data-elastyc-kb-theme="dark"] .wf-kb-reading .wf-kb-reading__tree li:has(>a+details)>a {color:#edf3f8;font-weight:700}
+html[data-elastyc-kb-theme="dark"] .wf-kb-reading .wf-kb-reading__tree .wf-kb-reading__tree-root>li>a {color:#fff;font-weight:750}
+html[data-elastyc-kb-theme="dark"] .wf-kb-reading .wf-kb-reading__tree a[aria-current="page"] {color:var(--es-kb-accent);font-weight:700}

@@ -3,7 +3,7 @@
   "siteKey": "elastycnet",
   "layoutKey": "main-layout",
   "beforeRevision": 7,
-  "savedRevision": 13,
+  "savedRevision": 14,
   "status": "private-candidate-verified",
   "preserved": "All pre-existing layout fields, styles and scripts; sources/manual history and sales copy preserved",
   "privateBackup": "W:/agent-gallery-deploy/elastyc-kb-theme-20261212-before.json",
@@ -74,7 +74,7 @@
   "publicPublish": false,
   "runtimeFilesChanged": [],
   "sourceSha256": {
-    "knowledge-theme.css": "0880d25072a207568eb2f90dd92c096b38f2095991bb797c44a8ab3d68bf183b",
+    "knowledge-theme.css": "2b77db9f25d179563613571341b74189bb476235dc97e821869da584c983ab06",
     "knowledge-theme.js": "66c4585d86646d94c06682a0195eaa1122c7335f611ae991eb361eb8ffc3c6af",
     "image-pairs.json": "92beb5d8ae67342426d811f969639a00506d216b97db32de757dd75a28bdf6e9",
     "knowledge-media.css": "29d450ce97ccc8befb839d921de961785b81ff7ecddd8a93460ed120bed09013",
@@ -82,8 +82,8 @@
     "media-groups.json": "f10f0df21f5aed35aeab79dfbd3060a09db104cb7d9f98dbcca9ca9f4c1496e7",
     "prepare.mjs": "37614dba3ac523f0a35d4414db32b7d2962a9227153c999eb0588f50fd96d254"
   },
-  "candidateRelease": "r-20261212124333-38b361e9-1fb53d7e111f",
-  "candidateSnapshotHash": "72122c9fad23b5c0644ca8a94a7b28de902c6ba208e38ebb53839daaa7d9ce93",
+  "candidateRelease": "r-20261212125033-862cb7cf-03ef0fd57803",
+  "candidateSnapshotHash": "6be5bb3aaa0f4edd76243bdb38af89ada6872e18fba1c0ff1d832bd0951f201c",
   "verification": {
     "wideViewport": "1280x720",
     "mobileViewport": "390x844",
@@ -102,8 +102,8 @@
     "galleryPreference": "Original Dark restored through actual theme control and confirmed after full reload",
     "scopeLimit": "Theme review of NR SR/EN and NO SR; prior ten-SR/ten-EN content review remains its separate dated receipt. Other screenshot briefs not captured."
   },
-  "lightUrl": "https://elastyc.net/webfront-admin-preview.php?wf_path=%2Felastyc-ai%2Fbaza-znanja%2Fprodaja%2Fnarudzbina-kupca&release=r-20261212124333-38b361e9-1fb53d7e111f&kb_theme=light&kb_device=mobile",
-  "darkUrl": "https://elastyc.net/webfront-admin-preview.php?wf_path=%2Felastyc-ai%2Fbaza-znanja%2Fprodaja%2Fnarudzbina-kupca&release=r-20261212124333-38b361e9-1fb53d7e111f&kb_theme=dark&kb_device=mobile",
+  "lightUrl": "https://elastyc.net/webfront-admin-preview.php?wf_path=%2Felastyc-ai%2Fbaza-znanja%2Fprodaja%2Fnarudzbina-kupca&release=r-20261212125033-862cb7cf-03ef0fd57803&kb_theme=light&kb_device=mobile",
+  "darkUrl": "https://elastyc.net/webfront-admin-preview.php?wf_path=%2Felastyc-ai%2Fbaza-znanja%2Fprodaja%2Fnarudzbina-kupca&release=r-20261212125033-862cb7cf-03ef0fd57803&kb_theme=dark&kb_device=mobile",
   "previousThemeCandidate": "r-20261212103947-ec48a0f7-02307e2520b2",
   "readerMediaDelivery": {
     "date": "2026-12-12",
@@ -161,5 +161,61 @@
       "Native initial Markdown img src can start extra downloads before client component initialization; single initial theme/device request not guaranteed",
       "NR-ALLOC-02 Light pair not captured"
     ]
+  },
+  "previousMediaCandidate": "r-20261212124333-38b361e9-1fb53d7e111f",
+  "typographyDelivery": {
+    "date": "2026-12-12",
+    "beforeRevision": 13,
+    "savedRevision": 14,
+    "status": "private-candidate-verified",
+    "backup": "W:/agent-gallery-deploy/kb-type-20261212-before.json",
+    "readback": "W:/agent-gallery-deploy/kb-type-20261212-readback.json",
+    "layoutMatches": true,
+    "productionUnchanged": "r-20261210150748-c6336731-4ca2a8787dd2",
+    "dark": {
+      "normal": {
+        "color": "#ced8e2",
+        "weight": 400
+      },
+      "strong": {
+        "color": "#ffffff",
+        "weight": 800
+      },
+      "navLeaf": {
+        "color": "#b5c6d2",
+        "weight": 400
+      },
+      "navGroup": {
+        "color": "#edf3f8",
+        "weight": 700
+      },
+      "navRoot": {
+        "color": "#ffffff",
+        "weight": 750
+      },
+      "navActive": {
+        "color": "#69e3b4",
+        "weight": 700
+      }
+    },
+    "light": {
+      "normal": {
+        "color": "#172033",
+        "weight": 400
+      },
+      "strong": {
+        "color": "#172033",
+        "weight": 700
+      }
+    },
+    "checks": {
+      "computedStyles": true,
+      "visualScreenshot": true,
+      "lightDarkSwitch": true,
+      "unrelatedAssetsPreserved": true,
+      "horizontalOverflow": false,
+      "consoleErrorsWarnings": []
+    },
+    "publicPublish": false
   }
 }
