@@ -14,3 +14,6 @@
 }
 #aks-header .aks-avatar[hidden] { display: none; }
 #aks-header summary { min-width: 44px; min-height: 44px; }
+
+/* Member chrome uses the same session-aware account control as public pages. */
+body[data-club-shared-chrome] .club-top { display: none; }

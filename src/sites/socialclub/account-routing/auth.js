@@ -1,3 +1,4 @@
+(function(){'use strict';function apply(){var api=window.google&&window.google.accounts&&window.google.accounts.id;if(!api||typeof api.renderButton!=='function'||api.renderButton.akDarkTheme)return;var original=api.renderButton;function render(parent,options){var local=parent&&parent.closest&&parent.closest('[data-sc-auth]');return original.call(this,parent,local?Object.assign({},options,{theme:'filled_black'}):options)}render.akDarkTheme=true;api.renderButton=render}apply();window.addEventListener('load',function(event){if(event.target&&event.target.id==='elastyc-google-identity')apply()},true)})();
 (function () {
   'use strict';
   function mount() {
@@ -28,11 +29,17 @@
       };
       window.ElastycFrontAuth.init(options);
     }
-    if (window.ElastycFrontAuth && window.ElastycFrontAuth.version >= 31) { start(); return; }
     if (!document.querySelector('[data-sc-auth-css]')) {
       var css = document.createElement('link'); css.rel = 'stylesheet';
       css.href = '/common/Elastyc/FrontAuth/front-auth.css?v=11'; css.setAttribute('data-sc-auth-css', '');
       document.head.insertBefore(css, document.head.querySelector('link[rel="stylesheet"]'));
+    }
+    if (window.ElastycFrontAuth && window.ElastycFrontAuth.version >= 31) { start(); return; }
+    var pending = document.querySelector('script[src="/common/Elastyc/FrontAuth/front-auth.js?v=31"]');
+    if (pending) {
+      pending.addEventListener('load', start, { once: true });
+      pending.addEventListener('error', fail, { once: true });
+      return;
     }
     var script = document.createElement('script'); script.src = '/common/Elastyc/FrontAuth/front-auth.js?v=31';
     script.onload = start; script.onerror = fail; document.head.appendChild(script);

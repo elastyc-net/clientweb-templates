@@ -51,6 +51,8 @@
     function refresh() {
       if (signingOut || !api() || typeof api().session !== 'function') return;
       var current = ++revision;
+      // Hide the prior identity while the server checks the current session.
+      paint(null);
       api().session().then(function (user) { if (current === revision) paint(user); })
         .catch(function () { if (current === revision) paint(null); });
     }
@@ -71,14 +73,14 @@
     }
     logout.addEventListener('click', function () {
       if (signingOut || !api() || typeof api().logout !== 'function') return;
-      signingOut = true; ++revision; logout.disabled = true;
+      signingOut = true; ++revision; paint(null); logout.disabled = true;
       status.textContent = tr('Odjavljivanje…', 'Logging out…');
       api().logout().then(function (ok) {
         if (!ok) throw new Error('logout');
         paint(null); details.open = false;
         var language = window.AKSocialI18n ? window.AKSocialI18n.language() : 'sr';
         window.location.assign('/?portal_locale=' + (language === 'en' ? 'en' : 'sr'));
-      }).catch(function () { status.textContent = tr('Odjava nije uspela. Pokušajte ponovo.', 'Unable to log out. Please try again.'); })
+      }).catch(function () { status.textContent = tr('Odjava nije uspela. Pokušajte ponovo.', 'Unable to log out. Please try again.'); signingOut = false; refresh(); })
         .finally(function () { signingOut = false; logout.disabled = false; });
     });
   }

@@ -26,7 +26,9 @@ function fixture(html, address = '/prijava', sandbox = false) {
   assert.match(f.document.querySelector('summary').getAttribute('aria-label'), /Predrag Milovanović/);
   assert.equal(f.document.querySelectorAll('.aks-brand svg').length, 2, 'brand logos remain');
   assert.equal(f.document.querySelector('.aks-avatar svg'), null, 'account avatar no longer shows the brand');
-  f.events.focus[0](); f.events.focus[0]();
+  f.events.focus[0]();
+  assert.equal(f.document.querySelector('.aks-avatar').textContent, '', 'prior identity clears while the current session is checked');
+  f.events.focus[0]();
   pending.pop()({ displayName: 'Ana Marija Žunić' }); await flush();
   pending.shift()({ displayName: 'Stale Person' }); await flush();
   assert.equal(f.document.querySelector('.aks-avatar').textContent, 'AŽ', 'latest server session wins');
@@ -43,6 +45,17 @@ function fixture(html, address = '/prijava', sandbox = false) {
   assert(f.document.querySelector('[data-aks-member] a[href="/prijava?nalog=1"]'));
   for (const brand of f.document.querySelectorAll('.aks-brand')) assert.equal(brand.getAttribute('href'), '/');
   f.dom.window.close();
+  const g = fixture(source('header.html'));
+  let failSession = false;
+  g.window.ElastycFrontAuth = { session: async () => { if (failSession) throw Error('session'); return {displayName:'Ana Žunić'}; }, logout: async () => false };
+  vm.runInNewContext(source('header.js'), g.context); await flush();
+  g.document.querySelector('[data-aks-logout]').click(); await flush();
+  assert.equal(g.document.querySelector('.aks-avatar').textContent, 'AŽ', 'failed logout rechecks the server and restores retry controls');
+  assert.match(g.document.querySelector('.aks-status').textContent, /Odjava nije uspela/);
+  failSession = true; g.events.focus[0](); await flush();
+  assert.equal(g.document.querySelector('.aks-avatar').textContent, '', 'failed session check does not retain profile text');
+  assert.equal(g.document.querySelector('.aks-user').textContent, '');
+  g.dom.window.close();
   const preview = fixture(source('header.html'), '/', true);
   let reads = 0; preview.window.ElastycFrontAuth = { session() { reads++; } };
   vm.runInNewContext(source('header.js'), preview.context);
@@ -56,6 +69,7 @@ function fixture(html, address = '/prijava', sandbox = false) {
     a.window.ElastycFrontAuth = { version: 31, init(value) { options = value; } };
     vm.runInNewContext(source('auth.js'), a.context);
     assert.equal(typeof options.onSuccess === 'function', shouldContinue);
+    assert(a.document.querySelector('[data-sc-auth-css]'), 'shared form CSS loads even when the header already loaded the SDK');
     if (shouldContinue) { options.onSuccess(); assert.deepEqual(a.navigations, ['/moj-klub?portal_locale=sr']); }
     a.dom.window.close();
   }

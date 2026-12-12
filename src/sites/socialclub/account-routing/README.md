@@ -1,77 +1,77 @@
-# Social Club account and routing source preparation
+# Social Club account and routing preparation
 
-Prepared 12 December 2026. **Not saved to CMS, built or published.** These files
-are reviewable source changes based on the public Production assets, not an
-export of the current saved Draft. Obtain exact authorized definitions and
-revisions before creating a CMS proposal. Do not overwrite a newer Draft.
+Updated 12 December 2026. **No CMS Save, Build or Publish has been performed.**
+The connector now reads the real saved Draft successfully. The OAuth 404 repair
+and engine 467 delivery are completed upstream; do not repeat installation.
 
-Files:
+## Exact authoring baseline
 
-- `header.html`, `header.js`, `header.css`: update the existing
-  `socialclub-shared-header` component. Keep the left brand, replace only the
-  right account SVG with profile initials from the existing SDK session. Clear
-  profile text for guests/logout and reject stale asynchronous profile results.
-- `footer.html`: existing shared footer, with the brand pointing to `/`.
-- `language.js`: published language dictionary, with canonical root and existing
-  member route included in locale-preserving links.
-- `auth.js`: replace the existing login/registration bootstrap. Normal successful
-  and already signed-in entry continue to `/moj-klub`; `?nalog=1`, password and
-  link recovery retain account controls. Registration confirmation runs through
-  the SDK and its successful continuation also opens the member area.
-  Sandboxed preview never redirects.
-- `home-links.mjs`: authoring-only change for existing Home, login and registration
-  back/anchor links. It changes only `/pocetna` hrefs, preserving query/fragment.
-  It does not install redirects or execute a CMS mutation.
+Snapshot `792d5913670d0ce5d2394e5632cec476ad40fa2d622c7bcbcb4d4d209be70695`:
+header revision 5, footer 1, login/membership 7, Home 8, member component 1,
+member layout 1. Pages: `tree-pocetna` 2, `prijava` 2, `registracija` 1,
+`moj-klub` 1. Always re-read concurrency state before applying a proposal.
+Original complete connector exports and proposal/review bindings are private
+local task artifacts, outside Git. Never commit review capabilities or tokens.
 
-The existing member-space source is in Social repo commit `522264f`, on
-`codex/socialclub-member-webfront-20261129`, under `webfront-site/member-space/`.
-Its page `moj-klub`, component/provider `socialclub-member` and layout
-`socialclub-member-layout` declare web/mobile targets and authenticated access.
-The provider derives Subject/contact from the verified user; group C never
-becomes a backoffice U account. This historical Draft source is evidence of the
-intended destination, **not confirmation of today's saved Draft or Production**.
-Guest Production `/moj-klub` currently returns 404; the authorized current CMS
-definition, dependencies and a real C-session acceptance must be checked before
-activating this bootstrap. Publish the functioning destination and navigation
-together, not a redirect to an unavailable page.
+`prepare-proposal.mjs SAVED_DEFINITIONS NEW_OUTPUT_DIRECTORY` prepares five
+exact definitions for `plan_shared_layout`. It performs no network calls or
+CMS/IIS writes. Keep the original exports unchanged and inspect every diff.
 
-The eventual review scope is the shared header/footer/language code, Home root
-route and preserved `/pocetna` redirect, existing login/registration code and
-back links, plus only the reviewed member page/dependencies. Confirm actual
-inheritance in `get_site_context` first. The current general managed installation
-explicitly leaves the default document unchanged; root `/` presently serves
-legacy Login. A CMS route edit alone does not prove IIS root cutover. Inspect the
-existing authorized root provisioning and prepare its exact target-bound plan;
-do not add a tenant `login.php` shim or manually rewrite a reconnect URL.
+- `header.html` preserves the left brand and replaces only the right avatar
+  content. `header.js` reads the actual SDK profile, clears the old identity
+  before rechecking the server, rejects stale responses, clears on logout,
+  and restores retry controls after a failed logout by rechecking the session.
+- `header.css` is an **addition** to saved header CSS, never a replacement.
+  The existing header styles and atmosphere script remain. The member layout
+  inherits this same shared header and marks its body so the old inline top
+  account row is hidden. Its main content, provider, access and targets remain.
+- `language.js` retains existing translations and preserves locale on root,
+  legacy Home, login, registration and member links.
+- `auth.js` retains the saved Google dark button wrapper and uses SDK 31.
+  Successful/already signed-in normal entry continues to `/moj-klub` with
+  locale; account, password and link recovery retain account controls.
+  Shared form CSS loads even if the header already loaded the SDK; an existing
+  pending SDK31 script is reused. Sandboxed previews never redirect/read a
+  profile and retain disabled SDK preview controls.
+- `footer.html` and existing login/registration back links point to `/`.
 
-Required workflow remains authorized exact-source read → typed proposal →
-private preview → explicit proposal approval → save/build → exact Candidate
-review and publicationScope → explicit publication approval. These local files
-and the synthetic local visual preview cannot authorize a CMS save or publish.
-The CMS currently says login is required, and connector reconnect targets a
-missing root `login.php`. The canonical server/common fix uses the standard
-FrontAuth login and U continuation; install it through the same pinned managed
-engine/Auth service package before retrying the connector once.
+The static batch affects all four pages. The typed `page.set_route` proposal
+for Home `/pocetna` → `/` is **separate**, as required by current tool contracts.
+Saving either invalidates the other's whole-site snapshot. Replan/repreview the
+second against the newly saved state and obtain its exact approval; do not
+reuse stale approval bindings. Both changes must reach the same final Candidate
+before any Production publication. Save/Build alone never publish.
 
-Native investigation found the existing Elastyc bridge on capacitor
-`codex/mobile-microsoft-dictation` (`288e1e8bd968ccc49fac4e6912d144b765d35ebe`):
-`www/mobile-sso-login.js` and `mobile-instance-session.js`. It uses the system
-browser, bounded state/challenge, one-use redeem and the existing native callback.
-It is restricted to `https://elastyc.net`, Android, Store/Test application IDs
-and U users. Server sources `efc4f1b` / `caa70b0` have corresponding client and
-U-session restrictions on `origin/codex/mobile-store-callbacks` and
-`origin/codex/frontauth-mobile-microsoft`; they are not on current server main.
-Fresh SSH fetch confirmed capacitor main `8f09811ff7428f847c61a74466845ce1bb547976`
-is older and uses `logcheck.php`; the connected GitHub file read returned 404.
-Social's `net.elastyc.socialclub` C-member app is outside that bridge's current
-contract. Its dirty local source uses logcheck; remote Social main still has
-mock authentication. No mobile source or native package was changed. Reuse and
-explicitly extend the existing bridge for this app/tenant/C-user contract;
-do not invent a second SSO protocol or relax U/backoffice checks.
+## Verification and remaining gates
 
-Validation: `NODE_PATH=<jsdom-26.1.0-node_modules> node
-tools/test-socialclub-account-routing.cjs`, JS syntax checks, and a clearly
-labeled synthetic local Chrome preview on desktop and 390px. This does not
-certify a live CMS Candidate, real authenticated member landing, phone device,
-Store build, event/payment flow or root cutover. User's newly confirmed account
-was preserved; password policy/minimum length is outside these changes.
+DOM tests cover real-name initials with synthetic profiles, safe text, guest and
+logout clearing, identity rechecks, async races, logout failure, preserved brand,
+member/account/recovery continuation, form CSS and sandbox behavior. Exact CMS
+previews of all four pages have been inspected on desktop and in the tool's
+390px mobile frame (373px content plus scrollbar), with no horizontal overflow.
+These previews show anonymous/synthetic preview state, never a real C session.
+
+Fresh public checks: `/` HTTP 200 with legacy title `Početna`, `/pocetna` 200,
+`/moj-klub` guest 404. Native CMS shows Production
+`r-20261129140511-5881ee31-86047012e258` and old Candidate
+`r-20261201083804-be6c2c82-108f8df65b6b`; neither was changed or approved.
+CMS reports publishing/public access/clean URLs enabled. The SSH account cannot
+read private tenant config; no ACL was changed. The installed clean URL rule
+excludes root, so an approved CMS route change alone does not prove root cutover.
+Prepare/verify the supported tenant root provisioning before publication; do not
+create a login shim or silently patch tenant server files.
+
+Next gates: explicit approval of the exact static proposal for Save, then exact
+route proposal after rebase, final Candidate Build, real authorized C-session
+acceptance including `unlinked`, exact Candidate/publicationScope review, and
+separate publication approval. Preserve the user's confirmed account, group C,
+zero membership, business data and existing member provider.
+
+## Native application boundary
+
+Existing bridge: capacitor `codex/mobile-microsoft-dictation`, commit `288e1e8`,
+`www/mobile-sso-login.js` / `mobile-instance-session.js`. Its current contract is
+Elastyc tenant, U users and existing Android app IDs. Social's
+`net.elastyc.socialclub` C-member contract remains outside it. Native Social
+source is dirty and unchanged. Web/mobile targets and a browser viewport check
+are not native authentication/device/Store acceptance.
