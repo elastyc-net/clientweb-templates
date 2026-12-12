@@ -28,13 +28,13 @@
       };
       window.ElastycFrontAuth.init(options);
     }
-    if (window.ElastycFrontAuth && window.ElastycFrontAuth.version >= 30) { start(); return; }
+    if (window.ElastycFrontAuth && window.ElastycFrontAuth.version >= 31) { start(); return; }
     if (!document.querySelector('[data-sc-auth-css]')) {
       var css = document.createElement('link'); css.rel = 'stylesheet';
       css.href = '/common/Elastyc/FrontAuth/front-auth.css?v=11'; css.setAttribute('data-sc-auth-css', '');
       document.head.insertBefore(css, document.head.querySelector('link[rel="stylesheet"]'));
     }
-    var script = document.createElement('script'); script.src = '/common/Elastyc/FrontAuth/front-auth.js?v=30';
+    var script = document.createElement('script'); script.src = '/common/Elastyc/FrontAuth/front-auth.js?v=31';
     script.onload = start; script.onerror = fail; document.head.appendChild(script);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, { once: true });

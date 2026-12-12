@@ -53,7 +53,7 @@ function fixture(html, address = '/prijava', sandbox = false) {
     ['/prijava#registration=synthetic', false, true], ['/prijava', true, false]
   ]) {
     const a = fixture('<div data-sc-auth="login"></div>', address, sandbox); let options;
-    a.window.ElastycFrontAuth = { version: 30, init(value) { options = value; } };
+    a.window.ElastycFrontAuth = { version: 31, init(value) { options = value; } };
     vm.runInNewContext(source('auth.js'), a.context);
     assert.equal(typeof options.onSuccess === 'function', shouldContinue);
     if (shouldContinue) { options.onSuccess(); assert.deepEqual(a.navigations, ['/moj-klub?portal_locale=sr']); }
