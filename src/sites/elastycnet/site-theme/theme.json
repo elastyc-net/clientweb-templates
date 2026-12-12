@@ -1,0 +1,93 @@
+{
+  "brand": {
+    "faviconUrl": "/favicon.ico",
+    "logoAlt": "Elastyc",
+    "logoUrl": "https://elastyc.net/commonAssets/Images/elastic-template-logo2.png",
+    "name": "Elastyc",
+    "logoLightUrl": "/common/Elastyc/Forms/Main/assets/elastyc-logo-light.svg",
+    "logoDarkUrl": "/common/Elastyc/Forms/Main/assets/elastyc-logo-dark.svg"
+  },
+  "colors": {
+    "accent": "#31C78C",
+    "background": "#F4F7FB",
+    "border": "#D7DFE9",
+    "danger": "#DC3545",
+    "muted": "#64748B",
+    "primary": "#176B57",
+    "secondary": "#172033",
+    "success": "#16825D",
+    "surface": "#FFFFFF",
+    "text": "#172033"
+  },
+  "layout": {
+    "containerMaxWidthPx": 1280,
+    "radiusPx": 12,
+    "spacingUnitPx": 4
+  },
+  "themeVersion": 2,
+  "typography": {
+    "baseSizePx": 16,
+    "bodyFamily": "Inter, Arial, sans-serif",
+    "bodyGoogleFamily": "Inter",
+    "bodyWeight": 400,
+    "buttonWeight": 600,
+    "headingFamily": "Manrope, Arial, sans-serif",
+    "headingGoogleFamily": "Manrope",
+    "headingWeight": 800,
+    "menuWeight": 500
+  },
+  "surfaces": {
+    "header": {
+      "background": "#FFFFFF",
+      "text": "#172033",
+      "muted": "#64748B",
+      "border": "#D7DFE9",
+      "link": "#172033",
+      "hover": "#E7F4EE",
+      "focus": "#176B57"
+    },
+    "footer": {
+      "background": "#0B1D2C",
+      "text": "#F2F6F7",
+      "muted": "#9AB1BC",
+      "border": "#344C5D",
+      "link": "#EDF3F8",
+      "hover": "#173749",
+      "focus": "#69E3B4"
+    }
+  },
+  "darkMode": {
+    "colors": {
+      "primary": "#69E3B4",
+      "secondary": "#1A3042",
+      "accent": "#69E3B4",
+      "background": "#0E1C29",
+      "surface": "#142635",
+      "text": "#EDF3F8",
+      "muted": "#B5C6D2",
+      "border": "#344C5D",
+      "danger": "#FF8493",
+      "success": "#6BD3A3"
+    },
+    "surfaces": {
+      "header": {
+        "background": "#142635",
+        "text": "#EDF3F8",
+        "muted": "#B5C6D2",
+        "border": "#344C5D",
+        "link": "#EDF3F8",
+        "hover": "#203D38",
+        "focus": "#69E3B4"
+      },
+      "footer": {
+        "background": "#0B1D2C",
+        "text": "#F2F6F7",
+        "muted": "#9AB1BC",
+        "border": "#344C5D",
+        "link": "#EDF3F8",
+        "hover": "#173749",
+        "focus": "#69E3B4"
+      }
+    }
+  }
+}

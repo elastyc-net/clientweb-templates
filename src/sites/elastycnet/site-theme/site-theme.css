@@ -1,0 +1,18 @@
+/* Standard ThemeRuntime owns preference, storage and system changes. */
+.wf-site-header__inner{grid-template-columns:150px minmax(0,1fr) auto auto;grid-template-areas:"brand navigation actions theme";gap:18px}
+[data-es-site-theme-source]{grid-area:theme;min-width:0}
+[data-es-site-theme-source][hidden]{display:none!important}
+.wf-site-header .es-site-theme{margin:0;padding:0 8px;border:0;white-space:nowrap;font-size:12px}
+.wf-site-header .es-site-theme select{max-width:110px}
+.wf-site-header .es-nav-account .es-site-theme{display:flex;justify-content:space-between;margin-top:12px;padding:12px 0 0;border-top:1px solid var(--wf-color-border)}
+html[data-wf-theme="dark"] .wf-site-header{background:var(--wf-color-surface);color:var(--wf-color-text);border-color:var(--wf-color-border)}
+html[data-wf-theme="dark"] .wf-site-header :is(.es-nav-link,.es-nav-group-button,.es-login,.es-nav-toggle){color:var(--wf-color-text)}
+html[data-wf-theme="dark"] .wf-site-header :is(.es-nav-panel,.es-nav-children,.es-nav-mobile-actions,.es-nav-toggle,.es-account-panel){background:var(--wf-color-surface);border-color:var(--wf-color-border);color:var(--wf-color-text)}
+html[data-wf-theme="dark"] .wf-site-header .es-nav-children .es-nav-children{background:transparent}
+html[data-wf-theme="dark"] .wf-site-header :is(.es-nav-link,.es-nav-group-button):hover{background:var(--wf-color-secondary);color:var(--wf-color-primary)}
+html[data-wf-theme="dark"] .wf-site-header .es-contact{background:var(--wf-color-primary);color:var(--wf-color-on-primary)}
+html[data-wf-theme="dark"] .elastyc-home{color-scheme:dark;--ink:var(--wf-color-text);--muted:var(--wf-color-muted);--white:var(--wf-color-surface);--paper:var(--wf-color-background);--wash:var(--wf-color-secondary);--line:var(--wf-color-border);--teal:var(--wf-color-primary)}
+html[data-wf-theme="dark"] .elastyc-home .contact{color:#edf3f8}
+html[data-wf-theme="dark"] .elastyc-home .action-dark{background:var(--wf-color-primary);color:var(--wf-color-on-primary)}
+@media(max-width:1150px){.wf-site-header__inner{grid-template-columns:125px minmax(0,1fr) auto auto;gap:10px}.es-header-actions{gap:10px}}
+@media(max-width:980px){.wf-site-header__inner{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand navigation";gap:20px}}

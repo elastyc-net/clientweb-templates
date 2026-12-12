@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-12",
+  "status": "prepared-native-theme-blocked-by-legacy-adoption",
+  "cmsWrites": 0,
+  "runtimeFilesInstalled": 0,
+  "publicPublish": false,
+  "nativeReference": {
+    "release": "wf-code-465-12d592df0ed4",
+    "commit": "12d592df0ed4ee246accd83cc22c4815a44b7f36",
+    "sha256": "214586a6c01675154a8d1c5ff57563872b4c1e66902baa64b7fb925aa725d951",
+    "status": "approved"
+  },
+  "preparedOperations": [
+    {
+      "itemType": "site-config",
+      "itemKey": "site",
+      "expectedRevision": 23
+    },
+    {
+      "itemType": "layout",
+      "itemKey": "main-layout",
+      "expectedRevision": 14
+    },
+    {
+      "itemType": "layout",
+      "itemKey": "elastyc-main-en",
+      "expectedRevision": 2
+    }
+  ],
+  "nativeValidation": {
+    "validated": [
+      "site-config/site",
+      "layout/main-layout",
+      "layout/elastyc-main-en"
+    ],
+    "cmsWrites": 0
+  },
+  "preflight": "Legacy Webfront must be adopted from a matching verified package in a quiescent maintenance window.",
+  "comparison": {
+    "knownPaths": 1561,
+    "same": 1084,
+    "changed": 66,
+    "missing": 411,
+    "unexpectedExtraFiles": "not-inventoried"
+  },
+  "browserChecks": {
+    "systemDefault": true,
+    "lightDark": true,
+    "kbSynchronized": true,
+    "oneGlobalDropdown": true,
+    "zeroKbSwitches": true,
+    "reloadPersistsManualChoice": true,
+    "navigationPersistsManualChoice": true,
+    "systemReset": true,
+    "mobileViewport": "390x844",
+    "mobileControlMoved": true,
+    "horizontalOverflow": false,
+    "consoleWarningsErrors": []
+  },
+  "liveChanges": "None; existing KB Candidate and Production unchanged in this task",
+  "preview": "http://127.0.0.1:8766/site-theme-preview.html"
+}
