@@ -1,8 +1,21 @@
 # Social Club account and routing preparation
 
-Updated 12 December 2026. **No CMS Save, Build or Publish has been performed.**
-The connector now reads the real saved Draft successfully. The OAuth 404 repair
-and engine 467 delivery are completed upstream; do not repeat installation.
+Updated 13 December 2026. **The web account/root/member flow is published.**
+Current public release `r-20261213145736-e537a881-02c74d4426cc` was independently
+checked in the user's existing Chrome: real PM initials, signed C root and login
+continuation to `/moj-klub`, no fabricated membership, mobile 390px without
+horizontal overflow. Anonymous root200, `/pocetna`301 → `/`, member404. Full saved
+Draft header8/login10 scripts match this checkout at `9c82e21`; root page3 uses
+`/`. Existing account-routing DOM and Social registration-link tests pass.
+This verification made no new CMS Save/Build/Publish, auth/policy or account change.
+The older preparation notes below record the 12 December baseline and gates;
+those web publication gates were completed upstream on 13 December. Do not repeat
+installation or reapply the old definitions over current Draft.
+
+Current evidence: [read-only verification](https://github.com/elastyc-net/common/blob/main/docs/qa/auth/socialclub-current-state-2026-12-13.json).
+The confirmed Microsoft/email-link account is preserved. The full reset matrix,
+separate fresh local-email scenario and native Social C bridge/device acceptance
+remain incomplete.
 
 ## Exact authoring baseline
 
@@ -51,7 +64,7 @@ second against the newly saved state and obtain its exact approval; do not
 reuse stale approval bindings. Both changes must reach the same final Candidate
 before any Production publication. Save/Build alone never publish.
 
-## Verification and remaining gates
+## Prepublication verification history (12 December)
 
 DOM tests cover real-name initials with synthetic profiles, safe text, guest and
 logout clearing, identity rechecks, async races, logout failure, preserved brand,
@@ -70,7 +83,7 @@ excludes root, so an approved CMS route change alone does not prove root cutover
 Prepare/verify the supported tenant root provisioning before publication; do not
 create a login shim or silently patch tenant server files.
 
-Next gates: explicit approval of the exact static proposal for Save, then exact
+At that point the remaining gates were explicit approval of the exact static proposal for Save, then exact
 route proposal after rebase, final Candidate Build, real authorized C-session
 acceptance including `unlinked`, exact Candidate/publicationScope review, and
 separate publication approval. Preserve the user's confirmed account, group C,
