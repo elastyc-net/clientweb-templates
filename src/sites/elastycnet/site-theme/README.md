@@ -1,6 +1,8 @@
 # Elastyc: jedna tema celog sajta
 
-Status 13.12.2026: **standardni engine je migriran; globalna tema i pripremljena baza znanja objavljene su na javnom Elastycu.** Izbor svetle/tamne teme provereno ostaje posle reload-a i prelaska na druge stranice.
+Status 13.12.2026: **globalna tema i baza znanja su objavljene, a Dark paleta je dodatno usaglašena na svim dostupnim tipovima stranica, uključujući custom SVG i otvorenu navigaciju.** Izbor se pamti posle reload-a i prelaska na druge stranice.
+
+[Popravljena javna Prodaja](https://elastyc.net/resenja/prodaja). Pravila za naredne komponente: [theme-contract.md](theme-contract.md).
 
 [Otvori objavljenu bazu znanja](https://elastyc.net/baza-znanja). [Primer članka sa slikama](https://elastyc.net/baza-znanja/prodaja/narudzbina-kupca). Postojeći zahtev za prijavu na KB ostaje.
 
@@ -14,7 +16,7 @@ Status 13.12.2026: **standardni engine je migriran; globalna tema i pripremljena
 
 ## Izvori i sledeća primena
 
-`theme.json` definiše native themeVersion 2, darkMode i površine. `site-theme.css` i `site-theme.js` podešavaju Elastyc zaglavlje i raspored iste kontrole. `knowledge-bridge.js` samo prati native temu.
+`theme.json` definiše native themeVersion 2, darkMode i površine. `site-theme.css` i `site-theme.js` podešavaju Elastyc zaglavlje i raspored iste kontrole. `knowledge-bridge.js` samo prati native temu. `component-theme.mjs` priprema Dark pravila za postojeće fiksne boje komponenti i shared header-a, sa native tokenima za površine, tekst, akcije, error/success i SVG. `component-theme.css` čuva kontrast native akcija i labela. Light CSS ostaje isti; inline SVG ima originalni Light paint kao fallback.
 
 ```
 node src/sites/elastycnet/site-theme/prepare.mjs fresh-cms-snapshot.json new-output-directory
@@ -31,9 +33,17 @@ Dalji tok: native validator → Save Draft sa aktuelnim očekivanim revizijama �
 - Instaliran i zdrav engine `wf-code-474-c5049def7504`, svih 1599 hash-eva odgovara, bez journal/maintenance markera. Koristi se standardni native installer sa preimage/ACL backupom, health proverom i recovery-jem; receipt nije ručno napravljen.
 - Administrator kit iz uspešnog CI 49037358519, commit `2f7e49d90eb491a31ff61ec49e3a83b322dca825`; artifact digest i svih 1776 fajlova provereni su pre izvršavanja.
 - Korisnik je izričito potvrdio da četiri Webfront ulaza pređu sa IUSR na postojeći izdvojeni pool. Root, legacy aplikacije, prijava, drugi sajtovi i CMS autorizacija nisu menjani. Privatni `.before-iis.json` i `.before-acl.json` preimages su sačuvani.
-- Sačuvane CMS revizije: site 24, main-layout 18, elastyc-main-en 6. Stvarni Candidate: `r-20261213111911-05757ba2-f3a43a8863ba`.
+- Sačuvane CMS revizije: site 24, main-layout 23, elastyc-main-en 11. Pet SVG komponenti ažurirano je samo po paint atributima, uz nepromenjenu geometriju i tekst. Theme source Candidate: `r-20261213121642-1e5645ec-a6ec25858f24`.
 - Provereni System, Light/Dark, SR/EN, jedna kontrola, nula KB switcheva, promena odgovarajućeg screenshot para, 390×844 bez horizontalnog prelivanja, mobilni meni i kontrast obe teme; Web/Mobilni sinhronizacija obe grupe, prenos režima na Ponude, fullscreen i 100% zum. Nema browser console upozorenja ili grešaka. Fizički iOS/Android pinch nije ponovo testiran.
-- Objavljen Production `r-20261213114126-0470c62a-23d656080af8`; zasebni Home SR/EN koristi pregledani themed release `r-20261213111911-05757ba2-f3a43a8863ba`. Native KB publisher sačuvao je privatni Candidate `r-20261213114121-8a9d8788-8adec6511696`; kanali su usklađeni. Raniji `upgrade-review.json` čuva istorijski nalaz, a aktuelni status je u `delivery.json`.
+- Objavljen Production `r-20261213121942-78049afd-9812193bc99d`; zasebni Home SR/EN koristi themed release `r-20261213121642-1e5645ec-a6ec25858f24`. Native KB publisher sačuvao je privatni Candidate `r-20261213121937-a810aa1e-c7d0c56322da`; kanali su usklađeni. Raniji `upgrade-review.json` čuva istorijski nalaz, a aktuelni status je u `delivery.json`.
 - Posle posebne korisničke potvrde objavljeno je 240 pripremljenih KB stranica kroz ugrađeni `publish-knowledge.php` plan/stage/apply; svih 240 zadržava authenticated pristup. Pet članaka „U pripremi” izostavljeno je. Dve stare adrese kategorija pokrivene su postojećim slug-change redirectima.
 - Na javnom sajtu provereni su Dark i Light posle reload-a, Dark od Home do KB članka, Light od Narudžbine do Ponuda i O nama. Izbor je na kraju vraćen na Po uređaju. Privatni sandbox i dalje ima opisano ograničenje storage-a.
 - Prvi puni Publish vraćen je ugrađenim rollback-om zbog izostanka postojeće KB projekcije. Završni tok objavljuje pregledanu site temu pa KB projekciju standardnim publisherom; istorija prethodne javne verzije `r-20261210150748-c6336731-4ca2a8787dd2` ostaje dostupna.
+
+## Obuhvat Dark dopune
+
+- Pregledano 98 CMS ruta; 95 dostupnih provereno je na desktopu i 390×844. Preostale tri imaju postojeći permission pristup i u pregledu vraćaju 404; prava nisu proširivana.
+- Dark pravila obuhvataju 27 postojećih komponentnih stilova i oba shared header layout-a. Pet komponenti dobilo je 83 SVG paint tokena. Nema detektovanih velikih svetlih površina ili horizontalnog prelivanja u 95 pregledanih Dark stranica. Završne labele prijave i svi otvoreni desktop/mobilni meniji provereni su zasebno.
+- Provereno na javnoj Prodaji i KB članku, uključujući menu, reload i prelazak sa sajta na KB; Light SVG fallback vraća originalni paint. Theme izbor je na kraju vraćen na System. Osam testova pripreme prolazi; ponovljena priprema nad završnim CMS snapshot-om daje nula izmena.
+- Pre objave potvrđen je potpuno isti sadržaj, stablo, linkovi i statusi svih 240 KB stranica, uz postojeći authenticated pristup i pet izostavljenih članaka. Svih 98 CMS page definicija, njihove rute, sadržaj i prava, kao i provider definicije ostali su isti.
+- Provera boja i DOM kontrasta je pomoćna provera, ne formalna WCAG potvrda. Privatni sandbox ne podržava neke native interaktivne provider tokove; njihovo ponašanje nije menjano. Sitni tekst postojeće Light KB prezentacije ima ranije niske kontraste i ostaje odvojena dorada.

@@ -1,0 +1,28 @@
+/* Shared palette for custom inline SVGs. Light retains each reviewed fallback. */
+html[data-wf-theme="dark"] {
+  --es-art-paper: var(--wf-color-surface);
+  --es-art-soft: var(--wf-color-secondary);
+  --es-art-strong: var(--wf-color-primary);
+  --es-art-line: var(--wf-color-primary);
+}
+/* Preserve native contrast on actions after adapting legacy custom paint. */
+html[data-wf-theme="dark"] .elastyc-home .action-dark,
+html[data-wf-theme="dark"] .elastyc-home .contact .action {
+  background: var(--wf-color-primary);
+  color: var(--wf-color-on-primary);
+}
+html[data-wf-theme="dark"] .elastyc-home .process-icon {
+  color: var(--wf-color-primary);
+}
+
+/* Native auth labels are injected with a fixed gray by the shared auth UI. */
+html[data-wf-theme="dark"] .efa-root label,
+html[data-wf-theme="dark"] .efa-root label > span,
+html[data-wf-theme="dark"] .efa-root .efa-or { color: var(--wf-color-muted); }
+
+/* Native primary contrast also applies while the header action is hovered. */
+html[data-wf-theme="dark"] .wf-site-header[data-wf-header] a.es-contact,
+html[data-wf-theme="dark"] .wf-site-header[data-wf-header] a.es-contact:hover {
+  background: var(--wf-color-primary);
+  color: var(--wf-color-on-primary);
+}
