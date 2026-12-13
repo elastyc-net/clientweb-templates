@@ -1,62 +1,71 @@
 {
-  "date": "2026-12-12",
-  "status": "prepared-native-theme-blocked-by-legacy-adoption",
-  "cmsWrites": 0,
-  "runtimeFilesInstalled": 0,
+  "date": "2026-12-13",
+  "status": "applied-to-cms-and-verified-private-kb-candidate",
   "publicPublish": false,
-  "nativeReference": {
-    "release": "wf-code-465-12d592df0ed4",
-    "commit": "12d592df0ed4ee246accd83cc22c4815a44b7f36",
-    "sha256": "214586a6c01675154a8d1c5ff57563872b4c1e66902baa64b7fb925aa725d951",
-    "status": "approved"
+  "engine": {
+    "releaseId": "wf-code-474-c5049def7504",
+    "sha256": "09f12c1976d598c37293a6b086656b0556bd98ac8b010ee4db7a6fa27f24a780",
+    "state": "ready",
+    "healthVerified": true,
+    "verifiedFiles": 1599,
+    "drift": [],
+    "maintenance": false,
+    "journal": false
   },
-  "preparedOperations": [
-    {
-      "itemType": "site-config",
-      "itemKey": "site",
-      "expectedRevision": 23
-    },
-    {
-      "itemType": "layout",
-      "itemKey": "main-layout",
-      "expectedRevision": 14
-    },
-    {
-      "itemType": "layout",
-      "itemKey": "elastyc-main-en",
-      "expectedRevision": 2
-    }
+  "adminKit": {
+    "sourceCommit": "2f7e49d90eb491a31ff61ec49e3a83b322dca825",
+    "ciRun": 49037358519,
+    "artifactId": 16643800508,
+    "sha256": "26c73e0c5a401969c838a7538b1f5282dd1710eaa022a3f0a0fa48c77f32d607",
+    "verifiedFiles": 1776
+  },
+  "confirmedRequestIdentityChanges": [
+    "page.php",
+    "webfront-admin.php",
+    "webfront-admin-api.php",
+    "webfront-admin-preview.php"
   ],
-  "nativeValidation": {
-    "validated": [
-      "site-config/site",
-      "layout/main-layout",
-      "layout/elastyc-main-en"
-    ],
-    "cmsWrites": 0
+  "appliedRevisions": {
+    "site-config/site": 24,
+    "layout/main-layout": 18,
+    "layout/elastyc-main-en": 6
   },
-  "preflight": "Legacy Webfront must be adopted from a matching verified package in a quiescent maintenance window.",
-  "comparison": {
-    "knownPaths": 1561,
-    "same": 1084,
-    "changed": 66,
-    "missing": 411,
-    "unexpectedExtraFiles": "not-inventoried"
+  "candidate": {
+    "releaseId": "r-20261213111911-05757ba2-f3a43a8863ba",
+    "sourceHash": "f3a43a8863ba9d1a59ab778050fe64c9878a1a02a13833a76a2952add579c9ad",
+    "manifestHash": "9ee6cc2036c2da5c513a6796dd5bd1f83e4a3f4214f6e1884cb46afc6e64d753"
+  },
+  "productionUnchanged": {
+    "releaseId": "r-20261210150748-c6336731-4ca2a8787dd2",
+    "pointerSha256": "d118bafa55ebf112e6e874e2c2cd4a1ea478735f154aeea67cdb5c76cabaa17f"
   },
   "browserChecks": {
     "systemDefault": true,
     "lightDark": true,
+    "srEn": true,
     "kbSynchronized": true,
     "oneGlobalDropdown": true,
     "zeroKbSwitches": true,
-    "reloadPersistsManualChoice": true,
-    "navigationPersistsManualChoice": true,
-    "systemReset": true,
+    "headerHeightDesktop": 85,
     "mobileViewport": "390x844",
     "mobileControlMoved": true,
     "horizontalOverflow": false,
-    "consoleWarningsErrors": []
+    "mobileCtaLight": {
+      "background": "rgb(23, 107, 87)",
+      "color": "rgb(255, 255, 255)"
+    },
+    "mobileCtaDark": {
+      "background": "rgb(105, 227, 180)",
+      "color": "rgb(0, 0, 0)"
+    },
+    "mediaGroupsSynchronized": true,
+    "mediaModeTransferredToQuotes": true,
+    "fullscreen": true,
+    "zoom100Percent": true,
+    "consoleWarningsErrors": [],
+    "candidateManualThemePersistsAfterReload": false,
+    "candidateStorageLimitation": "Manual selection resets to System after reload/navigation in private sandbox preview; no sandbox changes made.",
+    "physicalTouchPinchRetested": false
   },
-  "liveChanges": "None; existing KB Candidate and Production unchanged in this task",
-  "preview": "http://127.0.0.1:8766/site-theme-preview.html"
+  "preview": "https://elastyc.net/webfront-admin-preview.php?wf_path=%2Felastyc-ai%2Fbaza-znanja%2Fprodaja%2Fnarudzbina-kupca&release=r-20261213111911-05757ba2-f3a43a8863ba"
 }

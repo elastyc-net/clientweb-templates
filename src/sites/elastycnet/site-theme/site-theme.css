@@ -1,6 +1,7 @@
 /* Standard ThemeRuntime owns preference, storage and system changes. */
-.wf-site-header__inner{grid-template-columns:150px minmax(0,1fr) auto auto;grid-template-areas:"brand navigation actions theme";gap:18px}
+.wf-site-header .wf-site-header__inner:has(>[data-es-site-theme-source]){grid-template-columns:150px minmax(0,1fr) auto auto;grid-template-areas:"brand navigation actions theme";gap:18px}
 [data-es-site-theme-source]{grid-area:theme;min-width:0}
+.wf-site-header .es-contact{background:var(--wf-color-primary);color:var(--wf-color-on-primary)}
 [data-es-site-theme-source][hidden]{display:none!important}
 .wf-site-header .es-site-theme{margin:0;padding:0 8px;border:0;white-space:nowrap;font-size:12px}
 .wf-site-header .es-site-theme select{max-width:110px}
@@ -14,5 +15,7 @@ html[data-wf-theme="dark"] .wf-site-header .es-contact{background:var(--wf-color
 html[data-wf-theme="dark"] .elastyc-home{color-scheme:dark;--ink:var(--wf-color-text);--muted:var(--wf-color-muted);--white:var(--wf-color-surface);--paper:var(--wf-color-background);--wash:var(--wf-color-secondary);--line:var(--wf-color-border);--teal:var(--wf-color-primary)}
 html[data-wf-theme="dark"] .elastyc-home .contact{color:#edf3f8}
 html[data-wf-theme="dark"] .elastyc-home .action-dark{background:var(--wf-color-primary);color:var(--wf-color-on-primary)}
-@media(max-width:1150px){.wf-site-header__inner{grid-template-columns:125px minmax(0,1fr) auto auto;gap:10px}.es-header-actions{gap:10px}}
-@media(max-width:980px){.wf-site-header__inner{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand navigation";gap:20px}}
+@media(max-width:1150px){.wf-site-header .wf-site-header__inner:has(>[data-es-site-theme-source]){grid-template-columns:125px minmax(0,1fr) auto auto;gap:10px}.es-header-actions{gap:10px}}
+@media(max-width:980px){.wf-site-header .wf-site-header__inner:has(>[data-es-site-theme-source]){grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand navigation";gap:20px}}
+
+.wf-site-header[data-wf-header] .es-nav-mobile-actions > a.es-nav-mobile-cta{background:var(--wf-color-primary);color:var(--wf-color-on-primary)}

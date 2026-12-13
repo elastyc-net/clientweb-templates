@@ -1,50 +1,36 @@
 # Elastyc: jedna tema celog sajta
 
-Status 12.12.2026: **pripremljeno i provereno lokalno; nije primenjeno u Elastyc CMS/runtime**.
-Postojeći privatni KB Candidate i javni Production ostali su nepromenjeni u ovom zadatku.
+Status 13.12.2026: **standardni engine je migriran; globalna tema je sačuvana u CMS-u i proverena u stvarnom privatnom KB Candidate pregledu.** Public Production nije objavljen ovim zadatkom.
 
-## Dogovoreno ponašanje
+[Otvori bazu znanja sa temom](https://elastyc.net/webfront-admin-preview.php?wf_path=%2Felastyc-ai%2Fbaza-znanja%2Fprodaja%2Fnarudzbina-kupca&release=r-20261213111911-05757ba2-f3a43a8863ba).
 
-- Standardni dropdown u zajedničkom headeru, sa izborom Po uređaju / Svetla / Tamna; EN: System / Light / Dark.
-- Bez ručnog izbora tema prati `prefers-color-scheme`; ručni izbor pamti standardni `wf-theme:elastycnet`. Povratak na System uklanja ručni izbor. Vlasnik izbora i čuvanja je postojeći `ThemeRuntime`, bez drugog theme controllera.
-- Mobilni prikaz premešta isti control u postojeći mobilni meni. Nema duplih kontrola ili promene prijave/naloga.
-- Baza znanja samo posmatra `data-wf-theme` i preuzima zajedničku temu; njen zaseban switch se ne generiše. Postojeći zum i Web/Mobilni režim ostaju.
-- SR i EN layout dobijaju isti standardni tok. Boje i Light/Dark logo su eksplicitno definisani u `theme.json`. Dark KB tipografija je očuvana.
+## Ponašanje
 
-## Izvori i priprema
+- Jedan standardni dropdown u zaglavlju: Po uređaju / Svetla / Tamna; EN: System / Light / Dark. Podrazumevani izbor prati `prefers-color-scheme`.
+- Postojeći native ThemeRuntime upravlja izborom i standardnim `wf-theme:elastycnet` čuvanjem kada browser storage postoji. Povratak na System uklanja ručni izbor. Nema drugog theme controllera.
+- Mobilni meni koristi istu kontrolu, bez dupliranja. CTA kontrast koristi native `on-primary` boju. Zaglavlje ostaje u jednom redu pored ugrađenog jezičkog stila.
+- Baza znanja preuzima `data-wf-theme`; njen zaseban switch je uklonjen. Light/Dark screenshot parovi, Web/Mobilni izbor, fullscreen i zum ostaju.
+- U privatnom sandbox Candidate pregledu ručni izbor teme važi do učitavanja sledeće stranice/reload-a, jer trajni storage nije dostupan. To nije dokaz trajnog pamćenja na javnom sajtu. Web/Mobilni režim u preview linkovima prenosi se kroz `kb_device` i provereno ostaje na drugom članku. Sandbox se ne uklanja.
 
-- `theme.json`: kompletna native themeVersion 2 definicija sa darkMode i header/footer površinama.
-- `site-theme.css`, `site-theme.js`: Elastyc raspored kontrole, postojeći header/logo i paleta prilagođenih površina. Ne čuvaju izbor teme.
-- `knowledge-bridge.js`: KB potrošač native teme, bez KB kontrola, storage-a ili zasebnog URL izbora.
-- `prepare.mjs`: iz svežeg CMS snapshot-a priprema tri definicije — site-config/site, layout/main-layout i layout/elastyc-main-en. Menja samo theme, dodaje native control u header i pripadajuće assets; čuva ostale podatke. Ne upisuje CMS.
+## Izvori i sledeća primena
 
-```sh
+`theme.json` definiše native themeVersion 2, darkMode i površine. `site-theme.css` i `site-theme.js` podešavaju Elastyc zaglavlje i raspored iste kontrole. `knowledge-bridge.js` samo prati native temu.
+
+```
 node src/sites/elastycnet/site-theme/prepare.mjs fresh-cms-snapshot.json new-output-directory
 ```
 
-Ulaz mora imati native `items` sa itemType/itemKey/definition/draftRevision. Prihvata i read-only eksport sa `elastycnet.items`. Izlaz ima tri definicije i operations.json sa očekivanim revizijama. Trenutna priprema je na site 23, main-layout 14, elastyc-main-en 2; pre primene ponovo čitati aktuelni snapshot. Generisane definicije nisu autoritativni preimage i ne smeju prepisati kasnije izmene.
+Priprema čita native `items` i čuva nepovezana polja; generiše site-config/site, layout/main-layout i layout/elastyc-main-en sa očekivanim revizijama. Nema automatski CMS upis. Uvek prvo čitati svež snapshot; ne koristiti stare generisane definicije kao preimage.
 
-Posle migracije ova priprema ide poslednja, posle ostalih header/KB source priprema: ona zamenjuje legacy KB theme selector bridge-om i prenosi CSS na native `data-wf-theme`, uz uklanjanje starog nezavisnog sistemskog fallback-a. Ne primenjivati legacy knowledge-theme/prepare direktno preko aktivirane globalne teme.
+Priprema ide poslednja posle header/KB source priprema: legacy KB appearance zamenjuje bridge-om, prenosi CSS na `data-wf-theme` i uklanja nezavisni sistemski fallback. Legacy knowledge-theme/prepare ne primenjivati preko ove globalne teme.
 
-## Konkretna prepreka primene
+Dalji tok: native validator → Save Draft sa aktuelnim očekivanim revizijama → Build Candidate → stvarna SR/EN i desktop/mobile provera. Javna objava je posebna eksplicitna radnja.
 
-Megapod koristi odobreni paket `wf-code-465-12d592df0ed4`, commit `12d592df0ed4ee246accd83cc22c4815a44b7f36`, SHA-256 `214586a6c01675154a8d1c5ff57563872b4c1e66902baa64b7fb925aa725d951`.
-Elastyc ima stariji native ThemeCssCompiler/ThemeDefinitionValidator bez darkMode/ThemeRuntime, nema managed installed.json i nije registrovan u postojećem targets.json.
+## Isporuka i provere
 
-Read-only `code-install.php --operation=plan` za taj tačan odobreni paket i W:/wwwroot/ElastycNet stao je sa:
-
-> Legacy Webfront must be adopted from a matching verified package in a quiescent maintenance window.
-
-Poređenje poznatih 1.561 putanja iz proverene Megapod package potvrde sa Elastycom: 1.084 iste, 66 izmenjenih, 411 nedostajućih. To nije inventar nepoznatih dodatnih fajlova; njih mora obuhvatiti pun preflight pre adoption-a. Detalji su u upgrade-review.json.
-
-Potreban je administratorski pregled i standardno registrovanje/preuzimanje postojeće Elastyc instalacije, sa potvrđenim terminom održavanja, punim preimage/ACL backupom i pregledom razlika. Ne kopirati ručno theme/runtime fajlove niti uređivati installed.json/targets.json kao prečicu. Poštovati postojeći operatorski tok iz instance-template/webfront/Deployment/README.md i common/.cursor/rules/server-code-delivery.mdc. Posebno proveriti da centralni Elastyc/IIS i njegove aplikacije mogu biti registrovani bez širenja pristupa drugim aplikacijama. Nijedna ACL, auth ili registraciona promena nije urađena ovim taskom.
-
-Tek posle zdravog standardnog engine-a: svež snapshot → ova priprema → native validator → CMS Save Draft sa aktuelnim očekivanim revizijama → Candidate → stvarna SR/EN, desktop/mobile i system/manual provera. Public Publish je odvojena eksplicitna radnja.
-
-## Šta je provereno
-
-Native validator iz odobrenog operator paketa prihvatio je sve tri pripremljene definicije, bez CMS upisa. Provereno očuvanje svih nepovezanih podešavanja/assets i jednog native selecta u svakom layoutu.
-Lokalni pregled je generisan pravim `ThemeCssCompiler`, `KnowledgeReadingLayout` i `ThemeRuntime` iz tog privatnog odobrenog paketa, sa jasno označenim probnim sadržajem. To nije proof da je novi engine instaliran na Elastycu.
-U browseru: početni System, Light/Dark i KB sinhronizacija, ručni izbor nakon reload-a/navigacije, povratak na System, jedan globalni select i nula KB switcheva; 390×844 sa premeštenom kontrolom, bez overflow-a i console grešaka. Promena same sistemske preference uređaja tokom rada nije testirana; koristi se neizmenjeni standardni handler. Potpuna vizuelna provera svih živih Elastyc stranica ostaje posle odobrene migracije.
-
-Lokalni pregled: http://127.0.0.1:8766/site-theme-preview.html.
+- Instaliran i zdrav engine `wf-code-474-c5049def7504`, svih 1599 hash-eva odgovara, bez journal/maintenance markera. Koristi se standardni native installer sa preimage/ACL backupom, health proverom i recovery-jem; receipt nije ručno napravljen.
+- Administrator kit iz uspešnog CI 49037358519, commit `2f7e49d90eb491a31ff61ec49e3a83b322dca825`; artifact digest i svih 1776 fajlova provereni su pre izvršavanja.
+- Korisnik je izričito potvrdio da četiri Webfront ulaza pređu sa IUSR na postojeći izdvojeni pool. Root, legacy aplikacije, prijava, drugi sajtovi i CMS autorizacija nisu menjani. Privatni `.before-iis.json` i `.before-acl.json` preimages su sačuvani.
+- Sačuvane CMS revizije: site 24, main-layout 18, elastyc-main-en 6. Stvarni Candidate: `r-20261213111911-05757ba2-f3a43a8863ba`.
+- Provereni System, Light/Dark, SR/EN, jedna kontrola, nula KB switcheva, promena odgovarajućeg screenshot para, 390×844 bez horizontalnog prelivanja, mobilni meni i kontrast obe teme; Web/Mobilni sinhronizacija obe grupe, prenos režima na Ponude, fullscreen i 100% zum. Nema browser console upozorenja ili grešaka. Fizički iOS/Android pinch nije ponovo testiran.
+- Production ostaje `r-20261210150748-c6336731-4ca2a8787dd2`. Raniji `upgrade-review.json` čuva istorijski nalaz, a aktuelni status je u `delivery.json`.
