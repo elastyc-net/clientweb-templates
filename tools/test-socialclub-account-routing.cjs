@@ -11,7 +11,7 @@ function fixture(html, address = '/prijava', sandbox = false) {
   Object.defineProperty(document, 'readyState', { value: 'complete', configurable: true });
   const url = new URL(address, 'https://socialclub.example.test');
   const location = { href: url.href, origin: url.origin, pathname: url.pathname, search: url.search,
-    hash: url.hash, assign: value => navigations.push(value) };
+    hash: url.hash, assign: value => navigations.push(value), replace: value => navigations.push(value) };
   const window = { location, document, addEventListener(type, fn) { (events[type] ||= []).push(fn); } };
   window.parent = sandbox ? {} : window;
   const context = { window, document, location, URL, URLSearchParams, MutationObserver: dom.window.MutationObserver };
@@ -60,6 +60,37 @@ function fixture(html, address = '/prijava', sandbox = false) {
   let reads = 0; preview.window.ElastycFrontAuth = { session() { reads++; } };
   vm.runInNewContext(source('header.js'), preview.context);
   assert.equal(reads, 0, 'sandbox preview never reads a real profile'); preview.dom.window.close();
+  const release = 'r-20260101000000-deadbeef-0123456789ab';
+  for (const [address, user, expected] of [
+    ['/', {displayName:'Example Person'}, '/moj-klub?portal_locale=sr'],
+    ['/pocetna?portal_locale=en', {displayName:'Example Person'}, '/moj-klub?portal_locale=en'],
+    ['/?return=https://outside.example/', {displayName:'Example Person'}, '/moj-klub?portal_locale=sr'],
+    ['/', null, null], ['/moj-klub', {displayName:'Example Person'}, null],
+    ['/?nalog=1', {displayName:'Example Person'}, null],
+    ['/#forgot', {displayName:'Example Person'}, null],
+    ['/#reset=synthetic', {displayName:'Example Person'}, null],
+    ['/#confirm-link=synthetic', {displayName:'Example Person'}, null],
+    ['/#registration=synthetic', {displayName:'Example Person'}, null],
+    ['/page.php?channel=candidate&wf_path=%2F&release='+release, {displayName:'Example Person'},
+      '/page.php?channel=candidate&wf_path=%2Fmoj-klub&release='+release+'&portal_locale=sr'],
+    ['/page.php?channel=candidate&wf_path=%2F&release=invalid', {displayName:'Example Person'}, null]
+  ]) {
+    const h=fixture(source('header.html'),address);
+    h.document.body.setAttribute('data-release',release);
+    h.window.ElastycFrontAuth={session:async()=>user};
+    vm.runInNewContext(source('header.js'),h.context);await flush();
+    assert.deepEqual(h.navigations,expected?[expected]:[],address);
+    h.dom.window.close();
+  }
+  const race=fixture(source('header.html'),'/'), pendingRoot=[];
+  race.window.ElastycFrontAuth={session:()=>new Promise(resolve=>pendingRoot.push(resolve)),logout:async()=>false};
+  vm.runInNewContext(source('header.js'),race.context);race.events.focus[0]();
+  pendingRoot.pop()(null);pendingRoot.shift()({displayName:'Stale Person'});await flush();
+  assert.deepEqual(race.navigations,[],'stale root identity cannot redirect a guest');
+  race.document.querySelector('[data-aks-logout]').click();await flush();
+  pendingRoot.shift()({displayName:'Example Person'});await flush();
+  assert.deepEqual(race.navigations,[],'failed logout retains retry controls instead of redirecting');
+  race.dom.window.close();
   for (const [address, sandbox, shouldContinue] of [
     ['/prijava?portal_locale=sr', false, true], ['/prijava?nalog=1', false, false],
     ['/prijava#forgot', false, false], ['/prijava#confirm-link=synthetic', false, false],

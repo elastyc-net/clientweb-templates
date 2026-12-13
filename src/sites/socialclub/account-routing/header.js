@@ -17,7 +17,7 @@
     var guest = root.querySelectorAll('[data-aks-guest]'), member = root.querySelector('[data-aks-member]');
     var name = root.querySelector('.aks-user'), avatar = root.querySelector('.aks-avatar');
     var hamburger = root.querySelector('.aks-hamburger'), status = root.querySelector('.aks-status');
-    var logout = root.querySelector('[data-aks-logout]'), revision = 0, signingOut = false, signedName = '';
+    var logout = root.querySelector('[data-aks-logout]'), revision = 0, signingOut = false, signedName = '', keepAccount = false;
     function label() {
       summary.setAttribute('aria-label', details.open
         ? tr('Zatvori korisnički meni', 'Close account menu')
@@ -48,12 +48,28 @@
     // Sandboxed authoring previews never read a real session.
     if (window.parent !== window) return;
     function api() { return window.ElastycFrontAuth; }
+    function continueMember(user) {
+      if (!user || signingOut || keepAccount) return;
+      var query = new URLSearchParams(window.location.search), path = window.location.pathname;
+      if (query.get('nalog') === '1' || /^#(?:forgot$|reset=|link=|confirm-link=|registration=|error=)/.test(window.location.hash)) return;
+      // Normal CMS direct preview retains its existing release-pinned route contract.
+      var release = query.get('release'), pinned = path === '/page.php'
+        && query.get('channel') === 'candidate' && release === document.body.getAttribute('data-release')
+        && /^r-[0-9]{14}-[a-f0-9]{8}-[a-f0-9]{12}$/.test(release || '');
+      var route = pinned ? query.get('wf_path') : path;
+      if (route !== '/' && route !== '/pocetna') return;
+      var language = window.AKSocialI18n ? window.AKSocialI18n.language() : query.get('portal_locale');
+      language = language === 'en' ? 'en' : 'sr';
+      var target = '/moj-klub?portal_locale=' + language;
+      if (pinned) target = '/page.php?channel=candidate&wf_path=%2Fmoj-klub&release=' + encodeURIComponent(release) + '&portal_locale=' + language;
+      window.location.replace(target);
+    }
     function refresh() {
       if (signingOut || !api() || typeof api().session !== 'function') return;
       var current = ++revision;
       // Hide the prior identity while the server checks the current session.
       paint(null);
-      api().session().then(function (user) { if (current === revision) paint(user); })
+      api().session().then(function (user) { if (current === revision) { paint(user); continueMember(user); } })
         .catch(function () { if (current === revision) paint(null); });
     }
     function ready() {
@@ -73,7 +89,7 @@
     }
     logout.addEventListener('click', function () {
       if (signingOut || !api() || typeof api().logout !== 'function') return;
-      signingOut = true; ++revision; paint(null); logout.disabled = true;
+      signingOut = true; keepAccount = true; ++revision; paint(null); logout.disabled = true;
       status.textContent = tr('Odjavljivanje…', 'Logging out…');
       api().logout().then(function (ok) {
         if (!ok) throw new Error('logout');

@@ -25,6 +25,11 @@ CMS/IIS writes. Keep the original exports unchanged and inspect every diff.
   The existing header styles and atmosphere script remain. The member layout
   inherits this same shared header and marks its body so the old inline top
   account row is hidden. Its main content, provider, access and targets remain.
+- On `/` and legacy `/pocetna`, a fresh signed-in SDK result replaces the URL
+  with `/moj-klub` and the selected locale. Guests stay on public Home. Account,
+  recovery, stale responses and logout retain their exceptions. Normal direct
+  CMS Candidate root previews continue to the member route pinned to that same
+  body release; sandboxed tool previews never read a session or redirect.
 - `language.js` retains existing translations and preserves locale on root,
   legacy Home, login, registration and member links.
 - `auth.js` retains the saved Google dark button wrapper and uses SDK 31.
