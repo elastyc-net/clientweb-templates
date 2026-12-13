@@ -1,7 +1,7 @@
 {
   "date": "2026-12-13",
-  "status": "applied-to-cms-and-verified-private-kb-candidate",
-  "publicPublish": false,
+  "status": "published-and-verified-on-public-elastyc",
+  "publicPublish": true,
   "engine": {
     "releaseId": "wf-code-474-c5049def7504",
     "sha256": "09f12c1976d598c37293a6b086656b0556bd98ac8b010ee4db7a6fa27f24a780",
@@ -35,10 +35,6 @@
     "sourceHash": "f3a43a8863ba9d1a59ab778050fe64c9878a1a02a13833a76a2952add579c9ad",
     "manifestHash": "9ee6cc2036c2da5c513a6796dd5bd1f83e4a3f4214f6e1884cb46afc6e64d753"
   },
-  "productionUnchanged": {
-    "releaseId": "r-20261210150748-c6336731-4ca2a8787dd2",
-    "pointerSha256": "d118bafa55ebf112e6e874e2c2cd4a1ea478735f154aeea67cdb5c76cabaa17f"
-  },
   "browserChecks": {
     "systemDefault": true,
     "lightDark": true,
@@ -65,7 +61,37 @@
     "consoleWarningsErrors": [],
     "candidateManualThemePersistsAfterReload": false,
     "candidateStorageLimitation": "Manual selection resets to System after reload/navigation in private sandbox preview; no sandbox changes made.",
-    "physicalTouchPinchRetested": false
+    "physicalTouchPinchRetested": false,
+    "publicDarkPersistsAfterReload": true,
+    "publicLightPersistsAfterReload": true,
+    "publicDarkPersistsFromHomeToKbArticle": true,
+    "publicLightPersistsFromOrderToQuotesAndAbout": true,
+    "publicSystemChoiceRestored": true,
+    "publicArticleMediaCount": 2
   },
-  "preview": "https://elastyc.net/webfront-admin-preview.php?wf_path=%2Felastyc-ai%2Fbaza-znanja%2Fprodaja%2Fnarudzbina-kupca&release=r-20261213111911-05757ba2-f3a43a8863ba"
+  "preview": "https://elastyc.net/webfront-admin-preview.php?wf_path=%2Felastyc-ai%2Fbaza-znanja%2Fprodaja%2Fnarudzbina-kupca&release=r-20261213111911-05757ba2-f3a43a8863ba",
+  "previousProduction": {
+    "releaseId": "r-20261210150748-c6336731-4ca2a8787dd2",
+    "pointerSha256": "d118bafa55ebf112e6e874e2c2cd4a1ea478735f154aeea67cdb5c76cabaa17f"
+  },
+  "production": {
+    "releaseId": "r-20261213114126-0470c62a-23d656080af8",
+    "themeBaseReleaseId": "r-20261213111911-05757ba2-f3a43a8863ba",
+    "privateCandidateReleaseId": "r-20261213114121-8a9d8788-8adec6511696",
+    "homeReleaseId": "r-20261213111911-05757ba2-f3a43a8863ba",
+    "channelsConsistent": true,
+    "kbAuthenticatedPages": 240,
+    "incorrectKbAccess": [],
+    "excludedDraftArticles": 5,
+    "knowledgePlanHash": "2361b2afa66dba9ec52b73b8f085e96e30bfc8e32b1c3cb3379a942e3ae1aefc",
+    "publicationFlow": "Native WorkspaceProductionPublisher and publish-knowledge.php plan/stage/apply; preserves Home and verifies active articles.",
+    "userApprovedExpandedKbPublication": true
+  },
+  "publicUrl": "https://elastyc.net/baza-znanja",
+  "publicOrderUrl": "https://elastyc.net/baza-znanja/prodaja/narudzbina-kupca",
+  "publicationNotes": [
+    "The initial full-site attempt was reverted through the native rollback after detecting missing scoped KB routes.",
+    "Two historical KB category paths are covered by existing slug-change redirects to osnove-rada and subjekti.",
+    "Automatic review initially rejected the expanded KB publication; user then explicitly approved the 240 prepared pages, preserving authentication and excluding five articles in preparation."
+  ]
 }

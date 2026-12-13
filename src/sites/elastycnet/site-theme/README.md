@@ -1,8 +1,8 @@
 # Elastyc: jedna tema celog sajta
 
-Status 13.12.2026: **standardni engine je migriran; globalna tema je sačuvana u CMS-u i proverena u stvarnom privatnom KB Candidate pregledu.** Public Production nije objavljen ovim zadatkom.
+Status 13.12.2026: **standardni engine je migriran; globalna tema i pripremljena baza znanja objavljene su na javnom Elastycu.** Izbor svetle/tamne teme provereno ostaje posle reload-a i prelaska na druge stranice.
 
-[Otvori bazu znanja sa temom](https://elastyc.net/webfront-admin-preview.php?wf_path=%2Felastyc-ai%2Fbaza-znanja%2Fprodaja%2Fnarudzbina-kupca&release=r-20261213111911-05757ba2-f3a43a8863ba).
+[Otvori objavljenu bazu znanja](https://elastyc.net/baza-znanja). [Primer članka sa slikama](https://elastyc.net/baza-znanja/prodaja/narudzbina-kupca). Postojeći zahtev za prijavu na KB ostaje.
 
 ## Ponašanje
 
@@ -33,4 +33,7 @@ Dalji tok: native validator → Save Draft sa aktuelnim očekivanim revizijama �
 - Korisnik je izričito potvrdio da četiri Webfront ulaza pređu sa IUSR na postojeći izdvojeni pool. Root, legacy aplikacije, prijava, drugi sajtovi i CMS autorizacija nisu menjani. Privatni `.before-iis.json` i `.before-acl.json` preimages su sačuvani.
 - Sačuvane CMS revizije: site 24, main-layout 18, elastyc-main-en 6. Stvarni Candidate: `r-20261213111911-05757ba2-f3a43a8863ba`.
 - Provereni System, Light/Dark, SR/EN, jedna kontrola, nula KB switcheva, promena odgovarajućeg screenshot para, 390×844 bez horizontalnog prelivanja, mobilni meni i kontrast obe teme; Web/Mobilni sinhronizacija obe grupe, prenos režima na Ponude, fullscreen i 100% zum. Nema browser console upozorenja ili grešaka. Fizički iOS/Android pinch nije ponovo testiran.
-- Production ostaje `r-20261210150748-c6336731-4ca2a8787dd2`. Raniji `upgrade-review.json` čuva istorijski nalaz, a aktuelni status je u `delivery.json`.
+- Objavljen Production `r-20261213114126-0470c62a-23d656080af8`; zasebni Home SR/EN koristi pregledani themed release `r-20261213111911-05757ba2-f3a43a8863ba`. Native KB publisher sačuvao je privatni Candidate `r-20261213114121-8a9d8788-8adec6511696`; kanali su usklađeni. Raniji `upgrade-review.json` čuva istorijski nalaz, a aktuelni status je u `delivery.json`.
+- Posle posebne korisničke potvrde objavljeno je 240 pripremljenih KB stranica kroz ugrađeni `publish-knowledge.php` plan/stage/apply; svih 240 zadržava authenticated pristup. Pet članaka „U pripremi” izostavljeno je. Dve stare adrese kategorija pokrivene su postojećim slug-change redirectima.
+- Na javnom sajtu provereni su Dark i Light posle reload-a, Dark od Home do KB članka, Light od Narudžbine do Ponuda i O nama. Izbor je na kraju vraćen na Po uređaju. Privatni sandbox i dalje ima opisano ograničenje storage-a.
+- Prvi puni Publish vraćen je ugrađenim rollback-om zbog izostanka postojeće KB projekcije. Završni tok objavljuje pregledanu site temu pa KB projekciju standardnim publisherom; istorija prethodne javne verzije `r-20261210150748-c6336731-4ca2a8787dd2` ostaje dostupna.
