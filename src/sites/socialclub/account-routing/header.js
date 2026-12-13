@@ -49,7 +49,7 @@
     if (window.parent !== window) return;
     function api() { return window.ElastycFrontAuth; }
     function continueMember(user) {
-      if (!user || signingOut || keepAccount) return;
+      if (!user || user.userType !== 'C' || signingOut || keepAccount) return;
       var query = new URLSearchParams(window.location.search), path = window.location.pathname;
       if (query.get('nalog') === '1' || /^#(?:forgot$|reset=|link=|confirm-link=|registration=|error=)/.test(window.location.hash)) return;
       // Normal CMS direct preview retains its existing release-pinned route contract.

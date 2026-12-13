@@ -62,16 +62,18 @@ function fixture(html, address = '/prijava', sandbox = false) {
   assert.equal(reads, 0, 'sandbox preview never reads a real profile'); preview.dom.window.close();
   const release = 'r-20260101000000-deadbeef-0123456789ab';
   for (const [address, user, expected] of [
-    ['/', {displayName:'Example Person'}, '/moj-klub?portal_locale=sr'],
-    ['/pocetna?portal_locale=en', {displayName:'Example Person'}, '/moj-klub?portal_locale=en'],
-    ['/?return=https://outside.example/', {displayName:'Example Person'}, '/moj-klub?portal_locale=sr'],
+    ['/', {userType:'C',displayName:'Example Person'}, '/moj-klub?portal_locale=sr'],
+    ['/pocetna?portal_locale=en', {userType:'C',displayName:'Example Person'}, '/moj-klub?portal_locale=en'],
+    ['/?return=https://outside.example/', {userType:'C',displayName:'Example Person'}, '/moj-klub?portal_locale=sr'],
+    ['/', {userType:'U',displayName:'Administrator'}, null],
+    ['/', {displayName:'Unknown role'}, null],
     ['/', null, null], ['/moj-klub', {displayName:'Example Person'}, null],
     ['/?nalog=1', {displayName:'Example Person'}, null],
     ['/#forgot', {displayName:'Example Person'}, null],
     ['/#reset=synthetic', {displayName:'Example Person'}, null],
     ['/#confirm-link=synthetic', {displayName:'Example Person'}, null],
     ['/#registration=synthetic', {displayName:'Example Person'}, null],
-    ['/page.php?channel=candidate&wf_path=%2F&release='+release, {displayName:'Example Person'},
+    ['/page.php?channel=candidate&wf_path=%2F&release='+release, {userType:'C',displayName:'Example Person'},
       '/page.php?channel=candidate&wf_path=%2Fmoj-klub&release='+release+'&portal_locale=sr'],
     ['/page.php?channel=candidate&wf_path=%2F&release=invalid', {displayName:'Example Person'}, null]
   ]) {
@@ -85,24 +87,41 @@ function fixture(html, address = '/prijava', sandbox = false) {
   const race=fixture(source('header.html'),'/'), pendingRoot=[];
   race.window.ElastycFrontAuth={session:()=>new Promise(resolve=>pendingRoot.push(resolve)),logout:async()=>false};
   vm.runInNewContext(source('header.js'),race.context);race.events.focus[0]();
-  pendingRoot.pop()(null);pendingRoot.shift()({displayName:'Stale Person'});await flush();
+  pendingRoot.pop()(null);pendingRoot.shift()({userType:'C',displayName:'Stale Person'});await flush();
   assert.deepEqual(race.navigations,[],'stale root identity cannot redirect a guest');
   race.document.querySelector('[data-aks-logout]').click();await flush();
-  pendingRoot.shift()({displayName:'Example Person'});await flush();
+  pendingRoot.shift()({userType:'C',displayName:'Example Person'});await flush();
   assert.deepEqual(race.navigations,[],'failed logout retains retry controls instead of redirecting');
   race.dom.window.close();
   for (const [address, sandbox, shouldContinue] of [
     ['/prijava?portal_locale=sr', false, true], ['/prijava?nalog=1', false, false],
     ['/prijava#forgot', false, false], ['/prijava#confirm-link=synthetic', false, false],
-    ['/prijava#registration=synthetic', false, true], ['/prijava', true, false]
+    ['/prijava#registration=synthetic', false, true], ['/prijava', true, false],
+    ['/prijava?elastyc_auth=linked',false,false],
+    ['/prijava?elastyc_auth_error=synthetic',false,false],
+    ['/prijava?elastyc_auth=reauthenticated',false,false]
   ]) {
     const a = fixture('<div data-sc-auth="login"></div>', address, sandbox); let options;
     a.window.ElastycFrontAuth = { version: 31, init(value) { options = value; } };
     vm.runInNewContext(source('auth.js'), a.context);
-    assert.equal(typeof options.onSuccess === 'function', shouldContinue);
+    assert.equal(options.onSuccess,undefined,'SDK finish and U/linking sequencing remain in control');
     assert(a.document.querySelector('[data-sc-auth-css]'), 'shared form CSS loads even when the header already loaded the SDK');
-    if (shouldContinue) { options.onSuccess(); assert.deepEqual(a.navigations, ['/moj-klub?portal_locale=sr']); }
+    if (!sandbox) {
+      const c={userType:'C',displayName:'Example Person'},u={userType:'U',displayName:'Administrator'};
+      assert.equal(a.window.elastycLoginDestination(c),shouldContinue?'/moj-klub?portal_locale=sr':null);
+      assert.equal(a.window.elastycLoginDestination(u),null);
+      options.onSessionChange(c,{reason:'login'});await flush();
+      assert.deepEqual(a.navigations,[],'interactive login uses SDK destination after its unlink checks');
+      const host=a.document.querySelector('[data-sc-auth]');
+      host.innerHTML='<p class="efa-unlink-resume">Resume unlink</p>';
+      options.onSessionChange(c,{reason:'initial'});host.setAttribute('data-efa-view','account');await flush();
+      assert.deepEqual(a.navigations,[],'existing SDK unlink resume is retained');
+      host.replaceChildren();options.onSessionChange(u,{reason:'initial'});await flush();
+      assert.deepEqual(a.navigations,[],'U remains with the standard SDK account/backoffice flow');
+      options.onSessionChange(c,{reason:'initial'});await flush();
+      assert.deepEqual(a.navigations,shouldContinue?['/moj-klub?portal_locale=sr']:[]);
+    } else assert.equal(a.window.elastycLoginDestination,undefined);
     a.dom.window.close();
   }
-  console.log('Social header/auth: profile initials, preserved brand, guests/logout, async races, safe text, root links, member/account/recovery and sandbox checks passed.');
+  console.log('Social header/auth: initials, brand, guest/logout races, signed C root/legacy continuation, U isolation, SDK login/linking/account/recovery sequencing and sandbox checks passed.');
 })().catch(error => { console.error(error); process.exitCode = 1; });

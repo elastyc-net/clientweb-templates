@@ -6,7 +6,9 @@
     if (!host) return;
     var query = new URLSearchParams(window.location.search);
     var accountMode = query.get('nalog') === '1'
-      || /^#(?:forgot$|reset=|link=|confirm-link=)/.test(window.location.hash);
+      || /^#(?:forgot$|reset=|link=|confirm-link=)/.test(window.location.hash)
+      || /^(?:linked|error|reauthenticated)$/.test(query.get('elastyc_auth') || '')
+      || query.has('elastyc_auth_error');
     function fail() {
       host.replaceChildren();
       var message = document.createElement('p'), link = document.createElement('a');
@@ -20,13 +22,34 @@
     function start() {
       if (!window.ElastycFrontAuth) { fail(); return; }
       var options = { host: host, title: false, mode: host.dataset.scAuth === 'register' ? 'register' : 'login' };
-      // Use the existing Social member-space contract, including a signed-in direct entry.
-      // Account/password/link recovery keeps its controls. Registration confirmation
-      // still runs in the SDK, then its successful continuation opens the member area.
-      if (!accountMode && window.parent === window) options.onSuccess = function () {
+      function destination(user) {
+        if (!user || user.userType !== 'C' || accountMode) return null;
         var language = window.AKSocialI18n ? window.AKSocialI18n.language() : query.get('portal_locale');
-        window.location.assign('/moj-klub?portal_locale=' + (language === 'en' ? 'en' : 'sr'));
-      };
+        language = language === 'en' ? 'en' : 'sr';
+        var release = query.get('release');
+        if (window.location.pathname === '/page.php' && query.get('channel') === 'candidate'
+          && release === document.body.getAttribute('data-release') && /^r-[0-9]{14}-[a-f0-9]{8}-[a-f0-9]{12}$/.test(release || '')) {
+          return '/page.php?channel=candidate&wf_path=%2Fmoj-klub&release=' + encodeURIComponent(release) + '&portal_locale=' + language;
+        }
+        return '/moj-klub?portal_locale=' + language;
+      }
+      if (window.parent === window) {
+        // The SDK checks unlink/recovery intent before its normal destination hook.
+        // Preserve its U backoffice bridge and account controls; do not replace finish().
+        var previousDestination = window.elastycLoginDestination;
+        window.elastycLoginDestination = function (user) {
+          return destination(user) || (user && user.userType !== 'C' && typeof previousDestination === 'function' ? previousDestination(user) : null);
+        };
+        options.onSessionChange = function (user, event) {
+          if (!event || event.reason !== 'initial' || !destination(user)) return;
+          // finish() paints account/unlink state synchronously after this notification.
+          Promise.resolve().then(function () {
+            if (host.getAttribute('data-efa-view') === 'account' && !host.querySelector('.efa-unlink-resume')) {
+              window.location.replace(destination(user));
+            }
+          });
+        };
+      }
       window.ElastycFrontAuth.init(options);
     }
     if (!document.querySelector('[data-sc-auth-css]')) {

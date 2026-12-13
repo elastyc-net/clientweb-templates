@@ -25,7 +25,7 @@ CMS/IIS writes. Keep the original exports unchanged and inspect every diff.
   The existing header styles and atmosphere script remain. The member layout
   inherits this same shared header and marks its body so the old inline top
   account row is hidden. Its main content, provider, access and targets remain.
-- On `/` and legacy `/pocetna`, a fresh signed-in SDK result replaces the URL
+- On `/` and legacy `/pocetna`, a fresh signed-in C profile replaces the URL
   with `/moj-klub` and the selected locale. Guests stay on public Home. Account,
   recovery, stale responses and logout retain their exceptions. Normal direct
   CMS Candidate root previews continue to the member route pinned to that same
@@ -33,8 +33,12 @@ CMS/IIS writes. Keep the original exports unchanged and inspect every diff.
 - `language.js` retains existing translations and preserves locale on root,
   legacy Home, login, registration and member links.
 - `auth.js` retains the saved Google dark button wrapper and uses SDK 31.
-  Successful/already signed-in normal entry continues to `/moj-klub` with
-  locale; account, password and link recovery retain account controls.
+  Its existing `elastycLoginDestination` hook sends successful C logins to
+  `/moj-klub` with locale after the SDK's recovery/unlink checks. An initial
+  signed-in C account continues only after the SDK paints ordinary account
+  state, without an unlink resume or account/recovery/link-result exception.
+  The SDK `finish()` flow is retained; U users keep its existing account and
+  backoffice continuation. No profile role is elevated or inferred from a name.
   Shared form CSS loads even if the header already loaded the SDK; an existing
   pending SDK31 script is reused. Sandboxed previews never redirect/read a
   profile and retain disabled SDK preview controls.
