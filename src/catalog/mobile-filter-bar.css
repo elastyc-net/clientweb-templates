@@ -1,0 +1,9 @@
+/* Compact category/filters row, using the same control as the ordinary header. */
+.wf-catalog__mobile-filter-bar,.wf-catalog__filter-toggle-placeholder{display:none}
+@media(max-width:960px){
+ .wf-catalog .wf-catalog__mobile-filter-bar:not([hidden]){position:fixed;inset-inline:0;top:var(--wf-catalog-filter-bar-top,0px);z-index:1000;display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;min-height:60px;padding:8px max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left));background:var(--wf-panel,var(--wf-color-surface));color:var(--wf-text,var(--wf-color-text));border-bottom:1px solid var(--wf-line,var(--wf-color-border))}
+ .wf-catalog__mobile-filter-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:18px;font-weight:700;line-height:1.3}
+ .wf-catalog__mobile-filter-bar .wf-catalog__filters-toggle{flex:none;margin:0}
+ .wf-catalog__filter-toggle-placeholder:not([hidden]){display:block;grid-column:2;grid-row:1}
+ .wf-catalog[data-filters-open="true"] .wf-catalog__mobile-filter-bar{visibility:hidden;pointer-events:none}
+}
