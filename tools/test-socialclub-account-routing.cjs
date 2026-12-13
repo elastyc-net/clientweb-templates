@@ -67,6 +67,9 @@ function fixture(html, address = '/prijava', sandbox = false) {
     ['/?return=https://outside.example/', {userType:'C',displayName:'Example Person'}, '/moj-klub?portal_locale=sr'],
     ['/', {userType:'U',displayName:'Administrator'}, null],
     ['/', {displayName:'Unknown role'}, null],
+    ['/#registration-provider=synthetic', {userType:'C',displayName:'Example Person'}, null],
+    ['/?elastyc_auth=linked', {userType:'C',displayName:'Example Person'}, null],
+    ['/?elastyc_auth_error=synthetic', {userType:'C',displayName:'Example Person'}, null],
     ['/', null, null], ['/moj-klub', {displayName:'Example Person'}, null],
     ['/?nalog=1', {displayName:'Example Person'}, null],
     ['/#forgot', {displayName:'Example Person'}, null],
@@ -118,6 +121,8 @@ function fixture(html, address = '/prijava', sandbox = false) {
       assert.deepEqual(a.navigations,[],'existing SDK unlink resume is retained');
       host.replaceChildren();options.onSessionChange(u,{reason:'initial'});await flush();
       assert.deepEqual(a.navigations,[],'U remains with the standard SDK account/backoffice flow');
+      options.onSessionChange(c,{reason:'initial'});options.onSessionChange(null,{reason:'logout'});await flush();
+      assert.deepEqual(a.navigations,[],'logout cancels a queued initial-session continuation');
       options.onSessionChange(c,{reason:'initial'});await flush();
       assert.deepEqual(a.navigations,shouldContinue?['/moj-klub?portal_locale=sr']:[]);
     } else assert.equal(a.window.elastycLoginDestination,undefined);

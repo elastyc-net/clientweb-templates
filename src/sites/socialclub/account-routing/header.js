@@ -51,7 +51,8 @@
     function continueMember(user) {
       if (!user || user.userType !== 'C' || signingOut || keepAccount) return;
       var query = new URLSearchParams(window.location.search), path = window.location.pathname;
-      if (query.get('nalog') === '1' || /^#(?:forgot$|reset=|link=|confirm-link=|registration=|error=)/.test(window.location.hash)) return;
+      if (query.get('nalog') === '1' || /^#(?:forgot$|reset=|link=|confirm-link=|registration(?:-provider)?=|error=)/.test(window.location.hash)
+        || /^(?:linked|error|reauthenticated)$/.test(query.get('elastyc_auth') || '') || query.has('elastyc_auth_error')) return;
       // Normal CMS direct preview retains its existing release-pinned route contract.
       var release = query.get('release'), pinned = path === '/page.php'
         && query.get('channel') === 'candidate' && release === document.body.getAttribute('data-release')

@@ -40,11 +40,13 @@
         window.elastycLoginDestination = function (user) {
           return destination(user) || (user && user.userType !== 'C' && typeof previousDestination === 'function' ? previousDestination(user) : null);
         };
+        var sessionRevision = 0;
         options.onSessionChange = function (user, event) {
+          var current = ++sessionRevision;
           if (!event || event.reason !== 'initial' || !destination(user)) return;
           // finish() paints account/unlink state synchronously after this notification.
           Promise.resolve().then(function () {
-            if (host.getAttribute('data-efa-view') === 'account' && !host.querySelector('.efa-unlink-resume')) {
+            if (current === sessionRevision && host.getAttribute('data-efa-view') === 'account' && !host.querySelector('.efa-unlink-resume')) {
               window.location.replace(destination(user));
             }
           });
