@@ -12,3 +12,9 @@ Jedini izvor osnovnih boja je `theme.json` i standardni ThemeRuntime. U novim ko
 `prepare.mjs` dodaje jedan shared asset u oba jezička layout-a i samo potrebne SVG izmene komponenti, uz očekivane revizije. `theme-coverage.json` beleži obuhvat svake komponente. To nije automatska Save/Build/Publish radnja. Nove komponente treba odmah pisati native tokenima, a ne oslanjati se na prepoznavanje starih literalnih boja.
 
 Objava: native validator → Save Draft sa preimages i revision zaštitom → Build → pregled stvarnog Candidate-a → Production publisher i zasebni standardni KB plan/stage/apply. Puna objava sama ne materijalizuje KB candidateExact stranice; KB korak je obavezan da članci ne nestanu iz javnog kanala. Home SR/EN se čuva i ažurira standardnim publisherom. Statusi članaka i postojeća prijava moraju ostati provereni.
+
+Namenski zeleni AI demo zadržava originalni usklađeni set `--ai-*` boja, tabove i različite serije grafikona u obe teme; samo spoljna sekcija prati podlogu sajta. Automatsko mapiranje literalnih boja ne sme da ukloni značenje serija.
+
+Integracioni Elastyc logo koristi jedan `img` sa Light/Dark referencama iz `theme.json`. Postojeći potrošač native teme postavlja samo aktivni `src`; nema drugog skladišta izbora teme niti dve skrivene slike.
+
+Obe Help Desk stranice u Draft-u čuvaju ranije objavljeni `permission` pristup za postojeće B2B grupe. Backing pilot, članstva korisnika i auth provajder se ne menjaju. Native production kontrola zahteva taj ugovor i inače vraća 404 i prijavljenom korisniku.

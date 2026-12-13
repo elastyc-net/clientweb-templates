@@ -26,3 +26,19 @@ html[data-wf-theme="dark"] .wf-site-header[data-wf-header] a.es-contact:hover {
   background: var(--wf-color-primary);
   color: var(--wf-color-on-primary);
 }
+
+/* The green AI demo is a deliberate brand illustration, not a page surface. */
+html[data-wf-theme="dark"] .elastyc-home .ai-conversation {
+  background: var(--wf-color-background);
+}
+/* Keep the signed-in avatar and featured links on the primary/on-primary pair,
+   including header selectors whose specificity exceeds the legacy account CSS. */
+html[data-wf-theme="dark"] .wf-site-header[data-wf-header] .es-account-menu > summary,
+html[data-wf-theme="dark"] .wf-site-header[data-wf-header] .es-account-menu > summary:hover,
+html[data-wf-theme="dark"] .wf-site-header[data-wf-header] .es-account-pages a.es-account-feature {
+  background: var(--wf-color-primary);
+  color: var(--wf-color-on-primary);
+}
+html[data-wf-theme="dark"] .wf-site-header[data-wf-header] .es-account-menu > summary > :is(svg,.es-account-initials,[data-es-account-label]) {
+  color: inherit;
+}

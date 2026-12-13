@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {compileDarkCss,adaptSvg,componentTheme} from './component-theme.mjs';
+import {compileDarkCss,adaptSvg,componentTheme,adaptThemeLogos} from './component-theme.mjs';
 
 test('nested responsive rules adapt literal surfaces and preserve native fallback paints',()=>{
  const css=compileDarkCss('@media(max-width:600px){.card:is(.a,.b),.other{background:#f7f8f4;color:var(--wf-color-text,#172033);border:1px solid #d7dfe9}}');
@@ -59,4 +59,21 @@ test('error and success feedback retain semantic status colors',()=>{
  assert.match(css,/color:var\(--wf-color-danger\)/);
  assert.match(css,/background:color-mix\(in srgb,var\(--wf-color-danger\) 10%,var\(--wf-color-surface\)\)/);
  assert.match(css,/color:var\(--wf-color-success\)/);
+});
+
+test('approved green AI chart retains distinct series and selected tab paint',()=>{
+ const css=compileDarkCss('.elastyc-home .ai-conversation{--ai-surface:#142d24}.ai-conversation-bar{background:#83d8b1}.ai-conversation-bar-previous{background:linear-gradient(to right,#609783 89.2857%,#2d5043 89.2857%)}.ai-conversation-tabs button[aria-selected="true"]{background:#2a503f;color:#a5efca}');
+ assert.match(css,/--ai-surface:#142d24/);
+ assert.match(css,/background:#83d8b1/);
+ assert.match(css,/#609783 89.2857%,#2d5043 89.2857%/);
+ assert.match(css,/background:#2a503f;color:#a5efca/);
+});
+test('integration logo has a single deferred theme source and preparation is idempotent',()=>{
+ const brand={logoLightUrl:'/logo-light.svg',logoDarkUrl:'/logo-dark.svg'};
+ const html='<div class="ew2-hub"><img src="data:image/svg+xml;base64,old" alt="Old"></div><img src="other.svg">';
+ const result=adaptThemeLogos(html,brand);
+ assert.match(result,/data-es-logo-dark="\/logo-dark.svg"/);
+ assert.doesNotMatch(result,/src="data:|src="\/logo-/);
+ assert.match(result,/<img src="other.svg">/);
+ assert.equal(adaptThemeLogos(result,brand),result);
 });

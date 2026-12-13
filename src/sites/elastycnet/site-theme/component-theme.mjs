@@ -110,6 +110,10 @@ function colors(value,role){
  return out;
 }
 function adaptDeclaration(d,selector,all){
+ // The approved AI demo is an intentionally green illustration, including its
+ // chart series and all three tabs. Keep its coordinated paint together.
+ if(/\.ai-conversation(?:[-\s.:#[>]|$)/.test(selector)
+   && /^(?:--ai-|color$|fill$|stroke$|background|border|outline|box-shadow|text-shadow)/.test(d.name))return d;
  if(d.name==='color-scheme'&&d.value==='light')return {...d,value:'dark'};
  const background=all.find(x=>x.name==='background'||x.name==='background-color')?.value||'';
  // Native primary and mint buttons need their native contrasting text.
@@ -151,7 +155,13 @@ export function adaptSvg(html){
  }));
  return {content,paints};
 }
-export function componentTheme(snapshot){
+export function adaptThemeLogos(html,brand){
+ if(!brand)return html;
+ const escape=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;');
+ return html.replace(/(<[^>]+class="ew2-hub"[^>]*>\s*)<img\b[^>]*>/g,(match,container)=>
+  `${container}<img data-es-theme-logo data-es-logo-light="${escape(brand.logoLightUrl)}" data-es-logo-dark="${escape(brand.logoDarkUrl)}" alt="Elastyc" width="285" height="77" loading="lazy" decoding="async">`);
+}
+export function componentTheme(snapshot,brand){
  const items=snapshot.items;if(!Array.isArray(items))throw Error('Expected fresh CMS items');
  let css='';const changes=[],coverage=[];
  for(const item of items){
@@ -162,12 +172,12 @@ export function componentTheme(snapshot){
    const adapted=compileDarkCss(style.content||'');
    if(adapted){css+=`/* ${item.itemKey} / ${style.name} */\n${adapted}`;styleRules+=adapted.split('\n').filter(Boolean).length;}
   }
-  // Only inline SVG paint is adapted. External images, logos, HTML prose, SVG
-  // path geometry, settings, event handlers and form/provider bindings remain.
+  // Inline SVG paint is adapted; only the reviewed integration hub logo gets
+  // native theme URLs. Prose, geometry and form/provider bindings remain.
   if(item.itemType==='component'&&typeof definition.htmlContent==='string'){
-   const adapted=adaptSvg(definition.htmlContent);definition.htmlContent=adapted.content;paints=adapted.paints;
+   const adapted=adaptSvg(definition.htmlContent);definition.htmlContent=adaptThemeLogos(adapted.content,brand);paints=adapted.paints;
   }
-  if(paints)changes.push({itemType:'component',itemKey:item.itemKey,expectedRevision:item.draftRevision,definition});
+  if(paints||definition.htmlContent!==item.definition.htmlContent)changes.push({itemType:'component',itemKey:item.itemKey,expectedRevision:item.draftRevision,definition});
   coverage.push({itemType:item.itemType,component:item.itemKey,styleRules,svgPaints:paints});
  }
  return {css,changes,coverage};

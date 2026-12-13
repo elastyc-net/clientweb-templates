@@ -11,7 +11,7 @@ const items=snapshot.items;if(!Array.isArray(items))throw Error('Expected a fres
 const get=(type,key)=>{const item=items.find(x=>x.itemType===type&&x.itemKey===key);if(!item)throw Error('Missing '+type+'/'+key);return item};
 const site=get('site-config','site'),theme=JSON.parse(await readFile(path.join(dir,'theme.json'),'utf8'));
 let changes=[];
-const components=componentTheme(snapshot);
+const components=componentTheme(snapshot,theme.brand);
 const componentCss=components.css+'\n'+await readFile(path.join(dir,'component-theme.css'),'utf8');
 changes.push(...components.changes);
 const config=structuredClone(site.definition);config.theme=theme;changes.push({itemType:'site-config',itemKey:'site',expectedRevision:site.draftRevision,definition:config});
@@ -41,6 +41,13 @@ for(const key of ['main-layout','elastyc-main-en']){
  // Replace the KB-owned selector with a consumer of the native site theme.
  asset('scripts','elastyc-kb-appearance.js',bridge+'\n'+media);asset('styles','elastyc-kb-appearance.css',kbCss);
  changes.push({itemType:'layout',itemKey:key,expectedRevision:item.draftRevision,definition});
+}
+// Production Help Desk requires the original B2B group policy. Keep it in
+// Draft too, so rebuilding a theme cannot regress the published access contract.
+for(const key of ['b2b-help-desk','b2b-help-desk-en']){
+ const item=get('page',key),definition=structuredClone(item.definition);
+ definition.access={visibility:'permission',permissions:['group.b2b-odgovorna-osoba','group.b2b-korisnik']};
+ changes.push({itemType:'page',itemKey:key,expectedRevision:item.draftRevision,definition});
 }
 changes=changes.filter(change=>!isDeepStrictEqual(change.definition,get(change.itemType,change.itemKey).definition));
 await mkdir(output,{recursive:true});

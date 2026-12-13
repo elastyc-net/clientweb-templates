@@ -1,6 +1,6 @@
 {
   "date": "2026-12-13",
-  "status": "published-dark-palette-audited",
+  "status": "published-helpdesk-avatar-ai-logo-fixes",
   "publicPublish": true,
   "engine": {
     "releaseId": "wf-code-474-c5049def7504",
@@ -27,13 +27,15 @@
   ],
   "appliedRevisions": {
     "site-config/site": 24,
-    "layout/main-layout": 23,
-    "layout/elastyc-main-en": 11,
-    "component/elastyc-channel-overview": 8,
+    "layout/main-layout": 24,
+    "layout/elastyc-main-en": 12,
+    "component/elastyc-channel-overview": 9,
     "component/elastyc-enquiries-overview": 2,
-    "component/elastyc-homepage": 27,
+    "component/elastyc-homepage": 28,
     "component/elastyc-online-help-desk-overview": 2,
-    "component/elastyc-web-shop-overview": 2
+    "component/elastyc-web-shop-overview": 2,
+    "page/b2b-help-desk": 2,
+    "page/b2b-help-desk-en": 2
   },
   "browserChecks": {
     "systemDefault": true,
@@ -69,21 +71,21 @@
     "publicSystemChoiceRestored": true,
     "publicArticleMediaCount": 2
   },
-  "preview": "https://elastyc.net/webfront-admin-preview.php?wf_path=%2Felastyc-ai%2Fresenja%2Fprodaja&release=r-20261213121642-1e5645ec-a6ec25858f24",
+  "preview": "https://elastyc.net/webfront-admin-preview.php?wf_path=%2Felastyc-ai&release=r-20261213125445-cf67988d-0f36e4ac312e",
   "previousProduction": {
     "releaseId": "r-20261210150748-c6336731-4ca2a8787dd2",
     "pointerSha256": "d118bafa55ebf112e6e874e2c2cd4a1ea478735f154aeea67cdb5c76cabaa17f"
   },
   "production": {
-    "releaseId": "r-20261213121942-78049afd-9812193bc99d",
-    "themeBaseReleaseId": "r-20261213121642-1e5645ec-a6ec25858f24",
-    "privateCandidateReleaseId": "r-20261213121937-a810aa1e-c7d0c56322da",
-    "homeReleaseId": "r-20261213121642-1e5645ec-a6ec25858f24",
+    "releaseId": "r-20261213125614-82e58b0d-f283a97b77f0",
+    "themeBaseReleaseId": "r-20261213125445-cf67988d-0f36e4ac312e",
+    "privateCandidateReleaseId": "r-20261213125609-54157a35-b2599bda94a6",
+    "homeReleaseId": "r-20261213125445-cf67988d-0f36e4ac312e",
     "channelsConsistent": true,
     "kbAuthenticatedPages": 240,
     "incorrectKbAccess": [],
     "excludedDraftArticles": 5,
-    "knowledgePlanHash": "ea2f302342c7d79ab353d3ccd727d3ce811fdc161d35f0d68ac4720561dc3483",
+    "knowledgePlanHash": "244fff7144e8847c2e2a6d4371706d6264ca273ffd5b0d78baf6169be32e1538",
     "publicationFlow": "Native WorkspaceProductionPublisher and publish-knowledge.php plan/stage/apply; preserves Home and verifies active articles.",
     "userApprovedExpandedKbPublication": true
   },
@@ -100,8 +102,8 @@
     "manifestHash": "9ee6cc2036c2da5c513a6796dd5bd1f83e4a3f4214f6e1884cb46afc6e64d753"
   },
   "candidate": {
-    "releaseId": "r-20261213121642-1e5645ec-a6ec25858f24",
-    "manifestHash": "2c040d010a6d6c12c7555551dfea3807403d3698f9d99d3200ed1a7a3ad00239"
+    "releaseId": "r-20261213125445-cf67988d-0f36e4ac312e",
+    "manifestHash": "8bcfab6b7528394572b0a0d2d4e56fc56d64c88426ff6ce0494a36ebe4458dac"
   },
   "previousThemeProduction": {
     "releaseId": "r-20261213114126-0470c62a-23d656080af8",
@@ -149,5 +151,32 @@
     ],
     "measurementLimit": "DOM surface/contrast audit and representative screenshots, not a formal accessibility certification; native private providers and external imagery are separate."
   },
-  "publicSalesUrl": "https://elastyc.net/resenja/prodaja"
+  "publicSalesUrl": "https://elastyc.net/resenja/prodaja",
+  "previousDarkPaletteProduction": {
+    "releaseId": "r-20261213121942-78049afd-9812193bc99d",
+    "themeBaseReleaseId": "r-20261213121642-1e5645ec-a6ec25858f24",
+    "privateCandidateReleaseId": "r-20261213121937-a810aa1e-c7d0c56322da",
+    "homeReleaseId": "r-20261213121642-1e5645ec-a6ec25858f24",
+    "channelsConsistent": true,
+    "kbAuthenticatedPages": 240,
+    "incorrectKbAccess": [],
+    "excludedDraftArticles": 5,
+    "knowledgePlanHash": "ea2f302342c7d79ab353d3ccd727d3ce811fdc161d35f0d68ac4720561dc3483",
+    "publicationFlow": "Native WorkspaceProductionPublisher and publish-knowledge.php plan/stage/apply; preserves Home and verifies active articles.",
+    "userApprovedExpandedKbPublication": true
+  },
+  "targetedFollowup": {
+    "helpDeskSrEnOriginalGroupPolicyRestored": true,
+    "backingPilotAccessUnchanged": true,
+    "greenAiPaletteAllThreeTabs": true,
+    "distinctChartSeriesVerified": true,
+    "integrationLogoLightDarkVerified": true,
+    "avatarPrimaryOnPrimaryComputedContrastVerified": true,
+    "publicThemeNavigationAndReloadVerified": true,
+    "unitTestsPassed": 10,
+    "repeatPrepareChanges": 0,
+    "kbPagesPreserved": 240,
+    "signedInHelpDeskAndAvatarBrowserVerification": "pending: available front browser has no signed-in customer session",
+    "responsiveBrowserVerification": "not confirmed in this follow-up: viewport override retained 1280px; do not count as a mobile test"
+  }
 }

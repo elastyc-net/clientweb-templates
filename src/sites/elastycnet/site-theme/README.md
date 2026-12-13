@@ -47,3 +47,11 @@ Dalji tok: native validator → Save Draft sa aktuelnim očekivanim revizijama �
 - Provereno na javnoj Prodaji i KB članku, uključujući menu, reload i prelazak sa sajta na KB; Light SVG fallback vraća originalni paint. Theme izbor je na kraju vraćen na System. Osam testova pripreme prolazi; ponovljena priprema nad završnim CMS snapshot-om daje nula izmena.
 - Pre objave potvrđen je potpuno isti sadržaj, stablo, linkovi i statusi svih 240 KB stranica, uz postojeći authenticated pristup i pet izostavljenih članaka. Svih 98 CMS page definicija, njihove rute, sadržaj i prava, kao i provider definicije ostali su isti.
 - Provera boja i DOM kontrasta je pomoćna provera, ne formalna WCAG potvrda. Privatni sandbox ne podržava neke native interaktivne provider tokove; njihovo ponašanje nije menjano. Sitni tekst postojeće Light KB prezentacije ima ranije niske kontraste i ostaje odvojena dorada.
+
+## Ciljane ispravke posle pregleda 13.12.2026.
+
+Objava `r-20261213125614-82e58b0d-f283a97b77f0` vraća originalno B2B `permission` pravilo za `/help-desk` i `/en/help-desk` i čuva ga u Draft-u. Native Production kontroler zahteva upravo taj ugovor; prethodni puni build ga je zamenio sa `authenticated` i time izazvao 404 čak i kod odgovarajućeg prijavljenog korisnika. Backing `/help-desk-pilot`, članstva i auth kod ostaju isti.
+
+AI prikaz zadržava izvornu zelenu paletu u sva tri taba i različite trake grafikona. Integracioni hub na početnoj i kanalima koristi standardne Light/Dark logo URL-ove, jedan aktivni `img.src` i postojeći native izbor teme. Avatar dobija eksplicitan primary/on-primary par. Deset regresionih testova prolazi; ponovna priprema je prazna. Svih 240 KB stranica ima sačuvan zahtev za prijavu; pet članaka u pripremi ostaje isključeno.
+
+Privatni i javni desktop pregled potvrđuju boje AI prikaza, oba logotipa, prelazak između stranica i reload uz zapamćenu tamnu temu. Avatar je proveren kroz izračunate stilove stvarnog, trenutno skrivenog account markup-a. Za konačan funkcionalni prolaz kroz Help Desk i prikaz prijavljenog avatara potreban je aktivan Front korisnički nalog; dostupni pregledač trenutno prikazuje prijavu. Mobilna provera ovog dodatnog koraka nije potvrđena jer viewport override nije promenio stvarnu širinu od 1280px.
