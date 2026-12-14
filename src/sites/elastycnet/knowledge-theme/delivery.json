@@ -220,7 +220,7 @@
   },
   "readingDefaults": {
     "date": "2026-12-14",
-    "status": "prepared",
+    "status": "published-server-verified",
     "scope": "Elastyc KB theme CSS only",
     "cssSha256": "8c97a24b0ed4130d0b8bfacbec2086a0012ce99bb9c6fa5d624167bcf8355c82",
     "links": {
@@ -252,7 +252,31 @@
       "offlineCssom": true,
       "onlyNamedCssAssetChanges": true,
       "browserVisual": false,
-      "browserReason": "Admin-enforced origin policy blocks https://elastyc.net"
-    }
+      "browserReason": "Admin-enforced origin policy blocks https://elastyc.net",
+      "allPublicPagesUnchangedExceptCss": true,
+      "publicKbPagesWithVerifiedCss": 286,
+      "publishedRoutesUnchanged": 286,
+      "protectedPrivateRoutes": 294,
+      "excludedArticles": 4,
+      "anonymousSrEnSamples": 4,
+      "guestMenuHidden": true,
+      "signedInMenuPreserved": true,
+      "effectiveNoindex": true,
+      "kbOmittedFromSitemap": true,
+      "robotsAllowsNoindex": true,
+      "privateCandidateDenied": true,
+      "nativeRuntimeVerification": true,
+      "externalHttpVerification": false
+    },
+    "sourceCommit": "1aa72fd7d1df1dfd3206166bf20bf891805e79fa",
+    "sourceIisSync": true,
+    "savedRevisions": {
+      "main-layout": 28,
+      "elastyc-main-en": 16
+    },
+    "fullCandidate": "r-20261214220849-552da4ab-f7ccb386937d",
+    "production": "r-20261214221756-7ea1d8cf-68c0454c5a4a",
+    "privateCandidate": "r-20261214221751-6cbdef55-8c85052de74f",
+    "activatedAtUtc": "2026-12-14T22:18:47+00:00"
   }
 }
