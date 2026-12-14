@@ -80,5 +80,53 @@
     "escapeClosesGroupThenMobileMenu": true,
     "noMobileHorizontalOverflow": true,
     "browserConsoleErrors": 0
+  },
+  "themeLanguageDelivery": {
+    "date": "2026-12-15",
+    "status": "published-server-and-offline-verified",
+    "commonCommit": "1108abcf7346dbce0f97fff94b304511a6077565",
+    "siteSourceCommit": "e5c4528e02f302f31ee75db79942bd95d81c15c1",
+    "sourceIisSyncVerified": true,
+    "sharedSdk": 35,
+    "sharedCss": 13,
+    "savedRevisions": {
+      "elastyc-site-actions": 26,
+      "prijava-raspored": 18
+    },
+    "beforeProduction": "r-20261214221756-7ea1d8cf-68c0454c5a4a",
+    "production": "r-20261214230731-b06362a8-acef90ce39f5",
+    "publishedHome": "r-20261214230731-b06362a8-acef90ce39f5",
+    "privateCandidate": "r-20261214230725-0e40738d-932a5fd5bf81",
+    "activatedAtUtc": "2026-12-14T23:09:24+00:00",
+    "languagePlacement": {
+      "desktop": "header SR/EN, both guests and signed-in",
+      "mobile": "navigation panel with full language names",
+      "breakpointPx": 980,
+      "loginCard": false,
+      "accountMenuDuplicate": false,
+      "destinationsAndCurrentLocalePreserved": true
+    },
+    "checks": {
+      "sharedLoadingRegression": true,
+      "sharedRegistrationRegression": true,
+      "googleInitialAndLiveThemeOptions": true,
+      "noNewAuthRequestsOnThemeChange": true,
+      "responsiveGoogleWidthAndCleanup": true,
+      "offlineNativeHtmlFixtures": 8,
+      "allPublicPagesUnchangedExceptReviewedAssets": true,
+      "nativeAnonymousLogin": {
+        "sr": 200,
+        "en": 200
+      },
+      "publicKbRoutes": 286,
+      "protectedPrivateKbRoutes": 294,
+      "excludedDraftArticles": 4,
+      "effectiveNoindex": true,
+      "kbExcludedSitemap": true,
+      "browserVisual": false,
+      "realProviderSignIn": false,
+      "externalHttp": false
+    },
+    "limitation": "Admin-enforced browser origin policy blocks elastyc.net; tests used native installed runtime, mocked Google API and offline DOM. Other sites were not separately published or verified."
   }
 }

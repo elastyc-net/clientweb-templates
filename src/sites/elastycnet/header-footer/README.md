@@ -48,3 +48,11 @@ U stvarnom CMS preview-u provereni su desktop klik/hover, tastatura, mobilni men
 **Build i Publish nisu pokrenuti.** Candidate i Production kanali ostali su jednaki stanju neposredno pre čuvanja predloga. Postojeći release `r-20261006164113-21367dad-d00680221a71` nije napravljen niti objavljen ovim zadatkom. Git push i IIS sinhronizacija prenose izvore repozitorijuma, a ne objavljuju Draft sajta.
 
 Privatni preimage backup i receipt ostaju u `W:/agent-gallery-deploy/elastyc-header-footer-20261110-before.json`, `elastyc-header-footer-20261110-result.json` i `elastyc-header-footer-20261110-final.json` na serveru. Za eventualno vraćanje koristiti samo prethodne četiri zajedničke definicije (`site-brand`, `site-navigation`, `site-footer`, `main-layout`) uz aktuelne očekivane revizije; ne vraćati ceo snapshot preko kasnijih izmena.
+
+## Tema provajdera i izbor jezika — 15.12.2026.
+
+Aktivni sajt koristi zajednički FrontAuth SDK35 / CSS13. Google-rendered dugme bira podržane Light/Dark opcije iz stvarne teme hosta, a obična Google/Microsoft dugmad koriste zajednički CSS i nasleđeni `color-scheme`. Login adapter menja samo verziju zajedničkih assets-a.
+
+`account.js/css` sada materijalizuju novije sačuvane CMS izmene menija, uz očuvane inicijale i grupne opcije. Jezik je u desktop zaglavlju (SR/EN) i mobilnom meniju punim nazivima, za goste i prijavljene. Nije u login kartici niti dupliran u popup-u naloga. SR/EN URL-ovi, aktivni jezik, Candidate pin i postojeće cookie/hash ponašanje ostaju isti.
+
+Native Draft revizije 26/18 izgrađene su i objavljene, uključujući SR/EN Home, uz poređenje kompletnog javnog sadržaja/ruta i očuvane KB politike. Provere su serverske i offline; browser origin politika je blokirala vizuelni pregled, a stvarna provider prijava nije izvođena. Tačni commit-i, release-i i provere su u `delivery.json` → `themeLanguageDelivery`.
