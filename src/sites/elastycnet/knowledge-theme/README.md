@@ -139,3 +139,8 @@ U izdanju r-20261214102122-b10ce9dc-ab3784727ac7 oba jezička izgleda koriste
 istu skriptu (main-layout 25, elastyc-main-en 13). Za MCP je provereno devet
 parova, uključujući dve jezičke šeme za Codex. Fiksni prozor sa statusom ima
 zaseban link. Evidencija je u common/docs/plans/kb-ai-mcp-20261214.json.
+
+Za kadrove MCP oznaka za uvećanje zauzima svoj red ispod slike. Razmak je
+8 px u obe teme, uključujući široke ekrane na kojima najširi snimak može
+zauzeti celu kolonu. Slika i oznaka ostaju jedno dugme. Ostale KB grupe
+zadržavaju svoj postojeći prikaz.

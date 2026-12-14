@@ -54,3 +54,16 @@ html dialog.es-kb-viewer::backdrop {background:var(--es-kb-paper)}
  html .wf-kb-reading .es-kb-media__open {height:280px}
  .es-kb-viewer__note {font-size:11px}
 }
+html .wf-kb-reading [data-es-kb-media^="MCP-"] .es-kb-media__open {
+  flex-direction:column;
+  height:auto;
+  gap:8px;
+}
+html .wf-kb-reading [data-es-kb-media^="MCP-"] .es-kb-media__open img {
+  max-height:none;
+}
+html .wf-kb-reading [data-es-kb-media^="MCP-"] .es-kb-media__zoom {
+  position:static;
+  align-self:flex-end;
+  box-sizing:border-box;
+}
