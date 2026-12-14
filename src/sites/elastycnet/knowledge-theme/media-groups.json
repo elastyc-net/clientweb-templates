@@ -48,5 +48,158 @@
         "height": 844
       }
     }
+  },
+  {
+    "id": "MCP-CHAT-01",
+    "web": {
+      "light": {
+        "original": "https://elastyc.net/webfront-assets/media/3445ef0b35dfc229af63318fd7cf4d9eff07d7687fb0ebcde90d72fafd0c0f60.png",
+        "preview": "https://elastyc.net/webfront-assets/media/3445ef0b35dfc229af63318fd7cf4d9eff07d7687fb0ebcde90d72fafd0c0f60.png",
+        "width": 360,
+        "height": 272
+      },
+      "dark": {
+        "original": "https://elastyc.net/webfront-assets/media/a7ccce3a9c7da69288f1d34bf41323e6720c75421877c3acff8f7f4ab2ee0a08.png",
+        "preview": "https://elastyc.net/webfront-assets/media/a7ccce3a9c7da69288f1d34bf41323e6720c75421877c3acff8f7f4ab2ee0a08.png",
+        "width": 360,
+        "height": 272
+      }
+    }
+  },
+  {
+    "id": "MCP-CHAT-02",
+    "web": {
+      "light": {
+        "original": "https://elastyc.net/webfront-assets/media/c0ea319d2ac7d38ba138009bbfa5cdde79f7f37db5fb195b2d756f7ce0807f3a.png",
+        "preview": "https://elastyc.net/webfront-assets/media/c0ea319d2ac7d38ba138009bbfa5cdde79f7f37db5fb195b2d756f7ce0807f3a.png",
+        "width": 408,
+        "height": 272
+      },
+      "dark": {
+        "original": "https://elastyc.net/webfront-assets/media/f4c45d1ba254cb878c7f13d6482ce090a71116522b439dd1407725855f77b418.png",
+        "preview": "https://elastyc.net/webfront-assets/media/f4c45d1ba254cb878c7f13d6482ce090a71116522b439dd1407725855f77b418.png",
+        "width": 408,
+        "height": 272
+      }
+    }
+  },
+  {
+    "id": "MCP-CHAT-03",
+    "web": {
+      "light": {
+        "original": "https://elastyc.net/webfront-assets/media/ce97b796cdc5a6d835bf6cfeca821fbfcef17e0de74d04f08787912bc12ee49f.png",
+        "preview": "https://elastyc.net/webfront-assets/media/ce97b796cdc5a6d835bf6cfeca821fbfcef17e0de74d04f08787912bc12ee49f.png",
+        "width": 611,
+        "height": 398
+      },
+      "dark": {
+        "original": "https://elastyc.net/webfront-assets/media/0411eef2ea5ad3473cf157c2c516b05a412e33ed94fdc46289d621848a95341e.png",
+        "preview": "https://elastyc.net/webfront-assets/media/0411eef2ea5ad3473cf157c2c516b05a412e33ed94fdc46289d621848a95341e.png",
+        "width": 611,
+        "height": 398
+      }
+    }
+  },
+  {
+    "id": "MCP-CONFIRM",
+    "web": {
+      "light": {
+        "original": "https://elastyc.net/webfront-assets/media/a7b43e428bcdea38bbf820dea2d85f8df3e5c3964e68b8312b8b7def9ce40a94.png",
+        "preview": "https://elastyc.net/webfront-assets/media/a7b43e428bcdea38bbf820dea2d85f8df3e5c3964e68b8312b8b7def9ce40a94.png",
+        "width": 611,
+        "height": 307
+      },
+      "dark": {
+        "original": "https://elastyc.net/webfront-assets/media/e7c0c0228926c1f061a421e02cfe08c224b85db28bb5d9b18deb225fadc7b98a.png",
+        "preview": "https://elastyc.net/webfront-assets/media/e7c0c0228926c1f061a421e02cfe08c224b85db28bb5d9b18deb225fadc7b98a.png",
+        "width": 611,
+        "height": 307
+      }
+    }
+  },
+  {
+    "id": "MCP-CHAT-04",
+    "web": {
+      "light": {
+        "original": "https://elastyc.net/webfront-assets/media/7d58c0e0aa42881144cd2654659275911d7621ea55c9ce48d4589f8e688e3fb7.png",
+        "preview": "https://elastyc.net/webfront-assets/media/7d58c0e0aa42881144cd2654659275911d7621ea55c9ce48d4589f8e688e3fb7.png",
+        "width": 426,
+        "height": 207
+      },
+      "dark": {
+        "original": "https://elastyc.net/webfront-assets/media/d43ce16b8b309c7591288e954e3d9b4ef2e8c4c7a2187a8f651113128148e7f7.png",
+        "preview": "https://elastyc.net/webfront-assets/media/d43ce16b8b309c7591288e954e3d9b4ef2e8c4c7a2187a8f651113128148e7f7.png",
+        "width": 426,
+        "height": 207
+      }
+    }
+  },
+  {
+    "id": "MCP-EL-01",
+    "web": {
+      "light": {
+        "original": "https://elastyc.net/webfront-assets/media/8d5812b9d643ccf56c92fa26084897ff9ebc1dc295bb903e4a1697e5f349bf0a.png",
+        "preview": "https://elastyc.net/webfront-assets/media/8d5812b9d643ccf56c92fa26084897ff9ebc1dc295bb903e4a1697e5f349bf0a.png",
+        "width": 411,
+        "height": 127
+      },
+      "dark": {
+        "original": "https://elastyc.net/webfront-assets/media/b9523cebf80b20e4d85995ef7716326c9157946186d3559a2c7c776f44b25256.png",
+        "preview": "https://elastyc.net/webfront-assets/media/b9523cebf80b20e4d85995ef7716326c9157946186d3559a2c7c776f44b25256.png",
+        "width": 411,
+        "height": 127
+      }
+    }
+  },
+  {
+    "id": "MCP-EL-02",
+    "web": {
+      "light": {
+        "original": "https://elastyc.net/webfront-assets/media/6180a1895588275db16ec5b45c790d43da0fc2da38f8edeb6dbc76629b4f68ad.png",
+        "preview": "https://elastyc.net/webfront-assets/media/6180a1895588275db16ec5b45c790d43da0fc2da38f8edeb6dbc76629b4f68ad.png",
+        "width": 359,
+        "height": 139
+      },
+      "dark": {
+        "original": "https://elastyc.net/webfront-assets/media/e3cb44927093a24cb29c25949e0d0b78a6a7d06e8fe1f8f8fec5d8fe30b128a4.png",
+        "preview": "https://elastyc.net/webfront-assets/media/e3cb44927093a24cb29c25949e0d0b78a6a7d06e8fe1f8f8fec5d8fe30b128a4.png",
+        "width": 359,
+        "height": 139
+      }
+    }
+  },
+  {
+    "id": "MCP-CODEX-SR",
+    "web": {
+      "light": {
+        "original": "https://elastyc.net/webfront-assets/media/961a1c329586733b1c970812583f0730884c47a8eeef111c3e224a9fb65b27d2.png",
+        "preview": "https://elastyc.net/webfront-assets/media/961a1c329586733b1c970812583f0730884c47a8eeef111c3e224a9fb65b27d2.png",
+        "width": 510,
+        "height": 406
+      },
+      "dark": {
+        "original": "https://elastyc.net/webfront-assets/media/86ef4ffd918a0ecbb16c25a800af5deb1e23d398757a1e87de926792c9384507.png",
+        "preview": "https://elastyc.net/webfront-assets/media/86ef4ffd918a0ecbb16c25a800af5deb1e23d398757a1e87de926792c9384507.png",
+        "width": 510,
+        "height": 406
+      }
+    }
+  },
+  {
+    "id": "MCP-CODEX-EN",
+    "web": {
+      "light": {
+        "original": "https://elastyc.net/webfront-assets/media/56f0be03109adc16532002c06c04fd32b1d1ab82dfde1480f8e75c352591f7e7.png",
+        "preview": "https://elastyc.net/webfront-assets/media/56f0be03109adc16532002c06c04fd32b1d1ab82dfde1480f8e75c352591f7e7.png",
+        "width": 510,
+        "height": 406
+      },
+      "dark": {
+        "original": "https://elastyc.net/webfront-assets/media/cd9f4ca180c091756d8d1f0450faef1d511de32b025644fa7dddce496ff1b651.png",
+        "preview": "https://elastyc.net/webfront-assets/media/cd9f4ca180c091756d8d1f0450faef1d511de32b025644fa7dddce496ff1b651.png",
+        "width": 510,
+        "height": 406
+      }
+    }
   }
 ]

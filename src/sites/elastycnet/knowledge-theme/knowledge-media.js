@@ -147,7 +147,12 @@
   }
   readers.forEach(function (reader) {
     var article=reader.querySelector('.wf-kb-reading__article'); if(!article)return;
+    var singleViews = new Map();
     groups.forEach(function (group) {
+      if (!group.mobile) {
+        Object.values(group.web).forEach(function (asset) { singleViews.set(asset.original,group); });
+        return;
+      }
       function find(device) {
         var urls=Object.keys(group[device]).map(function (name) { return group[device][name].original; });
         return Array.from(article.querySelectorAll('img')).find(function (img) { return urls.indexOf(img.src)!==-1; });
@@ -166,7 +171,7 @@
     // Existing unpaired Markdown images still get the same full-screen viewer;
     // no device/theme counterpart is inferred from a filename or alt text.
     Array.from(article.querySelectorAll('img')).filter(function (img) { return !img.closest('.es-kb-media'); }).forEach(function (img,index) {
-      var group={id:'single-'+index,web:{light:{original:img.src,preview:img.src,width:img.naturalWidth,height:img.naturalHeight},dark:{original:img.src,preview:img.src,width:img.naturalWidth,height:img.naturalHeight}}};
+      var group=singleViews.get(img.src) || {id:'single-'+index,web:{light:{original:img.src,preview:img.src,width:img.naturalWidth,height:img.naturalHeight},dark:{original:img.src,preview:img.src,width:img.naturalWidth,height:img.naturalHeight}}};
       var figure=createComponent(group,[{device:'web',img:img}]);var target=holder(img);target.replaceWith(figure);
     });
   });

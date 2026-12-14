@@ -121,3 +121,21 @@ obične stavke #b5c6d2 / 400, grupe #edf3f8 / 700, koren #fff / 750 i aktivni
 (provereno: običan tekst 400, strong 700, oba #172033). Native grane, uvlačenje,
 media skripta i ostali layout assets nisu menjani. Provereno u stvarnom Candidate-u
 kroz computed stilove, screenshot, prelaz Light/Dark i praznu console evidenciju.
+
+## Pojedinačni kadrovi u izabranoj temi, 14.12.2026.
+
+Na elastyc.net merodavan je [zajednički izbor teme sajta](../site-theme/README.md).
+Za objavu koristi njegovu pripremu sa knowledge-bridge.js. Ne primenjuj
+stari samostalni izgled preko zajedničkog birača. Čitač dobija aktivnu temu
+iz data-wf-theme i pri promeni osvežava i pregled i otvoreni original.
+
+Za jedan kadar u dve teme u media-groups.json registruj samo web.light i
+web.dark, sa različitim proverenim originalima istog kadra. U Markdown unesi
+jedan original. Oba URL-a direktno identifikuju isti par. Izostavi mobile kada
+ne postoji drugi uređaj. Na uskom prikazu ostaje isti prilagodljivi kadar.
+Postojeći susedni Web/Mobilni parovi i neregistrovane slike zadržavaju svoj tok.
+
+U izdanju r-20261214102122-b10ce9dc-ab3784727ac7 oba jezička izgleda koriste
+istu skriptu (main-layout 25, elastyc-main-en 13). Za MCP je provereno devet
+parova, uključujući dve jezičke šeme za Codex. Fiksni prozor sa statusom ima
+zaseban link. Evidencija je u common/docs/plans/kb-ai-mcp-20261214.json.
