@@ -217,5 +217,42 @@
       "consoleErrorsWarnings": []
     },
     "publicPublish": false
+  },
+  "readingDefaults": {
+    "date": "2026-12-14",
+    "status": "prepared",
+    "scope": "Elastyc KB theme CSS only",
+    "cssSha256": "8c97a24b0ed4130d0b8bfacbec2086a0012ce99bb9c6fa5d624167bcf8355c82",
+    "links": {
+      "decoration": "none including hover/focus",
+      "paragraphWeight": 600,
+      "hover": "existing theme highlight",
+      "focus": "preserved native outline"
+    },
+    "categoryList": {
+      "desktopPaddingBlockBefore": ".8rem",
+      "desktopPaddingBlockAfter": ".6rem",
+      "listMarginTopBefore": "1.4rem",
+      "listMarginTopDesktopAfter": "1rem",
+      "listMarginTopMobileAfter": ".75rem",
+      "mobileLiPaddingBlock": 0,
+      "mobileLinkMinHeightPx": 44,
+      "mobileLinkPaddingBlock": ".25rem",
+      "mobileDescriptionMarginBottom": ".5rem",
+      "breakpointPx": 620,
+      "treeUnchanged": true
+    },
+    "before": {
+      "mainLayoutRevision": 27,
+      "englishLayoutRevision": 15,
+      "production": "r-20261214201420-debe31e8-12e80c8c57da"
+    },
+    "checks": {
+      "themeTests": 10,
+      "offlineCssom": true,
+      "onlyNamedCssAssetChanges": true,
+      "browserVisual": false,
+      "browserReason": "Admin-enforced origin policy blocks https://elastyc.net"
+    }
   }
 }

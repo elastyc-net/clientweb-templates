@@ -144,3 +144,24 @@ Za kadrove MCP oznaka za uvećanje zauzima svoj red ispod slike. Razmak je
 8 px u obe teme, uključujući široke ekrane na kojima najširi snimak može
 zauzeti celu kolonu. Slika i oznaka ostaju jedno dugme. Ostale KB grupe
 zadržavaju svoj postojeći prikaz.
+
+
+## Podrazumevani linkovi i lista potkategorija — 14.12.2026.
+
+Linkovi u KB članku nemaju podvlačenje, uključujući hover i fokus. Postojeći
+akcenat teme, blago istaknut hover i native focus outline ostaju vidljivi;
+linkovi neposredno u pasusima imaju težinu600, a putanja i postojeća hijerarhija kategorija
+zadržavaju svoje stilove. Pravilo je u knowledge-theme.css, jednom za sve članke.
+
+Razmak pripada glavnoj `.wf-kb-reading__category-list`, ne bočnom stablu.
+Padding stavke na desktopu/tabletu menja se sa .8rem na .6rem po vertikalnoj ivici
+(12.8→9.6px pri root fontu16px). Razmak iznad liste je1.4→1rem, a na mobilnom
+.75rem. Do620px stavka nema dodatni vertikalni padding: sam link zauzima ceo red,
+ima najmanje44px visine i .25rem unutrašnjeg padding-a, pa ostaje upotrebljiva
+dodirna površina. Opis, kada postoji, ima .5rem razmaka ispod sebe. Dugački naslovi
+slobodno rastu u više redova. Stablo, uvlačenje i njegovih44px na mobilnom nisu menjani.
+
+Primeniti kroz postojeći site-theme/prepare.mjs nad svežim CMS snapshot-om;
+očekivana izmena je samo `elastyc-kb-appearance.css` u main-layout/elastyc-main-en.
+Izbor teme i ostali assets moraju ostati isti. Status primene i granica vizuelne
+provere beleže se u delivery.json → readingDefaults.
