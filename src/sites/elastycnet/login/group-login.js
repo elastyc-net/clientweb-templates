@@ -33,7 +33,7 @@
   function mount() {
     function currentClient() {
       var client = global.ElastycFrontAuth;
-      return client && typeof client.version === 'number' && client.version >= 12;
+      return client && typeof client.version === 'number' && client.version >= 35;
     }
     function ready() {
       if (!currentClient()) {
@@ -42,7 +42,7 @@
       }
       global.ElastycFrontAuth.init({ host: host, title: !host.hasAttribute('data-efa-own-title') });
     }
-    var styleUrl = '/common/Elastyc/FrontAuth/front-auth.css?v=5';
+    var styleUrl = '/common/Elastyc/FrontAuth/front-auth.css?v=13';
     if (!global.document.querySelector('link[href="' + styleUrl + '"]')) {
       var style = global.document.createElement('link');
       style.rel = 'stylesheet';
@@ -54,7 +54,7 @@
       return;
     }
     var script = global.document.createElement('script');
-    script.src = '/common/Elastyc/FrontAuth/front-auth.js?v=12';
+    script.src = '/common/Elastyc/FrontAuth/front-auth.js?v=35';
     script.onload = ready;
     script.onerror = function () {
       host.textContent = english ? 'Sign-in is currently unavailable.' : 'Prijava trenutno nije dostupna.';

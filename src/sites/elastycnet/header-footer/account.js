@@ -18,8 +18,153 @@
   }
 
   const labels = english
-    ? { guest: 'Sign in', account: 'My account', signedIn: 'You’re signed in.', signOut: 'Sign out', error: 'Could not sign out. Try again.' }
-    : { guest: 'Prijavi se', account: 'Moj nalog', signedIn: 'Prijavljeni ste.', signOut: 'Odjavi se', error: 'Odjava nije uspela. Pokušajte ponovo.' };
+    ? { guest: 'Sign in', account: 'My account', signOut: 'Sign out', error: 'Could not sign out. Try again.' }
+    : { guest: 'Prijavi se', account: 'Moj nalog', signOut: 'Odjavi se', error: 'Odjava nije uspela. Pokušajte ponovo.' };
+
+  const languageNames = { sr: 'Srpski', en: 'English' };
+  const locale = english ? 'en' : 'sr';
+  const otherLocale = english ? 'sr' : 'en';
+  const languageLabel = english ? 'Language' : 'Jezik';
+  const currentPath = candidate ? query.get('wf_path') : window.location.pathname;
+  const translatedPages = [
+    ['/resenja/prodaja', '/en/solutions/sales'],
+    ['/resenja/nabavka', '/en/solutions/procurement'],
+    ['/resenja/podrska', '/en/solutions/support'],
+    ['/resenja/projekti', '/en/solutions/projects'],
+    ['/resenja/hr', '/en/solutions/hr'],
+    ['/resenja/marketing', '/en/solutions/marketing'],
+    ['/platforma/ai-asistenti-i-agenti', '/en/platform/ai-assistants-and-agents'],
+    ['/platforma/integracije', '/en/platform/integrations'],
+    ['/resenja/web-kanali', '/en/solutions/web-channels'],
+    ['/resenja/web-kanali/web-shop', '/en/solutions/web-channels/web-shop'],
+    ['/resenja/web-kanali/online-help-desk', '/en/solutions/web-channels/online-help-desk'],
+    ['/resenja/web-kanali/upiti-i-forme', '/en/solutions/web-channels/enquiries-and-forms']
+  ];
+  const helpPaths = ['/help-desk', '/en/help-desk'];
+
+  function publicPath(path) {
+    return path.replace(/^(\/en)?\/elastyc-ai(?=\/|$)/, '$1') || '/';
+  }
+
+  function languageDestination() {
+    if (loginPage) {
+      return candidate ? candidatePage('/prijava', otherLocale === 'en')
+        : otherLocale === 'en' ? '/prijava?portal_locale=en' : '/prijava';
+    }
+
+    const path = publicPath(currentPath || '/');
+    const index = otherLocale === 'en' ? 1 : 0;
+    if (path === '/' || path === '/en') {
+      return candidate ? candidatePage(['/elastyc-ai', '/en/elastyc-ai'][index]) : ['/', '/en'][index];
+    }
+
+    const applicationRoutes = [['/korisnicki-servis', '/en/customer-portal'], helpPaths];
+    const applicationPair = applicationRoutes.find(pair => pair.includes(path));
+    if (applicationPair) return candidate ? candidatePage(applicationPair[index]) : applicationPair[index];
+
+    const marketingPair = translatedPages.find(pair => pair.includes(path));
+    if (marketingPair) {
+      const alternatePath = marketingPair[index];
+      const draftPath = index === 1 ? '/en/elastyc-ai' + alternatePath.slice(3) : '/elastyc-ai' + alternatePath;
+      return candidate ? candidatePage(draftPath) : alternatePath;
+    }
+
+    const selector = '[hreflang="' + otherLocale + '"]';
+    const alternate = document.querySelector('link[rel="alternate"]' + selector)
+      || document.querySelector('.wf-language-nav a' + selector)
+      || document.querySelector('main a[data-language-switch]' + selector);
+    const href = alternate?.getAttribute('href');
+    if (!href) return null;
+    const destination = new URL(href, window.location.origin);
+    if (destination.origin !== window.location.origin) return null;
+    const route = alternate.getAttribute('data-wf-language-path')
+      || (destination.pathname === '/page.php' ? destination.searchParams.get('wf_path') : destination.pathname);
+    if (!route || route === '/page.php' || ['/', '/en'].includes(publicPath(route))) return null;
+    return candidate ? candidatePage(route) : publicPath(destination.pathname) + destination.search;
+  }
+
+  const languageHref = languageDestination();
+
+  function languageNavigation(placement) {
+    if (!languageHref) return null;
+    const nav = document.createElement('nav');
+    nav.className = 'es-language-options es-language-options--' + placement;
+    nav.setAttribute('aria-label', languageLabel);
+    const label = document.createElement('span');
+    label.className = 'es-language-label';
+    label.textContent = languageLabel;
+    nav.append(label);
+    const segmented = placement === 'account' || placement === 'header';
+    const options = segmented ? document.createElement('div') : nav;
+    if (segmented) {
+      options.className = 'es-language-segments';
+      nav.append(options);
+    }
+
+    for (const code of ['sr', 'en']) {
+      const active = code === locale;
+      const item = document.createElement(active ? 'span' : 'a');
+      item.className = 'es-language-option';
+      item.lang = code;
+      item.textContent = placement === 'header' ? code.toUpperCase() : languageNames[code];
+      item.setAttribute('aria-label', languageNames[code]);
+      item.title = languageNames[code];
+      if (active) {
+        item.setAttribute('aria-current', 'true');
+        if (!segmented) {
+          const check = document.createElement('span');
+          check.textContent = '✓';
+          check.setAttribute('aria-hidden', 'true');
+          item.append(check);
+        }
+      } else {
+        item.href = languageHref;
+        item.hreflang = code;
+        item.addEventListener('click', () => {
+          if (!candidate) document.cookie = 'wf_language=' + code + '; Max-Age=31536000; Path=/; Secure; SameSite=Lax';
+          if (helpPaths.includes(currentPath) && /^#predmet=[a-z0-9-]+$/i.test(window.location.hash)) {
+            item.hash = window.location.hash;
+          }
+        });
+      }
+      options.append(item);
+    }
+    return nav;
+  }
+
+  const headerLanguages = [];
+  for (const header of headers) {
+    const actions = header.querySelector('.es-header-actions');
+    const desktopLanguage = languageNavigation('header');
+    if (actions && desktopLanguage) {
+      actions.prepend(desktopLanguage);
+      headerLanguages.push(desktopLanguage);
+    }
+    const panel = header.querySelector('[data-es-nav] .es-nav-panel');
+    const mobileLanguage = languageNavigation('mobile');
+    if (panel && mobileLanguage) {
+      panel.insertBefore(mobileLanguage, panel.querySelector(':scope > .es-nav-mobile-actions'));
+      headerLanguages.push(mobileLanguage);
+    }
+    header.toggleAttribute('data-es-language-placed', !!(desktopLanguage?.isConnected || mobileLanguage?.isConnected || !languageHref));
+  }
+  if (languageHref && headerLanguages.length) {
+    document.documentElement.setAttribute('data-es-language-placed', '');
+  }
+
+  function renderAccountName(view, displayName) {
+    const name = displayName || labels.account;
+    view.name.textContent = name;
+    const words = displayName?.normalize('NFC').match(/\p{L}[\p{L}\p{M}]*/gu) || [];
+    const first = words[0]?.match(/^\p{L}/u)?.[0] || '';
+    const last = words.length > 1 ? words.at(-1).match(/^\p{L}/u)[0] : '';
+    const initials = (first + last).toUpperCase();
+    view.initials.textContent = initials;
+    view.initials.hidden = !initials;
+    view.summary.toggleAttribute('data-es-has-initials', !!initials);
+    view.status.textContent = name;
+  }
+
   const accountUrl = candidate ? candidatePage('/prijava', english) : english ? '/prijava?portal_locale=en' : '/prijava';
 
   const views = accounts.map(account => {
@@ -34,8 +179,25 @@
     };
     view.guest.textContent = labels.guest;
     view.guest.href = accountUrl;
-    if (!view.name.textContent.trim()) view.name.textContent = labels.account;
-    view.status.textContent = labels.signedIn;
+    const serverName = view.name.textContent.trim();
+    view.serverName = serverName === labels.account ? '' : serverName;
+    view.initials = document.createElement('span');
+    view.initials.className = 'es-account-initials';
+    view.initials.setAttribute('aria-hidden', 'true');
+    view.summary.append(view.initials);
+    view.status.classList.add('es-account-full-name');
+
+    const nav = account.closest('[data-es-nav]');
+    const toggle = nav?.querySelector('[data-es-nav-toggle]');
+    if (toggle) {
+      view.menu.classList.add('es-account-menu--mobile');
+      toggle.before(view.menu);
+      toggle.addEventListener('click', () => { view.menu.open = false; });
+      view.summary.addEventListener('click', () => {
+        if (!view.menu.open && toggle.getAttribute('aria-expanded') === 'true') toggle.click();
+      });
+    }
+    renderAccountName(view, view.serverName);
     view.signOut.textContent = labels.signOut;
     return view;
   });
@@ -120,7 +282,7 @@
     accountLink.className = 'es-account-page';
     accountLink.textContent = labels.account;
     content.append(accountLink);
-    panel.insertBefore(content, panel.querySelector('[data-es-account-out]'));
+    panel.insertBefore(content, panel.querySelector('.es-language-options--account, [data-es-account-out]'));
   }
 
   const guestActions = headers.flatMap(header => Array.from(header.querySelectorAll('[data-es-guest-only]')));
@@ -129,27 +291,14 @@
   let accountGroup = null;
   let accountUser = null;
 
-  function accountRole(user) {
-    const role = user?.userGroup?.trim();
-    if (!role) {
-      if (user?.userType === 'U') return english ? 'Employee' : 'Zaposleni';
-      if (user?.userType === 'C') return english ? 'Customer' : 'Klijent';
-      return labels.signedIn;
-    }
-    if (english && groupKey(role) === 'b2b korisnik') return 'B2B customer';
-    if (english && groupKey(role) === 'b2b odgovorna osoba') return 'B2B account contact';
-    return role;
-  }
-
   function renderSession(signedIn) {
     for (const action of guestActions) action.hidden = signedIn;
     for (const view of views) {
       const focusInAccount = view.menu.contains(document.activeElement);
       view.guest.hidden = signedIn;
       view.menu.hidden = !signedIn;
-      view.name.textContent = accountUser?.displayName?.trim() || labels.account;
-      view.name.title = view.name.textContent;
-      view.status.textContent = accountRole(accountUser);
+      const displayName = signedIn ? (accountUser ? accountUser.displayName?.trim() : view.serverName) : '';
+      renderAccountName(view, displayName);
       renderGroup(view.menu, accountGroup, signedIn);
       if (!signedIn) {
         view.menu.open = false;
