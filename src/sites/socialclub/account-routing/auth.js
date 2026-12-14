@@ -56,17 +56,17 @@
     }
     if (!document.querySelector('[data-sc-auth-css]')) {
       var css = document.createElement('link'); css.rel = 'stylesheet';
-      css.href = '/common/Elastyc/FrontAuth/front-auth.css?v=11-c9aa0cc7d955'; css.setAttribute('data-sc-auth-css', '');
+      css.href = '/common/Elastyc/FrontAuth/front-auth.css?v=12-dba4f39e67da'; css.setAttribute('data-sc-auth-css', '');
       document.head.insertBefore(css, document.head.querySelector('link[rel="stylesheet"]'));
     }
-    if (window.ElastycFrontAuth && window.ElastycFrontAuth.version >= 31) { start(); return; }
-    var pending = document.querySelector('script[src="/common/Elastyc/FrontAuth/front-auth.js?v=31-e5572340de72"]');
+    if (window.ElastycFrontAuth && window.ElastycFrontAuth.version >= 32) { start(); return; }
+    var pending = document.querySelector('script[src="/common/Elastyc/FrontAuth/front-auth.js?v=32-14f152d575ef"]');
     if (pending) {
       pending.addEventListener('load', start, { once: true });
       pending.addEventListener('error', fail, { once: true });
       return;
     }
-    var script = document.createElement('script'); script.src = '/common/Elastyc/FrontAuth/front-auth.js?v=31-e5572340de72';
+    var script = document.createElement('script'); script.src = '/common/Elastyc/FrontAuth/front-auth.js?v=32-14f152d575ef';
     script.onload = start; script.onerror = fail; document.head.appendChild(script);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, { once: true });

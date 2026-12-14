@@ -84,7 +84,7 @@
       var script = document.querySelector('script[src*="/FrontAuth/front-auth.js"]');
       if (script) script.addEventListener('load', ready, { once: true });
       else {
-        script = document.createElement('script'); script.src = '/common/Elastyc/FrontAuth/front-auth.js?v=31-e5572340de72';
+        script = document.createElement('script'); script.src = '/common/Elastyc/FrontAuth/front-auth.js?v=32-14f152d575ef';
         script.onload = ready; document.head.appendChild(script);
       }
     }
