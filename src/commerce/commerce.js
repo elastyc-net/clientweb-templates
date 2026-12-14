@@ -8,6 +8,23 @@
   var inquiryDrafts = new WeakMap();
   var guestCart = null, guestBootstrap = null, guestBase = null, localMode = false, guestMigration = null, guestStateRead = null, guestStateKey = "", checkoutLocalSnapshot = null, importingLocal = null;
   var guestPreviewKey = "";
+  function paintCount(selector, value, label) {
+    var count = Number.isInteger(value) && value > 0 ? value : 0;
+    document.querySelectorAll(selector).forEach(function (el) {
+      var text = count > 99 ? "99+" : String(count);
+      if (el.textContent !== text) el.textContent = text;
+      el.hidden = count === 0;
+      var link = el.closest("[data-wf-cart-link],[data-wf-favorites-link]");
+      if (link) link.setAttribute("aria-label", count ? label + ", broj stavki: " + count : label);
+    });
+  }
+  function paintCounts(cartCount, favoriteCount, favoritesEnabled) {
+    paintCount("[data-wf-cart-count]", cartCount, "Korpa");
+    paintCount("[data-wf-favorite-count],[data-wf-favorites-count]", favoriteCount, "Favoriti");
+    document.querySelectorAll("[data-wf-favorites-link]").forEach(function (el) {
+      el.hidden = !favoritesEnabled || !(favoriteCount > 0);
+    });
+  }
   function checkoutView() { return viewRoots.some(function (root) { return root.isConnected && root.dataset.wfShopView === "checkout"; }); }
   function guestPageView() { return viewRoots.some(function (root) { return root.isConnected && ["cart", "favorites"].indexOf(root.dataset.wfShopView) >= 0; }); }
   function listView() {
@@ -38,8 +55,7 @@
   function paintGuestCounts() {
     if (!localMode || !guestCart) return;
     var local = guestCart.snapshot();
-    document.querySelectorAll("[data-wf-cart-count]").forEach(function (el) { el.textContent = String(local.lines.length); });
-    document.querySelectorAll("[data-wf-favorite-count],[data-wf-favorites-count]").forEach(function (el) { el.textContent = String(local.favorites.length); });
+    paintCounts(local.lines.length, local.favorites.length, !!(guestBase && guestBase.favoritesEnabled));
   }
   function guestChanged() {
     if (!localMode || !guestBase) return;
@@ -950,7 +966,7 @@
     var generation = ++authGeneration;
     state = null; localMode = false; guestStateRead = null; guestStateKey = ""; checkoutLocalSnapshot = null; csrf = ""; quote = null; busy = false; pendingMutations = 0; variantReads = new WeakMap(); refreshingAuth = true; queue = Promise.resolve(); stateRead = null; lastStateAt = 0;
     if (channel && announce !== false) channel.postMessage("auth-change");
-    document.querySelectorAll("[data-wf-cart-count],[data-wf-favorite-count],[data-wf-favorites-count]").forEach(function (el) { el.textContent = "0"; });
+    paintCounts(0, 0, false);
     viewRoots.forEach(function (root) {
       if (root.dataset.wfShopView === "account") return;
       clearPhones(root);
@@ -971,9 +987,8 @@
     document.documentElement.dataset.wfShopAuthenticated = state.authenticated ? "true" : "false";
     var contact = state.customer && state.customer.contact || {};
     global.dispatchEvent(new CustomEvent("elastyc:commerce-profile", {detail:{authenticated:!!state.authenticated,accountUrl:state.paths.account,displayName:[contact.firstName,contact.lastName].filter(Boolean).join(" ") || "Moj nalog"}}));
-    document.querySelectorAll("[data-wf-cart-count]").forEach(function (el) { var text = String(Number.isInteger(state.cartCount) ? state.cartCount : state.lines.length); if (el.textContent !== text) el.textContent = text; });
-    document.querySelectorAll("[data-wf-favorite-count],[data-wf-favorites-count]").forEach(function (el) { var text = String(Number.isInteger(state.favoriteCount) ? state.favoriteCount : state.favorites.length); if (el.textContent !== text) el.textContent = text; });
-    document.querySelectorAll("[data-wf-favorites-link]").forEach(function (el) { el.hidden = !state.favoritesEnabled; });
+    paintCounts(Number.isInteger(state.cartCount) ? state.cartCount : state.lines.length,
+      Number.isInteger(state.favoriteCount) ? state.favoriteCount : state.favorites.length, state.favoritesEnabled);
     document.querySelectorAll("[data-wf-favorites-link]").forEach(function (el) { el.href = linkTo(state.paths.favorites); });
     document.querySelectorAll("[data-wf-cart-link]").forEach(function (el) { el.href = linkTo(state.paths.cart); });
     document.querySelectorAll("a[href]").forEach(function (el) {

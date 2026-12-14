@@ -21,7 +21,7 @@ function read(relative,hash){
   return JSON.parse(bytes);
 }
 const catalog=read('catalog.json');
-if(catalog.formatVersion!==1||!Array.isArray(catalog.packages)||catalog.packages.length>128)throw new Error('Invalid catalog');
+if(catalog.formatVersion!==1||!Array.isArray(catalog.packages)||catalog.packages.length>192)throw new Error('Invalid catalog');
 const releases=new Set();
 for(const entry of catalog.packages){
   const token=entry.packageKey+'@'+entry.version;
