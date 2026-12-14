@@ -1,0 +1,8 @@
+.wfmenu-nav__guest-auth{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-size:14px;line-height:1.4}
+.wfmenu-nav__guest-auth[hidden]{display:none!important}
+.wfmenu-nav__guest-auth a{color:inherit;text-decoration:none;padding:8px 0}
+.wfmenu-nav__guest-auth a:hover{text-decoration:underline;text-underline-offset:4px}
+.wfmenu-nav__guest-auth a:focus-visible{outline:2px solid var(--wf-color-primary,currentColor);outline-offset:4px}
+.wfmenu-nav__guest-auth>span{opacity:.45}
+.wfmenu-nav[data-wfmenu-guest-auth="true"] .wfmenu-nav__account{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:760px){.wfmenu-nav__guest-auth{display:none}}

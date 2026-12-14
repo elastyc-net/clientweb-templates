@@ -2,7 +2,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const {JSDOM}=require('jsdom');
-const script=['guest-cart.js','commerce.js'].map(p=>fs.readFileSync(path.join(__dirname,'../src/commerce',p),'utf8')).join('\n');
+const script=require('./front-form-fixture.cjs').runtime(['guest-cart.js','commerce.js'].map(p=>fs.readFileSync(path.join(__dirname,'../src/commerce',p),'utf8')).join('\n'));
 const tick=async()=>{for(let i=0;i<18;i++)await new Promise(r=>setTimeout(r,0));};
 let checks=0;function check(v,m){assert(v,m);checks++;}
 const paths={catalog:'/katalog',product:'/proizvod',cart:'/korpa',checkout:'/porudzbina',favorites:'/favoriti',request:'/upit',account:'/nalog'};
@@ -35,7 +35,7 @@ async function fixture(options={}){
   if(operation==='guest-preview'&&options.deferPreview)return new Promise(resolve=>waiting.push(Object.assign(()=>resolve({ok:true,status:200,json:async()=>structuredClone(payload)}),{fail:()=>resolve({ok:false,status:503,json:async()=>({ok:false,message:'Preview unavailable'})})})));
   return {ok:true,status:200,json:async()=>structuredClone(payload)};
  };
- w.eval(script);w.document.dispatchEvent(new w.Event('DOMContentLoaded'));await tick();
+ require('./front-form-fixture.cjs').prepare(w); w.eval(script);w.document.dispatchEvent(new w.Event('DOMContentLoaded'));await tick();
  const host=w.document.querySelector('.wf-instance');if(host)w.ElastycCommerce.mount(host,[structuredClone(product)]);await tick();
  return {w,dom,calls,host,release:()=>waiting.shift()(),fail:()=>waiting.shift().fail(),logged:()=>{logged=true;},price:v=>{price=v;},saved:()=>w.localStorage.getItem('wf-guest-cart-v1:local-test:production')};
 }
@@ -65,9 +65,9 @@ async function fixture(options={}){
 
  const loading=await fixture({saved,view:'cart',deferPreview:true});try{
   const root=loading.w.document.querySelector('[data-wf-shop-view]');
-  check(!!root.querySelector('.wf-shop-loading')&&!root.textContent.includes('Cena na upit'),'Initial guest cart waits for real names/prices instead of displaying raw placeholders as final data.');
-  check(root.querySelectorAll('.wf-shop-loading__row').length===1,'A one-item local cart shows one placeholder instead of three unrelated rows.');
-  loading.release();await tick();check(root.textContent.includes('Current A')&&!root.querySelector('.wf-shop-loading'),'Grouped preview replaces the pending cart with current data.');
+  check(!!root.querySelector('.wf-form-state-skeleton')&&!root.textContent.includes('Cena na upit'),'Initial guest cart waits for real names/prices instead of displaying raw placeholders as final data.');
+  check(root.querySelectorAll('.wf-form-state-skeleton span').length===1,'A one-item local cart shows one placeholder instead of three unrelated rows.');
+  loading.release();await tick();check(root.textContent.includes('Current A')&&!root.querySelector('.wf-form-state-skeleton'),'Grouped preview replaces the pending cart with current data.');
   loading.price(150);root.querySelector('input').value='3';root.querySelector('button').click();await tick();
   check(root.textContent.includes('Current A')&&root.getAttribute('aria-busy')==='true'&&!root.textContent.includes('Cena na upit'),'A pending quantity edit preserves the last valid product display.');
   loading.release();await tick();check(root.textContent.includes('450,00')&&root.getAttribute('aria-busy')==='false','Repriced local quantity ends its pending state.');
@@ -80,7 +80,7 @@ async function fixture(options={}){
  const justCart=JSON.parse(saved);justCart.favorites=[];
  const emptyFavorites=await fixture({saved:JSON.stringify(justCart),view:'favorites'});try{
   check(emptyFavorites.calls.length===0,'Empty favorites do not wait for a preview merely because the cart contains a product.');
-  check(!emptyFavorites.w.document.querySelector('.wf-shop-loading'),'An empty favorite list finishes its loading immediately.');
+  check(!emptyFavorites.w.document.querySelector('.wf-form-state-skeleton'),'An empty favorite list finishes its loading immediately.');
  }finally{emptyFavorites.dom.window.close();}
  const combined=await fixture({saved,view:'cart',extraView:'favorites'});try{
   check(combined.calls.length===1&&combined.calls[0].body.lines.length===1&&combined.calls[0].body.favorites.length===1&&!combined.calls[0].url.searchParams.has('wf_commerce_view'),'A combined guest composition hydrates both lists in one complete preview.');

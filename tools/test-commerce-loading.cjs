@@ -2,7 +2,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const {JSDOM}=require('jsdom');
-const script=fs.readFileSync(path.join(__dirname,'../src/commerce/commerce.js'),'utf8');
+const script=require('./front-form-fixture.cjs').runtime(fs.readFileSync(path.join(__dirname,'../src/commerce/commerce.js'),'utf8'));
 const tick=async()=>{for(let i=0;i<12;i++)await new Promise(resolve=>setTimeout(resolve,0));};
 let checks=0;function check(value,message){assert(value,message);checks++;}
 const base={view:'inquiry',revision:0,cartCount:4,lines:[],favorites:[],favoritesEnabled:true,guestCheckout:true,authenticated:true,preview:true,mergeAvailable:false,
@@ -23,21 +23,19 @@ async function fixture(view='request'){
   return new Promise(resolve=>{const pending=state=>resolve(readResponse(state));pending.fail=()=>resolve({ok:false,status:503,json:async()=>({ok:false,message:'Unavailable'})});waiting.push(pending);});
  };
  w.eval(fs.readFileSync(path.join(__dirname,'../../common/intl-tel-input/dist/js/intlTelInputWithUtils.min.js'),'utf8')+';window.intlTelInput=intlTelInput;');
- w.eval(script);w.document.dispatchEvent(new w.Event('DOMContentLoaded'));
+ require('./front-form-fixture.cjs').prepare(w); w.eval(script);w.document.dispatchEvent(new w.Event('DOMContentLoaded'));
  return {w,dom,reads,posts,waiting,root:w.document.querySelector('[data-wf-shop-view]'),expire:()=>deadlines.shift()(),advance:()=>{clock+=16000;},auto:()=>{auto=true;},server:state=>{server=state;}};
 }
 (async()=>{
  const f=await fixture();try{
-  check(!!f.root.querySelector('form') && f.root.querySelector('button[type=submit]').disabled,'Contact fields are present before the context response, while sending remains disabled.');
-  const input=f.root.querySelector('[name=firstName]');input.value='Typed';input.dispatchEvent(new f.w.Event('input',{bubbles:true}));input.focus();
-  f.root.querySelector('[name=note]').value='Autofilled note';
+  check(!f.root.querySelector('form') && f.root.getAttribute('aria-busy')==='true' && !!f.root.querySelector('.wf-form-state-skeleton'),'A stable shared placeholder precedes the real form.');
   for(let i=0;i<5;i++)f.w.dispatchEvent(new f.w.Event('focus'));
   f.w.ElastycCommerce.scan();await tick();
   check(f.reads.length===1 && new URL(f.reads[0]).searchParams.get('wf_commerce_view')==='inquiry','Initial, focus and repeated scans share one lightweight read.');
   f.waiting.shift()(base);await tick();
   const form=f.root.querySelector('form');
-  check(form.elements.firstName.value==='Typed' && form.elements.lastName.value==='Profile' && form.elements.note.value==='Autofilled note','Late profile prefill preserves typed/autofilled fields and fills untouched fields.');
-  check(f.w.document.activeElement===form.elements.firstName,'Typing focus survives the context transition.');
+  check(form.elements.firstName.value==='Saved' && form.elements.lastName.value==='Profile','Confirmed profile fills the single mounted form.');
+  const input=form.elements.firstName;input.value='Typed';input.focus();form.elements.note.value='Autofilled note';
   check(f.w.document.querySelector('[data-wf-cart-count]').textContent==='4','Compact state retains the real cart count.');
   check(!form.querySelector('[aria-busy=true]') && !form.querySelector('button[type=submit]').disabled,'Ready context replaces pending controls with the normal form.');
   for(let i=0;i<5;i++)f.w.dispatchEvent(new f.w.Event('focus'));await tick();check(f.reads.length===1,'Fresh context is not requested again on each focus.');
@@ -73,7 +71,7 @@ async function fixture(view='request'){
    pending.root.querySelector('button').click();await tick();
    check(pending.reads.length===2 && !!pending.root.querySelector('[role=status]'),'Retry '+view+' starts one new read.');
    pending.waiting.shift()(base);await tick();
-   check(!pending.root.querySelector('.wf-shop-loading') && pending.root.getAttribute('aria-busy')==='false','Successful '+view+' retry replaces the placeholder.');
+   check(!pending.root.querySelector('.wf-form-state-skeleton') && pending.root.getAttribute('aria-busy')==='false','Successful '+view+' retry replaces the placeholder.');
   }finally{pending.dom.window.close();}
  }
  const timeout=await fixture('cart');try{
@@ -81,14 +79,14 @@ async function fixture(view='request'){
   check(!!timeout.root.querySelector('[role=alert]')&&timeout.root.getAttribute('aria-busy')==='false','A hung display read ends loading and offers a retry.');
   late(base);await tick();check(!!timeout.root.querySelector('[role=alert]'),'A response arriving after timeout cannot replace the error or a newer read.');
   timeout.root.querySelector('button').click();await tick();timeout.waiting.shift()(base);await tick();
-  check(!timeout.root.querySelector('.wf-shop-loading')&&!timeout.root.querySelector('[role=alert]'),'Retry after a timeout can finish normally.');
+  check(!timeout.root.querySelector('.wf-form-state-skeleton')&&!timeout.root.querySelector('[role=alert]'),'Retry after a timeout can finish normally.');
  }finally{timeout.dom.window.close();}
  for(const extra of ['favorites','catalog']){
   const combined=await fixture('cart');try{
    const added=combined.w.document.createElement('div');if(extra==='catalog')added.dataset.commerceEnabled='true';else added.dataset.wfShopView=extra;combined.w.document.body.appendChild(added);combined.w.ElastycCommerce.scan();
    combined.waiting.shift()(base);await tick();
    check(combined.reads.length===2&&!new URL(combined.reads[1]).searchParams.has('wf_commerce_view'),'Adding '+extra+' while cart loads falls back to the complete composition contract.');
-   combined.waiting.shift()(base);await tick();check(!combined.root.querySelector('.wf-shop-loading'),'Combined '+extra+' view finishes without a compact/full response loop.');
+   combined.waiting.shift()(base);await tick();check(!combined.root.querySelector('.wf-form-state-skeleton'),'Combined '+extra+' view finishes without a compact/full response loop.');
   }finally{combined.dom.window.close();}
  }
  console.log('Commerce loading:',checks,'checks passed.');

@@ -1,7 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const {JSDOM} = require('jsdom');
-const script = fs.readFileSync(path.join(__dirname, '../src/commerce/commerce.js'), 'utf8');
+const script =require('./front-form-fixture.cjs').runtime( fs.readFileSync(path.join(__dirname, '../src/commerce/commerce.js'), 'utf8'));
 let checks = 0;
 function check(ok, message) { checks++; if (!ok) throw new Error(message); }
 const settle = async () => { for (let i = 0; i < 12; i++) await new Promise(resolve => setTimeout(resolve, 0)); };
@@ -25,7 +25,7 @@ async function fixture(authenticated = true, protectedForm = false, live = false
   w.turnstile = {render(target, options) {const input=w.document.createElement('input');input.type='hidden';input.name='cf-turnstile-response';target.appendChild(input);widgets.push({input,options});return widgets.length;},reset(id){widgets[id-1].input.value='';},remove(){}};
   w.matchMedia = () => ({matches:false,addEventListener(){},removeEventListener(){}});
   w.eval(fs.readFileSync(path.join(__dirname, '../../common/intl-tel-input/dist/js/intlTelInputWithUtils.min.js'), 'utf8')+';window.intlTelInput=intlTelInput;');
-  w.eval(script); w.document.dispatchEvent(new w.Event('DOMContentLoaded')); await settle();
+  require('./front-form-fixture.cjs').prepare(w); w.eval(script); w.document.dispatchEvent(new w.Event('DOMContentLoaded')); await settle();
   const button = text => Array.from(root.querySelectorAll('button')).find(item => item.textContent === text);
   const submit = async () => {root.querySelector('form').dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));await settle();};
   return {w,dom,root,state,calls,button,submit,widgets};

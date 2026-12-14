@@ -427,30 +427,8 @@
       refresh(); qty.addEventListener("input", refresh); controls.appendChild(qty); controls.appendChild(main); line.appendChild(info); line.appendChild(controls); line.appendChild(status); list.appendChild(line);
     });
   }
-  var phoneLoader = null, phoneControls = new Map();
-  function loadPhone() {
-    if (!document.getElementById("elastyc-intl-tel-css")) {
-      var css = node("link"); css.id = "elastyc-intl-tel-css"; css.rel = "stylesheet";
-      css.href = "/common/intl-tel-input/dist/css/intlTelInput.min.css?v=29.1.2"; document.head.appendChild(css);
-    }
-    if (global.intlTelInput && global.intlTelInput.utils) return Promise.resolve(global.intlTelInput);
-    if (phoneLoader) return phoneLoader;
-    phoneLoader = new Promise(function (resolve, reject) {
-      var script = node("script"), timer = global.setTimeout(failed, 15000);
-      function failed() {
-        global.clearTimeout(timer); script.onload = script.onerror = null; script.remove(); phoneLoader = null;
-        reject(new Error("Kontrola telefona nije učitana. Pokušajte ponovo."));
-      }
-      script.src = "/common/intl-tel-input/dist/js/intlTelInputWithUtils.min.js?v=29.1.2";
-      script.onerror = failed;
-      script.onload = function () {
-        if (!global.intlTelInput || !global.intlTelInput.utils) { failed(); return; }
-        global.clearTimeout(timer); resolve(global.intlTelInput);
-      };
-      document.head.appendChild(script);
-    });
-    return phoneLoader;
-  }
+  var phoneControls = new Map();
+  function loadPhone() { return global.ElastycFormState.phone(); }
   function phoneControl(input) {
     var active = true, widget = null, observer = null, failed = false;
     var help = node("span", "wf-shop-help"), retry = node("button", "wf-shop-link", "Ponovo učitaj telefon");
@@ -470,7 +448,7 @@
     }
     function start() {
       failed = false; retry.hidden = true; help.hidden = false; help.textContent = "Učitavanje telefona…";
-      loadPhone().then(function (factory) {
+      control.ready = loadPhone().then(function (factory) {
         if (!active || !input.isConnected) return;
         widget = factory(input, {
           initialCountry: "rs", countryOrder: ["rs", "ba", "hr", "me", "si", "mk"],
@@ -563,17 +541,7 @@
   }
   function renderInquiryPending(root) {
     if (root.dataset.pendingInquiry === "true") return;
-    root.dataset.pendingInquiry = "true"; root.replaceChildren();
-    var form = node("form", "wf-shop-form"), draft = {};
-    inquiryDrafts.set(root, draft); form.setAttribute("aria-busy", "true");
-    field(form, "Ime", "firstName", "text", true, "given-name"); field(form, "Prezime", "lastName", "text", true, "family-name");
-    field(form, "Email", "email", "email", true, "email"); field(form, "Telefon (opciono)", "phone", "tel", false, "tel");
-    field(form, "Napomena (opciono)", "note", "textarea", false);
-    form.addEventListener("input", function (event) { if (event.target.name) draft[event.target.name] = event.target.value; });
-    form.addEventListener("submit", function (event) { event.preventDefault(); });
-    var send = node("button", "wf-shop-btn", "Pošalji upit za ponudu"); send.type = "submit"; send.disabled = true;
-    form.appendChild(send); var status = node("p", "wf-shop-help", "Učitavanje podataka forme…"); status.setAttribute("role", "status");
-    root.appendChild(form); root.appendChild(status);
+    root.dataset.pendingInquiry = "true"; renderPending(root);
   }
   function cartRows(root, editable, source) {
     var list = node("div", "wf-shop-lines"); (source || state.lines).forEach(function (line) {
@@ -733,7 +701,7 @@
     function protectionState(ready, message, retry) {
       protectionReady = ready;
       if (protectionStatus) {
-        protectionStatus.textContent = message; protectionStatus.hidden = inquiry && ready;
+        protectionStatus.textContent = message; protectionStatus.hidden = false; protectionStatus.dataset.wfProtectionStatus = ready ? "verified" : retry ? "error" : "pending";
         if (ready) delete protectionStatus.dataset.wfProtectionError;
       }
       if (retryProtection) retryProtection.hidden = !retry;
@@ -860,7 +828,7 @@
       if (!form.isConnected || widgetId !== null) return;
       try {
         widgetId = global.turnstile.render(challenge, {
-          sitekey: state.protection.siteKey, action: "case-form", cData: "commerce-checkout", appearance: inquiry ? "interaction-only" : "always",
+          sitekey: state.protection.siteKey, action: "case-form", cData: "commerce-checkout", appearance: "always",
           theme: protectionTheme(root),
           retry: "auto", "retry-interval": 8000, "refresh-expired": "auto", "refresh-timeout": "auto",
           callback: function (token) { if (form.isConnected) protectionState(typeof token === "string" && token !== "", token ? "Zaštita je potvrđena." : "Potvrdite zaštitu pre slanja.", !token); },
@@ -879,9 +847,9 @@
       } catch (error) { protectionState(false, "Zaštita nije uspela. Ponovite proveru pre slanja.", true); }
     }
     if (needsProtection) {
-      var protection = node("div", "wf-shop-protection" + (inquiry ? " wf-shop-protection--quiet" : ""));
+      var protection = node("div", "wf-shop-protection");
       challenge = node("div", "wf-shop-protection__widget");
-      protectionStatus = node("p", "wf-shop-help", "Provera zaštite je u toku…"); protectionStatus.setAttribute("role", "status");
+      protectionStatus = node("p", "wf-shop-help", "Provera zaštite je u toku…"); protectionStatus.setAttribute("role", "status"); protectionStatus.setAttribute("aria-live", "polite"); protectionStatus.dataset.wfProtectionStatus = "pending";
       retryProtection = node("button", "wf-shop-link", "Ponovi proveru"); retryProtection.type = "button"; retryProtection.hidden = true;
       retryProtection.addEventListener("click", resetProtection);
       protection.appendChild(challenge); protection.appendChild(protectionStatus); protection.appendChild(retryProtection); paymentPanel.appendChild(protection);
@@ -889,6 +857,7 @@
       else protectionState(false, "Zaštita trenutno nije dostupna. Pokušajte ponovo kasnije.", false);
     }
     var phone = phoneControl(form.querySelector('[name="phone"]'));
+    global.ElastycFormState.prepare(form, phone.ready, "Priprema kontakt podataka…").catch(function () {});
     contactValidity(form, true); updateConfirmation();
     if (!inquiry) {
       goStep(0, false);
@@ -927,21 +896,19 @@
   }
   function renderBusy() { document.querySelectorAll("[data-wf-shop-view]").forEach(function (root) { root.setAttribute("aria-busy", busy || refreshingAuth || root.dataset.pending === "true" ? "true" : "false"); }); }
   function renderPending(root) {
-    var oldError=root.querySelector('[data-wf-shop-read-error]');if(oldError)oldError.remove();
-    root.dataset.pending = "true"; root.setAttribute("aria-busy", "true");
-    if (root.dataset.rendered === "true") {
-      if (!root.querySelector("[data-wf-shop-updating]")) { var updating=node("p","wf-shop-help",root.dataset.wfShopView === "favorites"?"Osvežavanje omiljenih proizvoda…":"Obnavljanje proizvoda i cena…"); updating.dataset.wfShopUpdating="true"; updating.setAttribute("role","status"); root.prepend(updating); }
-      return;
+    var oldError = root.querySelector('[data-wf-shop-read-error]'); if (oldError) oldError.remove();
+    root.dataset.pending = "true";
+    var confirmed = root.dataset.rendered === "true";
+    if (!confirmed) root.replaceChildren();
+    var message = confirmed ? "Osvežavanje podataka…" : root.dataset.wfShopView === "favorites" ? "Učitavanje omiljenih proizvoda…" : root.dataset.wfShopView === "cart" ? "Provera proizvoda i cena u korpi…" : root.dataset.wfShopView === "account" ? "Priprema naloga…" : "Priprema forme…";
+    var count = 3;
+    if (localMode && guestCart && ["cart","favorites"].indexOf(root.dataset.wfShopView) >= 0) {
+      var snapshot = guestCart.snapshot(); count = Math.min(3, root.dataset.wfShopView === "favorites" ? snapshot.favorites.length : snapshot.lines.length);
     }
-    var box = node("div", "wf-shop-loading"); box.setAttribute("role", "status");
-    box.appendChild(node("p", "wf-shop-help", root.dataset.wfShopView === "favorites" ? "Učitavanje omiljenih proizvoda…" : root.dataset.wfShopView === "cart" ? "Provera proizvoda i cena u korpi…" : "Priprema porudžbine…"));
-    var skeleton = node("div", "wf-shop-loading__rows"); skeleton.setAttribute("aria-hidden", "true");
-    var count=3;if(localMode && guestCart && ["cart","favorites"].indexOf(root.dataset.wfShopView)>=0){var local=guestCart.snapshot();count=Math.min(3,root.dataset.wfShopView === "favorites"?local.favorites.length:local.lines.length);}
-    for (var i=0;i<count;i++) skeleton.appendChild(node("div", "wf-shop-loading__row"));
-    box.appendChild(skeleton); root.replaceChildren(box);
+    global.ElastycFormState.state(root, confirmed ? "updating" : "loading", message, confirmed ? false : count);
   }
   function initialRead() {
-    viewRoots.forEach(function (root) { if (["cart","favorites","checkout"].indexOf(root.dataset.wfShopView)>=0) renderPending(root); });
+    viewRoots.forEach(function (root) { if (["cart","favorites","checkout","request","account"].indexOf(root.dataset.wfShopView)>=0) renderPending(root); });
     return request("state", {}, false).then(function () {
       if (state.mergeAvailable && !ownsLegacySource()) return mutate("resume", {}, function () {});
     }).then(function () { return synchronizeLocal(); }).catch(readFailure);
@@ -950,7 +917,7 @@
       if (error && error.silent) return;
       viewRoots.forEach(function (root) {
         if (root.dataset.pending !== "true") return;
-        delete root.dataset.pending; root.setAttribute("aria-busy", "false");
+        delete root.dataset.pending; global.ElastycFormState.state(root, "error");
         var updating=root.querySelector('[data-wf-shop-updating]');if(updating)updating.remove();
         var message=node("p","wf-shop-error",root.dataset.rendered === "true"?"Osvežavanje nije uspelo. Prikazani su prethodno potvrđeni podaci.":"Učitavanje nije uspelo. Pokušajte ponovo."); message.setAttribute("role","alert");
         var failure=node("div");failure.dataset.wfShopReadError="true";failure.appendChild(message);failure.appendChild(button("Pokušaj ponovo",initialRead,"wf-shop-btn"));
@@ -999,11 +966,13 @@
     viewRoots.forEach(function (root) {
       if (localMode && guestCart && root.dataset.wfShopView === "checkout" && !checkoutLocalSnapshot) { if (root.dataset.localPending !== "true") { root.dataset.localPending = "true"; root.replaceChildren(node("p","wf-shop-help","Provera lokalne korpe…")); } root.dataset.rendered = "false"; return; }
       // Preserve form fields, focus and a reviewed quote during unrelated state updates.
-      if (root.dataset.rendered === "true" && ["checkout", "request", "account"].indexOf(root.dataset.wfShopView) >= 0) return;
+      if (root.dataset.rendered === "true" && ["checkout", "request", "account"].indexOf(root.dataset.wfShopView) >= 0) {
+        delete root.dataset.pending; global.ElastycFormState.state(root, "ready"); return;
+      }
       var pendingFocus = root.dataset.pendingInquiry === "true" && root.contains(document.activeElement) ? document.activeElement.name : "";
       if (inquiryDrafts.has(root)) root.querySelectorAll("input,textarea").forEach(function (input) { if (input.name && input.value !== "" && !Object.prototype.hasOwnProperty.call(inquiryDrafts.get(root), input.name)) inquiryDrafts.get(root)[input.name] = input.value; });
       clearPhones(root); root.replaceChildren(); root.dataset.rendered = "true";
-      delete root.dataset.pending;
+      delete root.dataset.pending; global.ElastycFormState.state(root, "ready");
       if (root.dataset.wfShopView === "cart") renderCart(root);
       if (root.dataset.wfShopView === "favorites") renderFavorites(root);
       if (root.dataset.wfShopView === "checkout") renderCheckout(root, false);
